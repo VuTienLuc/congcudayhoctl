@@ -76,10 +76,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 #tabs [aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 #mini{flex:none;min-height:36px;border-radius:6px;background:var(--accent);color:var(--on);font-variant-numeric:tabular-nums}
 #r{flex:none;display:flex}
+:root{--ok:#1b7646;--panel:#f0f3f9}:root[data-theme=dark]{--ok:#8fd6a8;--panel:#1d3a31}
+#db i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;border:2px solid var(--ink-2)}#db[data-s=o] i{background:var(--ok);border-color:var(--ok)}#db[data-s=w] i{background:#e0a100;border-color:#e0a100}#db[data-s=e] i{background:var(--accent);border-color:var(--accent)}
+dialog{color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:0 20px 18px;width:min(820px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;font:500 16px/1.5 'Be Vietnam Pro',system-ui,sans-serif}dialog::backdrop{background:rgba(8,14,26,.6)}
+dialog h2{font:700 21px/1.3 'Lexend',sans-serif;margin:0;flex:1}dialog h3{font:700 16px/1.4 'Lexend',sans-serif;margin:14px 0 4px}dialog p{margin:.4em 0;color:var(--ink-2)}dialog a{color:var(--mark)}dialog ol{margin:.3em 0;padding-left:1.4em}dialog li{margin:.45em 0}
+dialog button{min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);font:600 15px/1.25 'Lexend',sans-serif;white-space:normal}dialog button:hover{border-color:var(--ink-2)}dialog button.go{background:var(--accent);border-color:var(--accent);color:var(--on)}dialog button:disabled{opacity:.6}
+.rw{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 0}.rw>input{flex:1 1 240px;min-width:0}.rw h3{margin:0}.rw label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700}.rw label input{width:22px;height:22px}
+dialog input:not([type=checkbox]){font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+#dbo>.hd{position:sticky;top:0;background:var(--paper);margin:0;padding:14px 0 10px;border-bottom:1.5px solid var(--line);z-index:1}.er{color:var(--accent)!important;font-weight:700}.er:empty{display:none}.ask{border:2px solid var(--mark);border-radius:8px;padding:12px 14px}
+#dbs{font-weight:700;color:var(--ink)}#dbl{max-height:46vh;overflow:auto;border:1.5px solid var(--line);border-radius:6px;padding:0 10px 10px}.bi{display:block;width:100%;text-align:left;margin-top:6px;font-weight:500!important}.bi small{display:block;color:var(--ink-2);font-size:13px}
 :focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 #v{flex:1;min-height:0;position:relative}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}iframe.on{visibility:visible}
-@media(max-width:1180px){#brand small{display:none}}
+@media(max-width:1500px){#menu{gap:4px}#tabs button{padding:0 8px;font-size:14px}#r button{padding:0 8px;font-size:14px}#brand small{display:none}#brand{font-size:15px;margin-right:6px}}
 @media(max-width:900px){#menu{flex-wrap:wrap;gap:0 8px;padding:0 8px}#tabs{order:3;flex-basis:100%}#brand{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#r button{padding:0 8px}}
 </style>
 </head>
@@ -87,8 +96,9 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidd
 <header id="menu"><div id="brand">Bộ công cụ lớp học<small>Thầy Vũ Tiến Lực · THPT Nguyễn Hữu Cảnh</small></div>
 <div id="tabs" role="tablist" aria-label="Công cụ"></div>
 <button id="mini" hidden title="Về đồng hồ"></button>
-<div id="r"><button id="th">Bảng / Giấy</button><button id="fs">Toàn màn hình</button></div></header>
+<div id="r"><button id="db"><i></i>Đồng bộ</button><button id="th">Bảng / Giấy</button><button id="fs">Toàn màn hình</button></div></header>
 <main id="v"></main>
+<dialog id="dbo" aria-labelledby="dbh"><div class="rw hd"><h2 id="dbh">Lưu và mở bài trên nhiều máy</h2><button id="dbz">Đóng</button></div><div id="dbb"></div></dialog>
 <script>
 (function(){"use strict";
 /* PART: phần dùng chung (phông, KaTeX, Markdown, CSS/JS chung). TOOL: từng công cụ, ghép với PART khi mở lần đầu. */
@@ -100,20 +110,20 @@ const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement
 function full(){const d=document,r=d.documentElement;if(isFull())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=r.requestFullscreen||r.webkitRequestFullscreen,p=f&&f.call(r);if(p&&p.catch)p.catch(()=>{})}}
 function paint(f){const w=f.contentWindow,r=w.document.documentElement;if(r.dataset.theme!==theme){r.dataset.theme=theme;w.dispatchEvent(new w.Event('themechange'))}}
 function toggleTheme(){theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;put('ctlh_theme',JSON.stringify(theme));Object.values(F).forEach(paint)}
-function keys(e){if(e.altKey&&/^Digit[1-9]$/.test(e.code)&&TOOL[e.code[5]-1]){e.preventDefault();e.stopImmediatePropagation();open(TOOL[e.code[5]-1].id);return}
+function keys(e){if($('dbo').open)return;if(e.altKey&&/^Digit[1-9]$/.test(e.code)&&TOOL[e.code[5]-1]){e.preventDefault();e.stopImmediatePropagation();open(TOOL[e.code[5]-1].id);return}
   /* bàn phím đang ở menu: chuyển phím cỡ chữ vào công cụ đang mở */
   if(e.view===window&&/^[-+=_−0]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&F[cur]){const w=F[cur].contentWindow;w.focus();w.document.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:e.key,bubbles:true,cancelable:true}));return}
   if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key.toLowerCase()==='f'){e.stopImmediatePropagation();full()}else if(e.key.toLowerCase()==='d'){e.stopImmediatePropagation();toggleTheme()}}
 function make(t){const f=document.createElement('iframe');f.title=t.name;f.id='f-'+t.id;
   let h=t.html;for(const k in PART)h=h.split(k).join(PART[k]);
-  f.addEventListener('load',()=>{const w=f.contentWindow;w.addEventListener('keydown',keys,true);w.document.documentElement.classList.toggle('fs',isFull());paint(f);if(cur===t.id)w.focus()});
+  f.addEventListener('load',()=>{const w=f.contentWindow;w.addEventListener('keydown',keys,true);['pointerdown','keydown'].forEach(n=>w.addEventListener(n,()=>{touched[t.id]=1},true));w.document.documentElement.classList.toggle('fs',isFull());paint(f);if(cur===t.id)w.focus()});
   f.srcdoc=h.split(':root:fullscreen').join(':root.fs').replace('</head>','<style>[data-act=full],[data-act=theme],#full,.sign{display:none!important}</style></head>');
   $('v').append(f);return F[t.id]=f}
 function open(id){const t=TOOL.find(x=>x.id===id)||TOOL[0];cur=t.id;const f=F[t.id]||make(t);
   Object.values(F).forEach(x=>{x.classList.toggle('on',x===f);x.inert=x!==f});
   [...$('tabs').children].forEach(b=>{const on=b.dataset.id===t.id;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
-  put('ctlh_tab',t.id);try{history.replaceState(null,'','#'+t.id)}catch(e){}if(f.contentWindow)f.contentWindow.focus();mini()}
+  put('ctlh_tab',t.id);try{history.replaceState(null,'','#'+t.id)}catch(e){}if(f.contentWindow)f.contentWindow.focus();mini();if(hold[Object.keys(hold)[0]]&&Object.keys(hold).some(x=>x!==id))setTimeout(()=>sync(),50)}
 /* đồng hồ vẫn chạy khi sang công cụ khác: hiện giờ còn lại trên menu */
 function mini(){const f=F['dong-ho'],d=f&&f.contentDocument,b=d&&d.body,m=$('mini');const run=b&&b.classList.contains('run'),done=b&&b.classList.contains('done');
   m.hidden=!(cur!=='dong-ho'&&(run||done));if(!m.hidden){const s=done?'Hết giờ':'Còn '+d.getElementById('time').textContent;if(m.textContent!==s)m.textContent=s}}
@@ -122,9 +132,109 @@ $('tabs').innerHTML=TOOL.map((t,i)=>`<button role="tab" data-id="${t.id}" title=
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(b.dataset.id)});
 $('mini').addEventListener('click',()=>open('dong-ho'));
 /* bấm menu xong thì trả bàn phím về công cụ đang mở */
-$('r').addEventListener('click',()=>setTimeout(()=>F[cur].contentWindow.focus(),150));$('th').addEventListener('click',toggleTheme);$('fs').addEventListener('click',full);
+$('r').addEventListener('click',()=>setTimeout(()=>{if(!$('dbo').open)F[cur].contentWindow.focus()},150));$('th').addEventListener('click',toggleTheme);$('fs').addEventListener('click',full);
 addEventListener('keydown',keys,true);addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&TOOL.some(t=>t.id===h))open(h)});
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{$('fs').textContent=isFull()?'Thoát toàn màn':'Toàn màn hình';Object.values(F).forEach(f=>{f.contentDocument.documentElement.classList.toggle('fs',isFull());f.contentWindow.dispatchEvent(new f.contentWindow.Event('resize'))})}));
+/* ---- Đồng bộ qua Google Apps Script: mỗi bài là một mục, gộp ba bên (lần trước, máy này, trên mạng) ---- */
+const GS="/* Kho bài của \"Bộ công cụ lớp học\". Dán toàn bộ đoạn này vào một dự án Apps Script mới.\n   Bài nằm trong kho riêng của dự án này, script không xin quyền đọc Drive, Gmail hay Sheets. */\nconst MA = '__MA__'; // mã bí mật, đừng gửi cho người khác\n\nfunction doGet() { return tra({ ok: true, ten: 'Bộ công cụ lớp học' }); }\n\nfunction doPost(e) {\n  let q;\n  try { q = JSON.parse(e.postData.contents); } catch (x) { return tra({ ok: false, loi: 'dulieu' }); }\n  if (!q || q.ma !== MA) return tra({ ok: false, loi: 'ma' });\n  const kho = PropertiesService.getScriptProperties();\n  if (q.viec === 'mo') return tra({ ok: true, bai: doc(kho.getProperties(), q.co || {}) });\n  if (q.viec !== 'luu') return tra({ ok: false, loi: 'viec' });\n  const khoa = LockService.getScriptLock();\n  if (!khoa.tryLock(20000)) return tra({ ok: false, loi: 'ban' });\n  try {\n    const kq = {};\n    Object.keys(q.bai || {}).forEach(function (t) {\n      if (!/^[a-z-]{1,30}$/.test(t)) return;\n      const cu = JSON.parse(kho.getProperty('m:' + t) || '{\"rev\":0,\"n\":0}'), moi = q.bai[t];\n      if (cu.rev !== moi.rev) { kq[t] = { lech: true }; return; } // máy khác vừa lưu trước\n      const rev = cu.rev + 1, phan = {}, s = String(moi.d);\n      let n = 0;\n      for (let i = 0; i \u003c s.length; i += 8000) phan['d:' + t + ':' + rev + ':' + n++] = s.slice(i, i + 8000);\n      try {\n        kho.setProperties(phan);\n        kho.setProperty('m:' + t, JSON.stringify({ rev: rev, n: n, luc: Date.now() }));\n      } catch (x) {\n        Object.keys(phan).forEach(function (k) { kho.deleteProperty(k); });\n        kq[t] = { day: true };\n        return;\n      }\n      for (let i = 0; i \u003c cu.n; i++) kho.deleteProperty('d:' + t + ':' + cu.rev + ':' + i);\n      kq[t] = { rev: rev };\n    });\n    return tra({ ok: true, kq: kq });\n  } finally { khoa.releaseLock(); }\n}\n\nfunction doc(P, co) {\n  const bai = {};\n  Object.keys(P).forEach(function (k) {\n    if (k.slice(0, 2) !== 'm:') return;\n    const t = k.slice(2), m = JSON.parse(P[k]);\n    if (m.rev === co[t]) { bai[t] = { rev: m.rev }; return; }\n    let s = '';\n    for (let i = 0; i \u003c m.n; i++) s += P['d:' + t + ':' + m.rev + ':' + i] || '';\n    bai[t] = { rev: m.rev, d: s };\n  });\n  return bai;\n}\n\nfunction tra(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n";
+const DEF={'tung-buoc':['giai_tung_buoc',['list']],'hop-qua':['hop_qua_cau_hoi',['sets']],'so-sanh':['keo_so_sanh',['sol','acts']],'markdown':['trinh_chieu_md',['list']],'bang-diem':['bang_diem_nhom',['cls']]};
+const CUR={list:'cur',sets:'cur',sol:'cur',acts:'ac',cls:'ci'},IDS=Object.keys(DEF);
+const js=s=>{try{return JSON.parse(s)}catch(e){return null}},eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+let Y=Object.assign({u:'',k:'',auto:true,rev:{},base:{},luc:0},js(get('ctlh_dong_bo','')));const keepY=()=>put('ctlh_dong_bo',JSON.stringify(Y));
+const norm=(f,v)=>f==='cls'?{name:v.name,n:v.n,names:v.names||[]}:v;
+const line=s=>(String(s).split('\n').map(l=>l.trim()).find(Boolean)||'').replace(/^(#+|Đề\s*:)\s*/i,'');
+const nameOf=v=>v&&v.name!=null?String(v.name):line(v),groupOf=v=>typeof v==='string'?((v.match(/^Bộ:\s*(.+)$/m)||[])[1]||''):'';
+const state=t=>js(get(DEF[t][0],''));
+function items(t){const s=state(t);if(!s)return null;const o={};DEF[t][1].forEach(f=>{if(Array.isArray(s[f]))o[f]=s[f].map(v=>norm(f,v))});return Object.keys(o).length?o:null}
+function toMap(a){const m=new Map();(a||[]).forEach(v=>{const b=groupOf(v)+'|'+nameOf(v);let k=b,i=2;while(m.has(k))k=b+'#'+i++;m.set(k,v)});return m}
+const other=v=>v&&v.name!=null?Object.assign({},v,{name:v.name+' (máy khác)'}):String(v).replace(/^(\s*)(.+)$/m,'$1$2 (máy khác)');
+/* sửa ở một bên thì lấy bên đó; sửa ở cả hai thì giữ cả hai; bên xoá, bên sửa thì giữ bản sửa */
+function merge(B,L,R){const b=toMap(B),l=toMap(L),r=toMap(R),keep=new Map(),extra=[];let two=0;
+  new Set([...b.keys(),...l.keys(),...r.keys()]).forEach(k=>{const x=b.get(k),y=l.get(k),z=r.get(k);let v;
+    if(eq(y,z)||eq(z,x))v=y;else if(eq(y,x))v=z;else if(y===undefined)v=z;else if(z===undefined)v=y;else{v=y;extra.push([k,other(z)]);two++}
+    if(v!==undefined)keep.set(k,v)});
+  const kb=[...b.keys()],kl=[...l.keys()],kr=[...r.keys()],o=eq(kl,kb)?[...kr,...kl]:[...kl,...kr],out=[];
+  new Set(o).forEach(k=>{if(keep.has(k)){out.push(keep.get(k));extra.filter(e=>e[0]===k).forEach(e=>out.push(e[1]))}});return{out:out.length?out:L&&L.length?L:R||[],two}}
+function mergeAll(t,B,L,R){const o={};let two=0;DEF[t][1].forEach(f=>{const l=L&&L[f],r=R&&R[f],b=B&&B[f];if(!l&&!r)return;if(!l){o[f]=r;return}if(!r){o[f]=l;return}const m=merge(b,l,r);o[f]=m.out;two+=m.two});return{o,two}}
+/* ghi bài đã gộp vào máy, giữ nguyên bài đang mở và các thiết lập riêng */
+function writeItems(t,o){const s=state(t)||{v2:1,cur:0};for(const f in o){const old=s[f]||[],c=CUR[f],now=old[s[c]],key=now&&[...toMap(old).keys()][s[c]],km=[...toMap(o[f]).keys()],i=key==null?-1:km.indexOf(key);
+    if(f==='sets'&&!(i>=0&&eq(o[f][i],now))){s.order=null;s.open=[]}
+    s[f]=f==='cls'?o[f].map(v=>Object.assign({abs:[]},old.find(x=>x.name===v.name),v)):o[f];s[c]=Math.max(0,i)}
+  put(DEF[t][0],JSON.stringify(s))}
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const pipe=(u,x)=>new Response(new Blob([u]).stream().pipeThrough(x)).arrayBuffer().then(a=>new Uint8Array(a));
+async function pack(o){const s=JSON.stringify(o),u=new TextEncoder().encode(s);return window.CompressionStream?'g'+b64(await pipe(u,new CompressionStream('gzip'))):'t'+b64(u)}
+async function unpack(d){let u=un64(d.slice(1));if(d[0]==='g'){if(!window.DecompressionStream)throw Error('Trình duyệt này quá cũ, thầy cập nhật Chrome, Edge hoặc Safari.');u=await pipe(u,new DecompressionStream('gzip'))}return JSON.parse(new TextDecoder().decode(u))}
+async function call(o,c){c=c||Y;let r;const a=new AbortController(),h=setTimeout(()=>a.abort(),40000);
+  try{r=await(await fetch(c.u,{method:'POST',body:JSON.stringify(Object.assign({ma:c.k},o)),signal:a.signal,credentials:'omit'})).json()}
+  catch(e){throw Error(navigator.onLine===false?'Máy đang mất mạng. Bài vẫn được giữ trên máy này.':'Không gọi được kho bài. Thầy kiểm tra mạng, địa chỉ /exec và mục “Người có quyền truy cập” phải là “Bất kỳ ai”.')}finally{clearTimeout(h)}
+  if(!r||!r.ok)throw Error({ma:'Mã bí mật không khớp. Máy thứ hai trở đi phải dán “mã ghép máy”, không dán địa chỉ /exec.',ban:'Kho đang bận, thầy thử lại sau ít giây.'}[r&&r.loi]||'Kho bài trả lời không đúng.');return r}
+const touched={},hold={};let busy=null,bad='',news='';
+const openDlg=t=>{const d=F[t]&&F[t].contentDocument;return!!(d&&d.querySelector('dialog[open]'))};
+const free=(t,hand)=>!F[t]||!F[t].contentDocument||(!openDlg(t)&&(hand||t!==cur||!touched[t]));
+function reload(t){if(!F[t])return;F[t].remove();delete F[t];delete touched[t];if(cur===t)open(t)}
+const dirty=t=>{const l=items(t);return!!l&&!eq(l,Y.base[t]||null)};
+/* mode: 'thay' = lấy bài trên mạng thay bài máy này (chỉ dùng khi ghép máy) */
+function sync(hand,mode){if(busy)return busy;if(!Y.u)return Promise.resolve();bad='';busy=run(hand,mode).catch(e=>{bad=e.message}).finally(()=>{busy=null;status();if($('dbo').open)panel()});status();return busy}
+async function run(hand,mode){let two=0,got=0,sent=0;
+  for(let lan=0;lan<4;lan++){const bai=(await call({viec:'mo',co:Y.rev})).bai,up={},plan={};
+    for(const t of IDS){const v=bai[t],R=v?(v.d!=null?await unpack(v.d):Y.base[t]):null,L=mode==='thay'&&R?R:items(t);if(!L&&!R)continue;
+      const m=mode==='thay'&&R?{o:R,two:0}:mergeAll(t,Y.base[t],L,R);plan[t]={o:m.o,L:items(t),rev:v?v.rev:0,two:m.two};if(!eq(m.o,R))up[t]={rev:v?v.rev:0,d:await pack(m.o)}}
+    const kq=Object.keys(up).length?(await call({viec:'luu',bai:up})).kq:{};let lech=false;
+    for(const t in plan){const p=plan[t],k=kq[t];if(k&&k.lech){lech=true;continue}if(k&&k.day)throw Error('Kho đã đầy (khoảng 500 KB sau khi nén). Thầy xoá bớt bài cũ rồi đồng bộ lại.');
+      if(k){p.rev=k.rev;sent++}
+      if(!eq(items(t),p.L)){lech=true;continue} /* thầy vừa sửa thêm trong lúc chờ mạng */
+      if(!eq(p.o,p.L)){if(!free(t,hand)){hold[t]=1;continue}writeItems(t,p.o);reload(t);got++;two+=p.two}
+      delete hold[t];Y.rev[t]=p.rev;Y.base[t]=p.o}
+    Y.luc=Date.now();keepY();if(!lech)break}
+  news=[got&&'đã lấy bài mới về máy này',two&&two+' bài sửa ở cả hai máy, đã giữ cả hai (bản kia có ghi “máy khác”)'].filter(Boolean).join('; ')}
+function status(){const b=$('db');const w=IDS.some(t=>hold[t]),d=Y.u&&IDS.some(dirty),h=new Date(Y.luc),l=String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0');
+  const s=!Y.u?['','Đồng bộ','Lưu và mở bài trên nhiều máy']:busy?['w','Đang đồng bộ','Đang gửi và nhận bài']:bad?['e','Chưa đồng bộ',bad]:w?['w','Có bài mới','Máy khác có bài mới, bấm để lấy về']:d?['w','Chưa lưu','Có bài chưa đưa lên mạng']:['o','Đã đồng bộ','Lần cuối '+l+' ngày '+h.getDate()+'/'+(h.getMonth()+1)];
+  b.dataset.s=s[0];if(b.lastChild.data!==s[1])b.lastChild.data=s[1];b.title=s[2];const m=$('dbs');if(m)m.textContent=s[1]+'. '+s[2].replace(/\.$/,'')+(news&&!busy&&!bad?'. '+news[0].toUpperCase()+news.slice(1):'')+'.'}
+/* theo dõi: bài thay đổi và đứng yên 4 giây thì tự đưa lên */
+let raw='',since=0;setInterval(()=>{if(!Y.u)return;const r=IDS.map(t=>get(DEF[t][0],'')).join('\u0001');if(r!==raw){raw=r;since=Date.now();status();return}
+  if(since&&Date.now()-since>4000&&!busy){since=0;const d=IDS.some(t=>dirty(t)&&!hold[t]);status();if(d&&Y.auto)sync()}},1500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Y.u&&Y.auto&&Date.now()-Y.luc>60000)sync()});addEventListener('online',()=>{if(Y.u&&Y.auto)sync()});
+/* ---- bảng điều khiển ---- */
+const he=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean=s=>s.replace(/\$|\*\*/g,'').replace(/\\(?:left|right|vec|d?frac)/g,'').slice(0,90);
+function rows(){const q=($('dbq')?$('dbq').value:'').toLowerCase().normalize('NFC');return IDS.map(t=>{const o=items(t);if(!o)return'';const L=Object.entries(o).flatMap(([f,a])=>a.map((v,i)=>({f,i,n:clean(nameOf(v)),g:groupOf(v)}))).filter(x=>(x.g+' '+x.n).toLowerCase().normalize('NFC').includes(q));
+  return L.length?`<h3>${he(TOOL.find(x=>x.id===t).name)}</h3>`+L.map(x=>`<button class="bi" data-t="${t}" data-f="${x.f}" data-i="${x.i}">${x.g?`<small>${he(x.g)}</small>`:''}${he(x.n)}</button>`).join(''):''}).join('')||'<p>Không có bài nào khớp.</p>'}
+function panel(){const n=!Y.u;$('dbb').innerHTML=(n?`<p>Bài được cất trong Apps Script của chính thầy. Làm một lần khoảng 5 phút, các máy sau chỉ cần dán một mã.</p>
+<h3>Máy đầu tiên</h3><ol><li><button id="dbc" class="go">Sao chép đoạn mã</button></li><li>Mở <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> bằng Gmail cá nhân. Xoá hết chữ có sẵn, dán đoạn mã, bấm Lưu.</li><li>Bấm <b>Triển khai</b> (Deploy), <b>Tuỳ chọn triển khai mới</b> (New deployment). Bấm bánh răng, chọn <b>Ứng dụng web</b> (Web app).</li><li>Thực thi bằng danh nghĩa (Execute as): <b>Tôi</b> (Me). Người có quyền truy cập (Who has access): <b>Bất kỳ ai</b> (Anyone). Bấm <b>Triển khai</b>.</li><li>Chép địa chỉ ứng dụng web, có đuôi <b>/exec</b>, dán vào ô dưới.</li></ol>
+<h3>Máy thứ hai trở đi</h3><p>Ở máy đã kết nối, mở bảng này, bấm <b>Chép mã ghép máy</b>, rồi dán mã vào ô dưới.</p>
+<div class="rw"><input id="dbu" autocomplete="off" spellcheck="false" aria-label="Địa chỉ exec hoặc mã ghép máy" placeholder="Dán địa chỉ /exec hoặc mã ghép máy"><button id="dbk" class="go">Kết nối</button></div>`
+:`<p id="dbs" role="status"></p><div class="rw"><button id="dbn" class="go">Đồng bộ ngay</button><button id="dbm">Chép mã ghép máy</button><label><input type="checkbox" id="dba" ${Y.auto?'checked':''}>Tự đồng bộ</label><button id="dbx">Ngắt máy này</button></div>`)
++`<p id="dbe" class="er" role="alert"></p><div id="dbw"></div><div class="rw hd"><h3>Mở bài</h3><input id="dbq" type="search" placeholder="Tìm tên bài" aria-label="Tìm tên bài"></div><div id="dbl">${rows()}</div>
+<div class="rw"><button id="dbd">Tải tệp sao lưu</button><button id="dbf">Mở tệp sao lưu</button><input type="file" id="dbi" accept=".json" hidden></div>`;status()}
+async function copy(s,b,t){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const a=document.createElement('textarea');a.value=s;$('dbo').append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}const o=b.textContent;b.textContent=ok?'Đã sao chép':'Không chép được, thử lại';setTimeout(()=>{b.textContent=o},2500)}
+const EX=/^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros|a\/[\w.-]+\/macros)\/s\/[\w-]+\/exec$/;
+const pre=js(get('ctlh_dong_bo_ma',''))||{};function newKey(){if(!pre.k){pre.k=[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,'0')).join('');put('ctlh_dong_bo_ma',JSON.stringify(pre))}return pre.k}
+async function connect(){const v=$('dbu').value.trim(),e=$('dbe'),b=$('dbk');let c;e.textContent='';$('dbw').innerHTML='';
+  if(/^BCC1\./.test(v)){let o=null;try{o=JSON.parse(atob(v.slice(5)))}catch(x){}c=o&&{u:String(o.u),k:String(o.k)}}else c={u:v.split(/[?#]/)[0],k:newKey()};
+  if(!c||!EX.test(c.u)){e.textContent='Chưa đúng. Địa chỉ phải bắt đầu bằng https://script.google.com và kết thúc bằng /exec, hoặc dán nguyên mã ghép máy bắt đầu bằng BCC1.';return}
+  b.disabled=true;b.textContent='Đang kết nối';let r;try{r=await call({viec:'mo',co:{}},c)}catch(x){e.textContent=x.message;return}finally{b.disabled=false;b.textContent='Kết nối'}
+  const go=async m=>{Y=Object.assign(Y,{u:c.u,k:c.k,rev:{},base:{},luc:0});keepY();$('dbw').innerHTML='';await sync(true,m);panel()};
+  if(IDS.some(t=>r.bai[t])&&IDS.some(t=>r.bai[t]&&items(t))){$('dbw').innerHTML='<div class="ask"><b>Trên mạng đã có bài. Máy này nên làm gì?</b><div class="rw"><button class="go" data-m="thay">Dùng bài trên mạng, thay bài trên máy này</button><button data-m="gop">Gộp cả hai</button></div><p>Máy mới chỉ có bài mẫu thì chọn “Dùng bài trên mạng”. Máy này có bài riêng thì chọn “Gộp cả hai”.</p></div>';
+    $('dbw').onclick=x=>{const q=x.target.closest('[data-m]');if(q)go(q.dataset.m)};$('dbw').scrollIntoView({block:'nearest'})}else go()}
+function openItem(t,f,i){const s=state(t);if(!s)return;if(openDlg(t)){$('dbe').textContent='Công cụ này đang mở bảng soạn. Thầy lưu hoặc đóng bảng soạn trước.';return}
+  if(s[CUR[f]]!==i&&f==='sets'){s.order=null;s.open=[]}s[CUR[f]]=i;if(f==='sol')s.m='s';if(f==='acts')s.m='h';put(DEF[t][0],JSON.stringify(s));$('dbo').close();reload(t);open(t)}
+let xAt=0;$('dbb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;
+  if(b.dataset.t)openItem(b.dataset.t,b.dataset.f,+b.dataset.i);
+  else if(id==='dbc')copy(GS.replace('__MA__',newKey()),b);else if(id==='dbk')connect();else if(id==='dbn')sync(true);
+  else if(id==='dbm')copy('BCC1.'+btoa(JSON.stringify({u:Y.u,k:Y.k})),b);
+  else if(id==='dbx'){if(Date.now()-xAt>3000){xAt=Date.now();b.textContent='Bấm lần nữa để ngắt';return}xAt=0;Y={u:'',k:'',auto:true,rev:{},base:{},luc:0};bad=news='';IDS.forEach(t=>delete hold[t]);keepY();panel()}
+  else if(id==='dbd'){const o={};IDS.forEach(t=>{const x=items(t);if(x)o[t]=x});const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'bo-cong-cu-lop-hoc',bai:o})],{type:'application/json'}));a.download=`bo-cong-cu-lop-hoc-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  else if(id==='dbf')$('dbi').click()});
+$('dbb').addEventListener('input',e=>{if(e.target.id==='dbq')$('dbl').innerHTML=rows()});
+$('dbb').addEventListener('change',async e=>{if(e.target.id==='dba'){Y.auto=e.target.checked;keepY();if(Y.auto)sync()}
+  else if(e.target.id==='dbi'&&e.target.files[0]){const o=js(await e.target.files[0].text());if(!o||o.app!=='bo-cong-cu-lop-hoc'||!o.bai){$('dbe').textContent='Tệp này không phải tệp sao lưu của bộ công cụ.';return}
+    if(IDS.some(t=>o.bai[t]&&openDlg(t))){$('dbe').textContent='Thầy đóng bảng soạn đang mở trước.';return}
+    IDS.forEach(t=>{const R=o.bai[t];if(R&&DEF[t][1].every(f=>!R[f]||Array.isArray(R[f]))){writeItems(t,mergeAll(t,null,items(t),R).o);reload(t)}});panel();$('dbe').textContent='Đã thêm các bài trong tệp.'}});
+$('db').addEventListener('click',()=>{panel();$('dbo').showModal()});$('dbz').addEventListener('click',()=>$('dbo').close());
+$('dbo').addEventListener('close',()=>F[cur]&&F[cur].contentWindow.focus());
+status();if(Y.u&&Y.auto)setTimeout(()=>sync(),300);
+
 open(location.hash.slice(1)||get('ctlh_tab',''));
 })();
 </script>
