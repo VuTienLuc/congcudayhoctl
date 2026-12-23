@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Ôn tập kim loại lớp 9</title>
-<meta name="claude:search" content="Trang ôn tập Hoá học (Khoa học tự nhiên 9) về tính chất chung của kim loại và dãy hoạt động hoá học. Học sinh thử phản ứng trong ống nghiệm ảo, đọc kiến thức trọng tâm, xem bài mẫu của 8 dạng, luyện bài tương tự có gợi ý và làm 4 đề ôn có chấm điểm. Giao diện xanh lam dung dịch đồng, cam đồng. Tên gọi khác: đề cương ôn thi học kì I, phiếu luyện tập kim loại.">
+<title>Ôn tập KHTN lớp 8, 9</title>
+<meta name="claude:search" content="Trang ôn tập Khoa học tự nhiên có menu chọn lớp. Lớp 9: tính chất kim loại, dãy hoạt động hoá học, hoá trị, cân bằng. Lớp 8: ôn học kì 1 về phản ứng, oxide, muối, phân bón, mol, tỉ khối, áp suất. Học sinh thử ống nghiệm ảo, bóng bay, bảng tính tan, luyện 8 dạng mỗi lớp và làm 4 đề có chấm điểm. Tên gọi khác: đề cương ôn thi học kì.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +20,11 @@ button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button:dis
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<style>
+#lop{background:var(--ink);padding:0 max(16px,calc((100vw - 1120px)/2));display:flex;gap:4px;flex-wrap:wrap}#lop a{color:var(--bg);text-decoration:none;font-weight:600;padding:12px 14px;min-height:48px;border-bottom:4px solid transparent}#lop a[aria-current=true]{border-color:#dd8452;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+</style>
+<div id="lop" role="navigation" aria-label="Chọn lớp"><a href="#lop-9" id="m9" aria-current="true">Lớp 9: Kim loại</a><a href="#lop-8" id="m8">Lớp 8: Ôn học kì 1</a></div>
+<div id="lop-9">
 
 <style>
 #top{background:var(--blue);color:#fff}#top p{color:#e3f1fb}
@@ -142,7 +147,71 @@ input[type=text]{font-family:inherit;font-weight:600;font-size:16px;width:130px;
 <div id="exam"></div><div id="score" aria-live="polite"></div>
 <div class="row" style="margin-top:16px"><button class="pri" id="submit">Nộp bài</button><button id="redo">Xoá bài, làm lại đề này</button></div>
 </section>
-<footer class="band" style="background:var(--blue);color:#fff;padding-block:24px">Nội dung bám Bài 18, 19 Khoa học tự nhiên 9. Bài làm được lưu trên chính máy này.</footer>
+</div>
+<div id="lop-8" hidden>
+<style>
+.sky{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;height:300px;margin-top:18px;border-bottom:4px solid #dd8452;position:relative}
+.sky button{position:relative;background:none;border:0;padding:0;height:100%;color:#10222f;min-height:0}.sky span{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,92px);transition:bottom .2s}.sky svg{display:block;width:100%;overflow:visible}.sky [aria-pressed=true]{background:none}.sky [aria-pressed=true] ellipse{stroke:#fff;stroke-width:7}
+#k8air{background:#fff;color:#10222f;border-radius:6px;padding:16px 18px;margin-top:16px;min-height:150px}#k8air p{color:#10222f;margin:4px 0}#k8air .eq{font-size:18px}
+@media(max-width:600px){.sky{height:230px;gap:2px}}
+.sol8 td,.sol8 th{text-align:center;padding:4px}.sol8 td:first-child,.sol8 th:first-child{text-align:left}.sol8 button{min-height:44px;width:100%;padding:4px;font-size:15px}.sol8 .k{background:var(--nob);color:var(--no);border-color:var(--no)}.sol8 .i{border-style:dashed}.sol8 [aria-pressed=true]{outline:3px solid var(--cu);outline-offset:1px;background:var(--blue);color:#fff}
+.cz{line-height:2.9}.cz select{font-family:inherit;font-weight:600;font-size:16px;min-height:44px;max-width:100%;padding:4px 8px;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink)}.cz select.r{border-color:var(--ok);background:var(--okb)}.cz select.w{border-color:var(--no);background:var(--nob)}
+.drill .row button{flex:0 1 auto}#k8bar{position:sticky;top:48px;background:var(--bg);border-block:1px solid var(--line);padding:8px 0;z-index:3;margin:16px 0}#k8clock{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}#k8score b{font-size:40px;line-height:1.1;color:var(--cu)}
+</style>
+<header class="band" style="background:var(--blue);color:#fff">
+<h1>Ôn tập học kì 1 KHTN lớp 8</h1>
+<p style="color:#e3f1fb">Các quả bóng bằng nhau, mỗi quả bơm một khí. Quả nào bay lên, quả nào nằm dưới đất? Đoán trước rồi chạm vào từng quả để xem cách tính.</p>
+<div class="sky" id="k8sky"></div><div id="k8air" aria-live="polite"></div>
+</header>
+<nav aria-label="Các phần lớp 8"><a href="#k8-kien-thuc">Kiến thức trọng tâm</a><a href="#k8-tinh-tan">Bảng tính tan</a><a href="#k8-dang-bai">8 dạng bài</a><a href="#k8-luyen-nhanh">Luyện nhanh</a><a href="#k8-de-on">4 đề ôn</a></nav>
+
+<section id="k8-kien-thuc" class="band">
+<h2>Kiến thức trọng tâm</h2>
+<h3>1. Biến đổi vật lí và biến đổi hoá học</h3>
+<div class="two"><div><p><b>Vật lí:</b> chất vẫn là chất cũ, chỉ đổi trạng thái, hình dạng, kích thước.</p><ul><li>Nước đá tan, cồn bay hơi</li><li>Hoà tan đường, cô cạn nước muối</li><li>Nghiền nhỏ, cắt, uốn</li></ul></div><div><p><b>Hoá học:</b> có <b>chất mới</b> tạo thành.</p><ul><li>Đốt cồn, than, nến</li><li>Sắt bị gỉ</li><li>Nung đá vôi thành vôi sống</li></ul></div></div>
+<p>Dấu hiệu có phản ứng: xuất hiện <b>kết tủa</b>, <b>sủi bọt khí</b>, <b>đổi màu</b>, toả nhiệt hoặc phát sáng.</p>
+<p><b>Phản ứng toả nhiệt</b> giải phóng nhiệt: đốt than, xăng, dầu để đun nấu, sưởi ấm, chạy động cơ, phát điện. <b>Phản ứng thu nhiệt</b> phải cung cấp nhiệt liên tục: nung đá vôi.</p>
+<h3>2. Oxide</h3>
+<p>Oxide là hợp chất của oxygen với <b>một</b> nguyên tố khác.</p>
+<table class="stack"><thead><tr><th>Loại</th><th>Tác dụng với</th><th>Ví dụ</th><th>Phương trình</th></tr></thead><tbody>
+<tr><td><b>Oxide base</b></td><td data-l="Tác dụng với">dung dịch acid</td><td data-l="Ví dụ">CaO, Na2O, CuO, MgO</td><td class="eq">CuO + 2HCl -> CuCl2 + H2O</td></tr>
+<tr><td><b>Oxide acid</b></td><td data-l="Tác dụng với">dung dịch base</td><td data-l="Ví dụ">CO2, SO2, SO3, P2O5</td><td class="eq">SO2 + 2NaOH -> Na2SO3 + H2O</td></tr>
+<tr><td><b>Oxide lưỡng tính</b></td><td data-l="Tác dụng với">cả acid và base</td><td data-l="Ví dụ">Al2O3, ZnO</td><td class="eq">Al2O3 + 6HCl -> 2AlCl3 + 3H2O</td></tr>
+<tr><td><b>Oxide trung tính</b></td><td data-l="Tác dụng với">không tác dụng với cả hai</td><td data-l="Ví dụ">CO, NO, N2O</td><td></td></tr></tbody></table>
+<p style="margin-top:12px">Tạo oxide: <span class="eq">2Mg + O2 -t-> 2MgO</span>; <span class="eq">4Al + 3O2 -t-> 2Al2O3</span>; <span class="eq">S + O2 -t-> SO2</span>.</p>
+<h3>3. Muối và cách gọi tên</h3>
+<div class="two"><div><p>Muối tạo thành khi thay ion H<sup>+</sup> của acid bằng <b>ion kim loại</b> hoặc <b>ion ammonium</b> NH4<sup>+</sup>.</p><p>Tên muối = <b>tên kim loại (hoá trị nếu có nhiều hoá trị) + tên gốc acid</b>.</p><p>CuSO4: copper(II) sulfate. Na2SO4: sodium sulfate.</p></div>
+<table><thead><tr><th>Gốc</th><th>Tên</th><th>Nhớ</th></tr></thead><tbody><tr><td>Cl</td><td>chloride</td><td rowspan="2">đuôi <b>-ide</b>: không có O</td></tr><tr><td>S</td><td>sulfide</td></tr><tr><td>SO3</td><td>sulfite</td><td>đuôi <b>-ite</b>: ít O hơn</td></tr><tr><td>SO4</td><td>sulfate</td><td rowspan="3">đuôi <b>-ate</b>: nhiều O</td></tr><tr><td>NO3</td><td>nitrate</td></tr><tr><td>CO3</td><td>carbonate</td></tr></tbody></table></div>
+<h3>4. Phản ứng của muối cần thuộc</h3>
+<table class="stack"><thead><tr><th>Phương trình</th><th>Hiện tượng</th></tr></thead><tbody>
+<tr><td class="eq">BaCl2 + Na2SO4 -> BaSO4 + 2NaCl</td><td>Kết tủa trắng BaSO4</td></tr>
+<tr><td class="eq">CuSO4 + 2NaOH -> Cu(OH)2 + Na2SO4</td><td>Kết tủa xanh lam Cu(OH)2</td></tr>
+<tr><td class="eq">Fe + CuSO4 -> FeSO4 + Cu</td><td>Lớp đồng màu đỏ bám lên đinh sắt, màu xanh của dung dịch nhạt dần</td></tr></tbody></table>
+<h3>5. Phân bón hoá học</h3>
+<div class="mean"><div><b>Phân đạm: nitrogen (N)</b>Lá xanh tốt, thân cành phát triển nhanh.</div><div><b>Phân lân: phosphorus (P)</b>Kích thích ra rễ, ra hoa, đậu quả.</div><div><b>Phân kali: potassium (K)</b>Chịu hạn, chịu rét, chống sâu bệnh, tăng chất lượng nông sản.</div><div><b>Phân N–P–K</b>Phân hỗn hợp, chứa cả ba nguyên tố.</div></div>
+<div class="two" style="margin-top:18px"><div><p><b>Đa lượng:</b> N, P, K. <b>Trung lượng:</b> Ca, Mg, S. <b>Vi lượng:</b> Fe, Zn, Cu, B.</p><p>Phân chuồng, phân xanh là phân <b>hữu cơ</b>: bổ sung chất mùn, làm đất tơi xốp.</p></div><div><p><b>Bón dư thừa:</b> đất thoái hoá, chai cứng; phân trôi xuống ao hồ làm tảo phát triển mạnh, nước thiếu oxygen, cá chết; nông sản tồn dư hại sức khoẻ.</p><p><b>Quy tắc 4 đúng:</b> đúng loại, đúng liều lượng, đúng lúc, đúng nơi (đúng cách).</p></div></div>
+<h3>6. Mol và chất khí</h3>
+<div class="two"><ul><li>n = m : M, suy ra m = n × M</li><li>Khí ở điều kiện chuẩn: V = n × 24,79 (lít)</li><li>Khối lượng mol khí oxygen là 32 g/mol vì phân tử O2 có 2 nguyên tử O</li></ul><ul><li>Tỉ khối so với không khí: d = M : 29</li><li>d > 1: nặng hơn không khí. d < 1: nhẹ hơn không khí</li><li>Thu khí nhẹ bằng cách đẩy không khí thì úp bình, khí nặng thì ngửa bình</li></ul></div>
+<h3>7. Khối lượng riêng và áp suất</h3>
+<div class="two"><ul><li>Khối lượng riêng là khối lượng của <b>một đơn vị thể tích</b> chất đó: D = m : V</li><li>Đơn vị: kg/m³, g/cm³. 1 g/cm³ = 1000 kg/m³</li><li>Áp suất: p = F : S</li></ul><ul><li>Đơn vị áp suất: Pa, N/m², atm, mmHg, bar. 1 Pa = 1 N/m²</li><li>N là đơn vị <b>lực</b>, J là đơn vị năng lượng, không phải áp suất</li><li>Ù tai khi đi máy bay, lên đèo: áp suất khí quyển đổi đột ngột, hai bên màng nhĩ chênh áp, màng nhĩ bị đẩy về phía áp suất nhỏ hơn</li></ul></div>
+</section>
+
+<section id="k8-tinh-tan" class="band soft">
+<h2>Bảng tính tan bấm được</h2>
+<p>Chạm vào một ô để xem công thức, tên gọi và tính tan. Ô màu đỏ là muối không tan.</p>
+<div class="cols"><div class="drill"><div class="scroll"><table class="sol8" id="k8tan"></table></div><p style="margin:12px 0 0;font-size:15px">t: dễ tan; i: ít tan; k: không tan; –: không tồn tại hoặc bị nước phân huỷ.</p></div>
+<div><div class="drill" id="k8tanr" aria-live="polite"></div><h3>Mẹo nhớ</h3><ul><li>Muối của <b>K, Na</b> và muối <b>nitrate</b>: tan hết.</li><li>Muối <b>chloride</b>: tan, trừ AgCl.</li><li>Muối <b>sulfate</b>: tan, trừ BaSO4. Ag2SO4 và CaSO4 ít tan.</li><li>Muối <b>carbonate</b>: không tan, trừ của K, Na.</li></ul></div></div>
+</section>
+
+<section id="k8-dang-bai" class="band"><h2>8 dạng bài trong đề cương</h2><p>Đọc cách làm, xem bài mẫu, rồi tự làm. Sai lần đầu có gợi ý, sai lần hai hiện lời giải.</p><div class="tabs" id="k8tabs"></div><div id="k8dang"></div></section>
+<section id="k8-luyen-nhanh" class="band soft"><h2>Luyện nhanh</h2><p>Câu hỏi đổi liên tục. Đúng 10 câu liền ở mỗi ô là em nắm chắc phần này.</p><div class="cols" id="k8dr"></div></section>
+<section id="k8-de-on" class="band"><h2>4 đề ôn tập học kì 1</h2>
+<p>Mỗi đề đủ 4 phần như đề cương, 45 phút, 10 điểm: 8 câu trắc nghiệm (4đ), 1 câu đúng/sai (1đ), 1 câu điền khuyết (1đ), 2 câu tự luận (4đ). Tự luận làm ra giấy, nộp xong thì tự chấm theo lời giải.</p>
+<div class="tabs" id="k8etabs"></div><p>Cho nguyên tử khối: H 1, C 12, N 14, O 16, Na 23, Mg 24, P 31, S 32, Cl 35,5, Ca 40. Khối lượng mol trung bình của không khí là 29 g/mol.</p>
+<div id="k8bar" class="row"><span id="k8clock">45:00</span><button id="k8tstart">Tính giờ</button><span id="k8done"></span></div>
+<div id="k8exam"></div><div id="k8score" aria-live="polite"></div><div class="row" style="margin-top:16px"><button class="pri" id="k8submit">Nộp bài</button><button id="k8redo">Xoá bài, làm lại đề này</button></div></section>
+</div>
+<footer class="band" style="background:var(--blue);color:#fff;padding-block:24px">Lớp 9 bám Bài 18, 19 Khoa học tự nhiên 9. Lớp 8 bám đề cương ôn tập học kì 1, năm học 2026–2027. Bài làm được lưu trên chính máy này.</footer>
 
 <script>
 {
@@ -352,6 +421,7 @@ function calc(j){const A=S.e[j]?.a||{},r={mc:0,tf:0,nu:0,es:0};E[j].q.forEach((q
 let warn=false;const left=()=>{const A=st().a;return E[S.x].q.filter((q,i)=>q.t==='mc'?A[i]==null:q.t==='nu'?!(A[i]||'').trim():q.t==='tf'?[0,1,2,3].some(j=>A[i]?.[j]==null):false).length};
 function stat(){const z=st();$('done').textContent=z.sub?'Đã nộp bài':`Đã làm ${11-left()}/11 câu trên máy`;
  if(!z.sub){$('score').innerHTML='';return}const c=calc(S.x),m=c.es===0?' Em chấm phần tự luận ở trên để cộng thêm điểm.':'';
+ $('etabs').children[S.x].innerHTML=E[S.x].n+'<br>'+vn(c.tot)+' điểm';
  $('score').innerHTML=`<p style="margin-top:20px"><b>${vn(c.tot)}</b> / 10 điểm</p><p>Trắc nghiệm ${vn(c.mc)}/4, đúng sai ${vn(c.tf)}/1, trả lời ngắn ${vn(c.nu)}/1, tự luận ${vn(c.es)}/4.${m}</p>`}
 $('etabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){S.x=+b.dataset.i;save();exam();tick()}});
 $('exam').addEventListener('input',e=>{const t=e.target,i=+t.closest('[data-q]').dataset.q,q=E[S.x].q[i],A=st().a;
@@ -375,7 +445,192 @@ let C,cs=0;function newC(){let m,g;do{m=pick(VM);g=pick(VG)}while((m[0]==='Ag'&&
 $('co').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {m,g,r}=C,ok=b.dataset.v===r;cs=ok?cs+1:0;put($('cf'),`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Đúng':'Chưa đúng'}: ${r}.</b> ${m[0]} hoá trị ${RM[m[1]]}, ${g[0]} hoá trị ${RM[g[1]]}.</div>`);$('cs').textContent=`Đúng liên tiếp: ${cs}`;newC()});
 cheo();newC();
 S.d=Math.min(7,S.d|0);S.x=Math.min(3,S.x|0);
+window.K={fmt,put,pick,vn,num,order,opts,inp,right,key,mc,nu,tf,es};
 fmt(document.body);lab();dang();newP();newB();exam();tick();
+}
+</script>
+<script>
+{
+const {fmt,put,pick,vn,num,order,opts,inp,right,key,mc,nu,tf,es}=window.K,$=i=>document.getElementById(i);
+const KEY='khtn8-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.e??={};S.d=Math.min(7,S.d|0);S.x=Math.min(3,S.x|0);const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// điền khuyết: {0}…{3} là ô chọn, phương án đầu là đáp án đúng
+const cl=(q,b,e)=>({t:'cl',q,b,e});
+const sao=a=>{const n=a[0].length;return [...a].sort((x,y)=>(x.length*7+x.charCodeAt(x.length-1)*n)%11-(y.length*7+y.charCodeAt(y.length-1)*n)%11||x.localeCompare(y,'vi'))};
+
+// ===== Bóng bay =====
+const G=[['H2','hydrogen',2,'#f6c7b0','2 × 1'],['He','helium',4,'#f3dca0','4'],['CH4','methane',16,'#cfe3b8','12 + 4 × 1'],['N2','nitrogen',28,'#bcd9ee','2 × 14'],['Hơi thở','hơi thở',29,'#e6e9eb',''],['O2','oxygen',32,'#9fcdf0','2 × 16'],['CO2','carbon dioxide',44,'#b9c1c8','12 + 2 × 16'],['SO2','sulfur dioxide',64,'#e8d489','32 + 2 × 16']],uni=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+let gi=6;const bay=m=>m<20;
+$('k8sky').innerHTML=G.map((g,i)=>`<button data-i="${i}" aria-label="Bóng bơm ${g[1]}"><span style="bottom:${bay(g[2])?50-g[2]*1.4:0}%"><svg viewBox="0 0 100 ${bay(g[2])?170:122}" aria-hidden="true"><ellipse cx="50" cy="55" rx="44" ry="52" fill="${g[3]}"/><path d="M22 40q6-24 24-28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M50 106l-7 11h14z" fill="${g[3]}"/>${bay(g[2])?'<path d="M50 117q-10 16 0 28t0 24" fill="none" stroke="#fff" stroke-width="2"/>':''}<text x="50" y="${i===4?56:65}" text-anchor="middle" font-size="${i===4?21:31}" font-weight="700" fill="#10222f">${i===4?'Hơi<tspan x="50" dy="24">thở</tspan>':uni(g[0])}</text></svg></span></button>`).join('');
+function air(){const g=G[gi],d=g[2]/29;$('k8sky').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===gi));
+ put($('k8air'),gi===4?`<b>Bóng thổi bằng miệng: không bay lên</b><p>Hơi thở ra là hỗn hợp, chủ yếu vẫn là N2 và O2, có thêm CO2 và hơi nước, nên nặng gần bằng không khí.</p><p>Khí CO2 trong hơi thở nặng gấp 1,52 lần không khí, vỏ bóng lại có khối lượng, nên cả quả bóng nặng hơn không khí và rơi xuống.</p>`:
+ `<b>Bóng bơm ${g[1]}: ${bay(g[2])?'bay lên':'không bay lên'}</b><p>M(${g[0]}) = ${g[4]===String(g[2])?'':g[4]+' = '}${g[2]} g/mol</p><p class="eq">d = M : 29 = ${g[2]} : 29 ≈ ${d.toFixed(2).replace('.',',')} ${d>1?'>':'<'} 1</p><p>Khí ${g[0]} ${d>1?`nặng gấp khoảng ${d.toFixed(2).replace('.',',')} lần không khí.`:`nhẹ hơn không khí, chỉ nặng bằng khoảng ${d.toFixed(2).replace('.',',')} lần không khí.`}${gi===3?' Chênh lệch quá ít, không đủ nâng vỏ bóng nên bóng vẫn rơi.':''}</p>`)}
+$('k8sky').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gi=+b.dataset.i;air()}});
+
+// ===== Bảng tính tan =====
+const KL=[['K',1,'potassium'],['Na',1,'sodium'],['Ag',1,'silver'],['Ca',2,'calcium'],['Ba',2,'barium'],['Cu',2,'copper(II)']],GO=[['Cl',1,'chloride','ttkttt'],['NO3',1,'nitrate','tttttt'],['SO4',2,'sulfate','ttiikt'],['CO3',2,'carbonate','ttkkk-']],TT={t:'dễ tan trong nước',i:'ít tan trong nước',k:'không tan trong nước','-':'không tồn tại hoặc bị nước phân huỷ'};
+const muoi=(m,g)=>{const x=g[1]>m[1]?2:1,y=m[1]>g[1]?2:1;return m[0]+(x>1?x:'')+(y>1?(g[0]==='Cl'?'Cl2':`(${g[0]})2`):g[0])};
+let ta=4,tb=2;put($('k8tan'),`<thead><tr><th>Gốc</th>${KL.map(k=>`<th>${k[0]}</th>`).join('')}</tr></thead><tbody>${GO.map((g,j)=>`<tr><th>${g[0]}</th>${KL.map((k,i)=>`<td><button data-a="${i}" data-b="${j}" class="${g[3][i]==='-'?'':g[3][i]}" aria-label="${k[2]} ${g[2]}">${g[3][i]==='-'?'–':g[3][i]}</button></td>`).join('')}</tr>`).join('')}</tbody>`);
+function tan(){const m=KL[ta],g=GO[tb],c=g[3][ta];$('k8tan').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===ta&&+b.dataset.b===tb));
+ put($('k8tanr'),`<div class="big" style="margin:0;font-size:32px;line-height:1.4">${muoi(m,g)}</div><p><b>${m[2]} ${g[2]}</b></p><p style="margin:0">${TT[c][0].toUpperCase()+TT[c].slice(1)}.${c==='k'?' Tạo ra chất này trong dung dịch thì thấy kết tủa.':''}</p>`)}
+$('k8tan').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ta=+b.dataset.a;tb=+b.dataset.b;tan()}});
+
+const D=[
+{n:'Vật lí hay hoá học',how:['Tự hỏi: sau quá trình có <b>chất mới</b> không?','Nóng chảy, bay hơi, đông đặc, hoà tan, cô cạn, cắt, nghiền: vật lí.','Cháy, gỉ, nung phân huỷ, lên men: hoá học.','Dấu hiệu phản ứng: kết tủa, bọt khí, đổi màu, toả nhiệt, phát sáng.'],
+ q:'Phân loại: a) Sắt bị gỉ. b) Cồn để hở bị bay hơi. c) Đốt cồn. d) Hoà tan muối vào nước.',s:'<p>a) Sắt thành gỉ sắt, là chất mới: <b>hoá học</b>.</p><p>b) Cồn lỏng thành cồn hơi, vẫn là cồn: <b>vật lí</b>.</p><p>c) Cồn cháy tạo carbon dioxide và nước: <b>hoá học</b>.</p><p>d) Cô cạn lại thu được muối, không có chất mới: <b>vật lí</b>.</p>',
+ l:[mc('Quá trình nào là biến đổi hoá học?',['Đun đường đến khi cháy đen thành than','Đun nước sôi thành hơi','Nghiền đá vôi thành bột','Hoà tan đường vào nước'],'Đường cháy thành than là chất mới. Ba quá trình còn lại chất không đổi.','Quá trình nào làm ra một chất khác hẳn ban đầu?'),
+  mc('Thả viên kẽm vào dung dịch hydrochloric acid. Dấu hiệu có phản ứng là',['có bọt khí thoát ra','viên kẽm chìm xuống đáy','dung dịch trong suốt','viên kẽm có ánh kim'],'Bọt khí là hydrogen, chất mới tạo thành.','Tìm dấu hiệu cho thấy có chất mới xuất hiện.'),
+  mc('Phản ứng nào là phản ứng <b>thu nhiệt</b>?',['Nung đá vôi thành vôi sống','Đốt cháy than','Đốt cháy xăng trong động cơ','Đốt cháy cồn'],'Nung đá vôi phải cung cấp nhiệt liên tục, ngừng đun thì phản ứng dừng. Các phản ứng cháy đều toả nhiệt.','Phản ứng cháy luôn toả nhiệt.')]},
+{n:'Oxide',how:['Đếm nguyên tố: oxide chỉ có <b>2 nguyên tố</b>, một là oxygen.','Kim loại + O: thường là oxide base. Phi kim + O: thường là oxide acid.','Ngoại lệ phải thuộc: Al2O3, ZnO lưỡng tính; CO, NO, N2O trung tính.','Oxide base đi với acid, oxide acid đi với base.'],
+ q:'Phân loại các oxide CaO, SO2, Al2O3, CO. Viết phương trình tạo Al2O3 từ đơn chất.',s:'<p>CaO: oxide base (Ca là kim loại).</p><p>SO2: oxide acid (S là phi kim).</p><p>Al2O3: oxide lưỡng tính. CO: oxide trung tính.</p><p class="eq">4Al + 3O2 -t-> 2Al2O3</p>',
+ l:[mc('Dãy nào gồm toàn oxide acid?',['CO2, SO2, P2O5','CaO, CO2, SO2','CO, SO2, P2O5','Na2O, CuO, CaO'],'C, S, P là phi kim. CO tuy là oxide của phi kim nhưng trung tính.','Loại dãy có oxide kim loại, rồi nhớ lại oxide trung tính.'),
+  mc('Oxide nào phản ứng với dung dịch HCl nhưng không phản ứng với dung dịch NaOH?',['CuO','SO2','Al2O3','CO'],'CuO là oxide base nên chỉ phản ứng với acid. Al2O3 phản ứng với cả hai.','Tìm oxide base.'),
+  nu('Cân bằng P + O2 -> P2O5. Tổng các hệ số (số nguyên tối giản) là bao nhiêu?',11,'','4P + 5O2 -> 2P2O5. Tổng là 4 + 5 + 2 = 11.','P2O5 có 5 O (lẻ) nên nhân đôi thành 2P2O5.',0)]},
+{n:'Muối: tên và tính tan',how:['Đọc tên kim loại trước, gốc acid sau.','Kim loại nhiều hoá trị (Fe, Cu) phải ghi hoá trị trong ngoặc.','Phân biệt: sulf<b>ate</b> SO4, sulf<b>ite</b> SO3, sulf<b>ide</b> S.','Tính tan: tra bảng hoặc dùng 4 mẹo ở phần Bảng tính tan.'],
+ q:'Gọi tên và cho biết tính tan của Na2SO4, CaCO3, AgCl, Cu(NO3)2.',s:'<p>Na2SO4: sodium sulfate, tan.</p><p>CaCO3: calcium carbonate, không tan.</p><p>AgCl: silver chloride, không tan.</p><p>Cu(NO3)2: copper(II) nitrate, tan.</p>',
+ l:[mc('FeCl3 có tên gọi là',['iron(III) chloride','iron(II) chloride','iron chloride','iron(III) chlorate'],'3 Cl hoá trị I nên Fe hoá trị III. Gốc Cl là chloride.','Có 3 Cl hoá trị I, vậy Fe hoá trị mấy?'),
+  mc('Dãy nào gồm các muối đều không tan?',['BaSO4, AgCl, BaCO3','BaSO4, NaCl, CaCO3','K2CO3, AgCl, CaCO3','CuSO4, BaCO3, AgCl'],'Muối của Na, K tan hết; CuSO4 tan.','Loại ngay dãy có muối của K, Na.'),
+  mc('Công thức của calcium nitrate là',['Ca(NO3)2','CaNO3','Ca2NO3','Ca3N2'],'Ca hoá trị II, nhóm NO3 hoá trị I nên cần 2 nhóm NO3.','Dùng quy tắc bắt chéo hoá trị.')]},
+{n:'Hiện tượng và phương trình',how:['Muối + muối hoặc muối + base: đổi chỗ hai phần, xem có chất <b>không tan</b> không.','Kim loại + muối: kim loại mạnh đẩy kim loại yếu ra.','Nêu hiện tượng: kết tủa <b>màu gì</b>, dung dịch đổi màu ra sao.','Viết đúng công thức theo hoá trị rồi mới cân bằng.'],
+ q:'Nhỏ dung dịch NaOH vào dung dịch CuSO4. Nêu hiện tượng và viết phương trình.',s:'<p>Đổi chỗ: Cu đi với OH, Na đi với SO4.</p><p>Cu(OH)2 không tan nên có phản ứng. Hiện tượng: xuất hiện <b>kết tủa màu xanh lam</b>.</p><p class="eq">CuSO4 + 2NaOH -> Cu(OH)2 + Na2SO4</p>',
+ l:[mc('Cho dung dịch BaCl2 vào dung dịch Na2SO4. Hiện tượng là',['xuất hiện kết tủa trắng','xuất hiện kết tủa xanh lam','có bọt khí thoát ra','không có hiện tượng gì'],'BaCl2 + Na2SO4 -> BaSO4 + 2NaCl. BaSO4 màu trắng, không tan.','Đổi chỗ xong, muối nào không tan?'),
+  mc('Nhúng đinh sắt vào dung dịch CuSO4. Lớp chất rắn bám lên đinh là',['Cu, màu đỏ','FeSO4, màu xanh','Cu(OH)2, màu xanh lam','Fe, màu trắng'],'Fe + CuSO4 -> FeSO4 + Cu. Sắt đẩy đồng ra khỏi muối.','Kim loại nào bị đẩy ra khỏi dung dịch?'),
+  nu('Tổng hệ số của phương trình BaCl2 + Na2SO4 -> BaSO4 + NaCl sau khi cân bằng là bao nhiêu?',5,'','BaCl2 + Na2SO4 -> BaSO4 + 2NaCl. Tổng là 1 + 1 + 1 + 2 = 5.','Đếm Cl và Na ở hai vế. Nhớ cộng cả hệ số 1.',0)]},
+{n:'Phân bón',how:['Nhớ theo thứ tự N, P, K: <b>lá, rễ, sức chống chịu</b>.','Câu đúng/sai: cảnh giác các chữ “chỉ”, “luôn”, “không gây ảnh hưởng gì”.','Câu đề xuất biện pháp: viết đủ 2 ý, mỗi ý một câu, bám quy tắc 4 đúng và phân hữu cơ.'],
+ q:'Phân bón dư theo nước mưa trôi xuống ao làm tảo phát triển mạnh, cá chết. Đề xuất 2 biện pháp giảm ô nhiễm do phân bón.',s:'<p>1. Bón phân theo quy tắc 4 đúng: đúng loại, đúng liều lượng, đúng lúc, đúng nơi; không bón trước khi mưa lớn.</p><p>2. Tăng dùng phân hữu cơ, phân vi sinh; giảm lượng phân hoá học.</p>',
+ l:[mc('Cây còi cọc, lá vàng, cần bón loại phân cung cấp nitrogen. Đó là',['phân đạm','phân lân','phân kali','phân vi lượng'],'Phân đạm cung cấp nitrogen, giúp lá xanh tốt.','Nitrogen (N) gắn với lá.'),
+  mc('Nhóm nguyên tố đa lượng gồm',['N, P, K','Ca, Mg, S','Fe, Zn, Cu','B, Cu, N'],'N, P, K là đa lượng; Ca, Mg, S trung lượng; Fe, Zn, Cu, B vi lượng.','Ba nguyên tố ghi trên bao phân hỗn hợp.'),
+  mc('Phát biểu nào <b>sai</b>?',['Bón phân càng nhiều thì năng suất càng tăng','Phân chuồng là phân bón hữu cơ','Phân dư có thể ngấm xuống nước ngầm','Phân lân giúp rễ phát triển'],'Bón quá liều cây không hấp thụ hết, đất thoái hoá, nước ô nhiễm.','Tìm câu nói quá mức.')]},
+{n:'Mol, khối lượng, thể tích khí',how:['Tính M trước. Khí O2, H2, N2 có <b>2 nguyên tử</b>, nhớ nhân 2.','Có m thì n = m : M. Có V thì n = V : 24,79.','Ra số mol rồi mới đổi sang đại lượng đề hỏi.'],
+ q:'Đốt cháy hết 6,4 g S trong oxygen, thu được SO2. Tính thể tích (điều kiện chuẩn) và khối lượng SO2.',s:'<p>n(S) = 6,4 : 32 = 0,2 mol.</p><p class="eq">S + O2 -t-> SO2</p><p>n(SO2) = 0,2 mol.</p><p>V(SO2) = 0,2 × 24,79 = <b>4,958 L</b>.</p><p>m(SO2) = 0,2 × (32 + 2 × 16) = <b>12,8 g</b>.</p>',
+ l:[nu('Tính thể tích của 4,4 g khí CO2 ở điều kiện chuẩn (lít).',2.479,'L','M(CO2) = 44. n = 4,4 : 44 = 0,1 mol. V = 0,1 × 24,79 = 2,479 L.','Tính M(CO2) = 12 + 2 × 16 trước.'),
+  nu('Tính khối lượng của 4,958 L khí O2 ở điều kiện chuẩn (gam).',6.4,'g','n = 4,958 : 24,79 = 0,2 mol. m = 0,2 × 32 = 6,4 g.','Tính số mol từ thể tích. M(O2) là 32, không phải 16.'),
+  nu('Mẩu đá vôi chứa 25 g CaCO3. Số mol CaCO3 là bao nhiêu?',.25,'mol','M = 40 + 12 + 3 × 16 = 100. n = 25 : 100 = 0,25 mol.','M(CaCO3) có 3 nguyên tử O.')]},
+{n:'Tỉ khối so với không khí',how:['Tính M của khí, rồi d = M : 29.','d > 1: nặng hơn. d < 1: nhẹ hơn.','Kết luận viết đủ: khí nặng (nhẹ) hơn không khí, bằng bao nhiêu lần.'],
+ q:'Bạn An nghĩ thổi hơi bằng miệng vào bóng bay, cột chặt rồi thả thì bóng bay lên. Đúng không? Vì sao?',s:'<p>Bạn An nghĩ <b>không đúng</b>.</p><p>d(CO2/kk) = 44 : 29 ≈ 1,52 > 1 nên khí CO2 trong hơi thở nặng hơn không khí, gấp khoảng 1,52 lần.</p><p>Vỏ quả bóng cũng có khối lượng, nên quả bóng không thể bay lên.</p><p>Biết thêm: hơi thở còn nhiều N2, O2, nặng gần bằng không khí, nên cũng không nâng được vỏ bóng.</p>',
+ l:[mc('Khí nào nhẹ hơn không khí?',['CH4','CO2','O2','SO2'],'M(CH4) = 16 < 29. Các khí còn lại có M lớn hơn 29.','So khối lượng mol từng khí với 29.'),
+  nu('Tỉ khối của khí SO2 so với không khí là bao nhiêu? (làm tròn 2 chữ số thập phân)',2.21,'','M(SO2) = 64. d = 64 : 29 ≈ 2,21.','M(SO2) = 32 + 2 × 16.',.011),
+  mc('Thu khí hydrogen bằng cách đẩy không khí thì đặt bình thu',['úp miệng bình xuống','ngửa miệng bình lên','nằm ngang','thế nào cũng được'],'H2 nhẹ hơn không khí (d ≈ 0,07), bay lên nên phải úp bình để giữ khí.','Khí nhẹ sẽ dồn lên phía trên.')]},
+{n:'Khối lượng riêng, áp suất',how:['D = m : V. Đổi đơn vị cho khớp trước khi chia.','p = F : S. F tính bằng N, S tính bằng m², kết quả là Pa.','Câu lí thuyết: loại đơn vị của lực (N), năng lượng (J), khối lượng riêng (kg/m³).'],
+ q:'a) Khối sắt nặng 390 g, thể tích 50 cm³. Tính khối lượng riêng. b) Thùng hàng ép lên sàn lực 500 N, diện tích tiếp xúc 0,25 m². Tính áp suất.',s:'<p>a) D = 390 : 50 = <b>7,8 g/cm³</b> = 7800 kg/m³.</p><p>b) p = 500 : 0,25 = <b>2000 Pa</b>.</p>',
+ l:[nu('Khối nhôm nặng 270 g, thể tích 100 cm³. Khối lượng riêng là bao nhiêu g/cm³?',2.7,'g/cm³','D = 270 : 100 = 2,7 g/cm³.','Lấy khối lượng chia thể tích.'),
+  nu('Một người tác dụng lực 600 N lên sàn, diện tích hai bàn chân 0,03 m². Áp suất là bao nhiêu Pa?',20000,'Pa','p = 600 : 0,03 = 20 000 Pa.','p = F : S.'),
+  mc('Tai bị ù khi máy bay cất cánh, hạ cánh chủ yếu do',['chênh lệch áp suất ở hai bên màng nhĩ','tiếng động cơ quá lớn','nhiệt độ khoang máy bay thay đổi','máy bay chuyển động nhanh'],'Áp suất không khí đổi đột ngột, màng nhĩ bị đẩy về phía áp suất nhỏ hơn.','Nghĩ đến đại lượng của không khí thay đổi theo độ cao.')]}
+];
+const E=[
+{n:'Đề 1: Phản ứng, oxide',q:[
+ mc('Quá trình nào là biến đổi hoá học?',['Đinh sắt để ngoài mưa bị gỉ','Nước đá tan chảy','Hoà tan đường vào nước','Cắt nhỏ dây đồng'],'Gỉ sắt là chất mới.'),
+ mc('Dấu hiệu nào chứng tỏ có phản ứng hoá học?',['Xuất hiện kết tủa hoặc bọt khí','Chất rắn bị nghiền thành bột','Chất rắn nóng chảy','Chất tan tạo dung dịch trong suốt'],'Kết tủa, bọt khí là chất mới tạo thành.'),
+ mc('Quá trình nào là phản ứng toả nhiệt?',['Đốt cháy than','Nung đá vôi','Điện phân nước','Nung potassium permanganate'],'Than cháy toả nhiều nhiệt. Ba quá trình còn lại phải cung cấp năng lượng.'),
+ mc('Oxide là hợp chất của oxygen với',['một nguyên tố hoá học khác','hai nguyên tố hoá học khác','hydrogen và một kim loại','nhóm nguyên tử OH'],'Oxide chỉ gồm 2 nguyên tố, một là oxygen.'),
+ mc('Phương trình nào viết đúng?',['4Al + 3O2 -> 2Al2O3','Al + O2 -> AlO2','2Al + O2 -> 2AlO','4Al + O2 -> 2Al2O'],'Al hoá trị III, O hoá trị II nên oxide là Al2O3.'),
+ mc('Dãy nào gồm toàn oxide base?',['Na2O, CaO, MgO','CO2, SO2, P2O5','CaO, SO2, MgO','Na2O, CO2, CuO'],'Na, Ca, Mg là kim loại. CO2, SO2 là oxide acid.'),
+ mc('Oxide acid phản ứng với dung dịch base tạo thành',['muối và nước','muối và hydrogen','acid và nước','kim loại và nước'],'Ví dụ: SO2 + 2NaOH -> Na2SO3 + H2O.'),
+ mc('Oxide nào phản ứng được với cả dung dịch acid và dung dịch base?',['Al2O3','CO','SO3','Na2O'],'Al2O3 là oxide lưỡng tính.'),
+ tf('Thắp một cây nến.',[['Nến chảy lỏng khi nóng là biến đổi vật lí.',1,'Vẫn là chất cũ, chỉ đổi trạng thái.'],['Nến cháy là biến đổi hoá học.',1,'Tạo ra carbon dioxide và nước.'],['Nến cháy là phản ứng thu nhiệt.',0,'Nến cháy toả nhiệt và phát sáng.'],['Sản phẩm khi nến cháy có khí carbon dioxide.',1,'Nến chứa carbon.']]),
+ cl('Nhỏ dung dịch NaOH vào dung dịch CuSO4, thấy xuất hiện {0} màu {1}. Phương trình: CuSO4 + 2NaOH -> {2} + {3}.',[['kết tủa','bọt khí','kim loại'],['xanh lam','trắng','đỏ'],['Cu(OH)₂','CuOH','CuO'],['Na₂SO₄','NaSO₄','H₂SO₄']],'CuSO4 + 2NaOH -> Cu(OH)2 + Na2SO4. Cu(OH)2 là kết tủa xanh lam.'),
+ es('Hoàn thành và cân bằng: a) Mg + O2; b) S + O2; c) CaO + HCl; d) SO2 + NaOH.',[[.5,'2Mg + O2 -t-> 2MgO'],[.5,'S + O2 -t-> SO2'],[.5,'CaO + 2HCl -> CaCl2 + H2O'],[.5,'SO2 + 2NaOH -> Na2SO3 + H2O']]),
+ es('Đốt cháy hoàn toàn 3,1 g phosphorus trong khí oxygen, thu được P2O5. Tính thể tích O2 cần dùng (điều kiện chuẩn) và khối lượng P2O5.',[[.5,'n(P) = 3,1 : 31 = 0,1 mol'],[.5,'4P + 5O2 -t-> 2P2O5'],[.5,'n(O2) = 0,1 × 5 : 4 = 0,125 mol; V = 0,125 × 24,79 ≈ 3,1 L'],[.5,'n(P2O5) = 0,05 mol; m = 0,05 × 142 = 7,1 g']])]},
+{n:'Đề 2: Muối, phân bón',q:[
+ mc('Muối tạo thành khi thay thế ion H<sup>+</sup> của acid bằng',['ion kim loại hoặc ion ammonium','ion hydroxide','ion chloride','nguyên tử oxygen'],'Ví dụ thay H trong HCl bằng Na được NaCl.'),
+ mc('Na2CO3 có tên gọi là',['sodium carbonate','sodium chloride','sodium sulfate','potassium carbonate'],'Na là sodium, CO3 là carbonate.'),
+ mc('Dãy nào gồm các muối đều không tan trong nước?',['AgCl, BaSO4, CaCO3','NaCl, BaSO4, KNO3','AgNO3, CaCO3, CuSO4','K2CO3, AgCl, BaCl2'],'Muối của Na, K và muối nitrate đều tan.'),
+ mc('Muối nào tan tốt trong nước?',['KNO3','BaSO4','AgCl','CaCO3'],'Muối nitrate và muối của K đều tan.'),
+ mc('Công thức của barium chloride là',['BaCl2','BaCl','Ba2Cl','BaSO4'],'Ba hoá trị II, Cl hoá trị I.'),
+ mc('Phân N–P–K cung cấp các nguyên tố',['nitrogen, phosphorus, potassium','sodium, phosphorus, potassium','nitrogen, lead, potassium','nitrogen, phosphorus, calcium'],'N: nitrogen, P: phosphorus, K: potassium.'),
+ mc('Phân lân có tác dụng chính là',['kích thích ra rễ, ra hoa, đậu quả','làm lá xanh tốt','tăng khả năng chịu hạn, chịu rét','làm đất tơi xốp'],'Phân lân cung cấp phosphorus.'),
+ mc('Phân bón dư trôi xuống ao hồ làm',['tảo phát triển mạnh, nước thiếu oxygen','nước trong hơn','cá lớn nhanh hơn','đất tơi xốp hơn'],'Tảo phát triển rồi chết, phân huỷ làm nước thiếu oxygen, cá có thể chết.'),
+ tf('Về việc sử dụng phân bón cho cây trồng.',[['Bón theo nhu cầu từng loại cây giúp giảm lượng phân dư thừa.',1,'Đây là bón đúng loại, đúng liều.'],['N, P, K là các nguyên tố vi lượng.',0,'N, P, K là đa lượng.'],['Phân chuồng là phân bón hữu cơ.',1,'Phân chuồng bổ sung chất mùn.'],['Nên bón phân ngay trước khi mưa lớn để cây dễ hấp thụ.',0,'Mưa lớn rửa trôi phân xuống ao hồ.']]),
+ cl('Phân đạm cung cấp {0} giúp lá xanh tốt. Phân lân cung cấp {1} giúp rễ phát triển. Phân kali cung cấp {2} giúp cây chịu hạn, chịu rét. Phân N–P–K là loại phân {3}.',[['nitrogen','potassium','calcium'],['phosphorus','nitrogen','iron'],['potassium','phosphorus','sulfur'],['hỗn hợp','hữu cơ','vi lượng']],'Nhớ theo thứ tự N, P, K: lá, rễ, sức chống chịu.'),
+ es('Gọi tên và cho biết tính tan trong nước của: a) AgNO3; b) BaSO4; c) K2CO3; d) CaCl2.',[[.5,'AgNO3: silver nitrate, tan'],[.5,'BaSO4: barium sulfate, không tan'],[.5,'K2CO3: potassium carbonate, tan'],[.5,'CaCl2: calcium chloride, tan']]),
+ es('Nhiều hộ nông dân bón phân hoá học quá liều để cây nhanh lớn. Đề xuất 2 biện pháp giảm ô nhiễm do phân bón hoá học.',[[1,'Bón đúng loại, đúng liều lượng, đúng lúc, đúng nơi theo nhu cầu của từng loại cây và từng giai đoạn sinh trưởng'],[1,'Kết hợp phân hữu cơ (phân chuồng, phân xanh, phân vi sinh), giảm lượng phân hoá học. Ý khác hợp lí vẫn được điểm']])]},
+{n:'Đề 3: Mol, khí, áp suất',q:[
+ mc('Khối lượng riêng của một chất là',['khối lượng của một đơn vị thể tích chất đó','thể tích của một đơn vị khối lượng chất đó','trọng lượng của một đơn vị thể tích chất đó','tích của khối lượng và thể tích'],'D = m : V.'),
+ mc('Đơn vị nào <b>không</b> phải đơn vị áp suất?',['N','Pa','atm','mmHg'],'N (newton) là đơn vị của lực.'),
+ mc('Đơn vị của khối lượng riêng là',['kg/m³','N/m²','Pa','m³/kg'],'Khối lượng (kg) chia thể tích (m³).'),
+ mc('Khi ô tô lên đèo cao, tai bị ù chủ yếu do',['áp suất khí quyển thay đổi đột ngột','nhiệt độ không khí giảm','độ ẩm không khí giảm','tiếng gió quá lớn'],'Hai bên màng nhĩ chênh lệch áp suất, màng nhĩ bị đẩy lệch.'),
+ mc('Khí nào nhẹ hơn không khí?',['H2','O2','CO2','SO2'],'M(H2) = 2 < 29.'),
+ mc('Ở điều kiện chuẩn, 1 mol khí bất kì có thể tích là',['24,79 L','22,4 L','24 L','2,479 L'],'Điều kiện chuẩn: 25 °C, 1 bar. 22,4 L là số của sách cũ.'),
+ mc('Khối lượng mol của CaCO3 là',['100 g/mol','68 g/mol','84 g/mol','124 g/mol'],'40 + 12 + 3 × 16 = 100. Ra 68 là quên nhân 3 cho O.'),
+ mc('Số mol của 3,2 g khí O2 là',['0,1 mol','0,2 mol','0,05 mol','1 mol'],'M(O2) = 32 nên n = 3,2 : 32 = 0,1. Ra 0,2 là dùng nhầm M = 16.'),
+ tf('Có 4 bình khí H2, N2, O2, CO2.',[['Bóng bay bơm khí H2 bay lên được.',1,'d ≈ 0,07, nhẹ hơn không khí rất nhiều.'],['Khí CO2 nặng gấp khoảng 1,52 lần không khí.',1,'44 : 29 ≈ 1,52.'],['Khí N2 nặng hơn không khí.',0,'28 : 29 ≈ 0,97 < 1, nhẹ hơn một chút.'],['Thu khí CO2 bằng cách đẩy không khí thì để ngửa bình.',1,'CO2 nặng nên chìm xuống đáy bình.']]),
+ cl('Khi máy bay cất cánh, áp suất không khí trong khoang {0}. Lúc đó áp suất trong tai giữa {1} áp suất bên ngoài, nên màng nhĩ bị đẩy {2}. Nuốt nước bọt hoặc ngáp giúp {3} áp suất hai bên màng nhĩ.',[['giảm','tăng','không đổi'],['lớn hơn','nhỏ hơn','bằng'],['ra ngoài','vào trong','đứng yên'],['cân bằng','tăng thêm','xoá hết']],'Màng nhĩ luôn bị đẩy về phía có áp suất nhỏ hơn.'),
+ es('Bạn Bình bơm khí CO2 vào bóng bay, buộc chặt rồi thả ra và nghĩ bóng sẽ bay lên. Bình nghĩ đúng không? Vì sao?',[[.5,'Bạn Bình nghĩ không đúng'],[.5,'d(CO2/kk) = 44 : 29 ≈ 1,52'],[.5,'d > 1 nên khí CO2 nặng hơn không khí, gấp khoảng 1,52 lần'],[.5,'Vỏ bóng cũng có khối lượng nên quả bóng rơi xuống, không bay lên']]),
+ es('a) Tính thể tích của 8,8 g khí CO2 ở điều kiện chuẩn. b) Tính khối lượng của 0,15 mol CaCO3. c) Khí O2 nặng hay nhẹ hơn không khí bao nhiêu lần?',[[.5,'a) n(CO2) = 8,8 : 44 = 0,2 mol'],[.5,'V(CO2) = 0,2 × 24,79 = 4,958 L'],[.5,'b) m(CaCO3) = 0,15 × 100 = 15 g'],[.5,'c) d = 32 : 29 ≈ 1,10 > 1, khí O2 nặng hơn không khí khoảng 1,1 lần']])]},
+{n:'Đề 4: Tổng hợp',q:[
+ mc('Quá trình nào là biến đổi vật lí?',['Cô cạn nước muối thu được muối ăn','Đốt cháy cồn','Sắt bị gỉ','Nung đá vôi thành vôi sống'],'Muối vẫn là muối, không có chất mới.'),
+ mc('Cho viên kẽm vào dung dịch hydrochloric acid. Khí thoát ra là',['hydrogen','oxygen','chlorine','carbon dioxide'],'Zn + 2HCl -> ZnCl2 + H2.'),
+ mc('Oxide nào phản ứng với dung dịch NaOH tạo muối và nước?',['SO2','CaO','CuO','CO'],'SO2 là oxide acid. CO là oxide trung tính.'),
+ mc('FeSO4 có tên gọi là',['iron(II) sulfate','iron(III) sulfate','iron(II) sulfite','iron(II) sulfide'],'Gốc SO4 hoá trị II nên Fe hoá trị II; SO4 là sulfate.'),
+ mc('Cặp dung dịch nào trộn vào nhau tạo kết tủa?',['BaCl2 và Na2SO4','NaCl và KNO3','Na2SO4 và KNO3','CuCl2 và NaNO3'],'BaSO4 không tan, tạo kết tủa trắng.'),
+ mc('Muốn cây tăng khả năng chịu rét, chịu hạn thì bón',['phân kali','phân đạm','phân lân','vôi bột'],'Phân kali cung cấp potassium.'),
+ mc('Dãy nào chỉ gồm đơn vị đo áp suất?',['Pa, N/m², mmHg, bar','N, Pa, kg/m³, atm','N/m, mmHg, m/s, bar','Pa, N/s, atm, m²'],'N là lực, kg/m³ là khối lượng riêng, m/s là tốc độ.'),
+ mc('Khối lượng của 4,958 L khí O2 ở điều kiện chuẩn là',['6,4 g','3,2 g','12,8 g','7,1 g'],'n = 0,2 mol, m = 0,2 × 32 = 6,4 g. Ra 3,2 là dùng nhầm M = 16; ra 7,1 là dùng nhầm 22,4.'),
+ tf('Cho dung dịch barium chloride vào dung dịch sodium sulfate.',[['Xuất hiện kết tủa màu trắng.',1,'Kết tủa là BaSO4.'],['Chất kết tủa là NaCl.',0,'NaCl tan. Kết tủa là BaSO4.'],['Phương trình là BaCl2 + Na2SO4 -> BaSO4 + 2NaCl.',1,'Đã cân bằng: 2 Na, 2 Cl ở mỗi vế.'],['Trong dung dịch sau phản ứng có sodium chloride.',1,'NaCl tan trong nước.']]),
+ cl('Nhúng đinh sắt sạch vào dung dịch CuSO4, thấy lớp kim loại màu {0} bám lên đinh, màu xanh của dung dịch {1}. Phương trình: Fe + CuSO4 -> {2} + {3}.',[['đỏ','trắng','đen'],['nhạt dần','đậm dần','không đổi'],['FeSO₄','Fe₂(SO₄)₃','FeS'],['Cu','CuO','Cu₂O']],'Sắt đẩy đồng ra khỏi dung dịch muối: Fe + CuSO4 -> FeSO4 + Cu.'),
+ es('Cho 4,8 g Mg phản ứng hết với dung dịch HCl dư, tạo thành MgCl2 và khí H2. Tính thể tích H2 (điều kiện chuẩn) và khối lượng MgCl2.',[[.5,'n(Mg) = 4,8 : 24 = 0,2 mol'],[.5,'Mg + 2HCl -> MgCl2 + H2'],[.5,'n(H2) = 0,2 mol; V = 0,2 × 24,79 = 4,958 L'],[.5,'n(MgCl2) = 0,2 mol; m = 0,2 × 95 = 19 g']]),
+ es('Sau những trận mưa lớn, ao cá cạnh ruộng rau bón nhiều phân đạm bị nổi váng tảo và cá chết. Giải thích và đề xuất 2 biện pháp khắc phục.',[[.5,'Phân đạm dư theo nước mưa trôi xuống ao, làm tảo phát triển mạnh'],[.5,'Tảo chết và phân huỷ làm nước thiếu oxygen, cá bị ngạt và chết'],[.5,'Bón đúng loại, đúng liều, đúng lúc, đúng nơi; không bón trước khi mưa lớn'],[.5,'Dùng thêm phân hữu cơ, phân vi sinh, giảm phân hoá học']])]}
+];
+
+// ===== Dạng bài =====
+const tries={};
+function dang(){const i=S.d,d=D[i];$('k8tabs').innerHTML=D.map((x,j)=>`<button data-i="${j}" aria-pressed="${j===i}">${j+1}. ${x.n}</button>`).join('');
+ put($('k8dang'),`<div class="cols"><div><h3 style="margin-top:0">Cách làm</h3><ol>${d.how.map(x=>`<li>${x}</li>`).join('')}</ol></div><div class="sol"><b>Bài mẫu</b><p>${d.q}</p><b>Lời giải</b>${d.s}</div></div><h3>Luyện tương tự</h3>${d.l.map((q,j)=>`<div class="q" data-j="${j}"><p><b>Câu ${j+1}.</b> ${q.q}</p>${q.t==='mc'?opts(q,'k8l'+i+j):inp(q,'k8l'+i+j)}<button class="pri" data-c="${j}">Kiểm tra</button><div class="f" aria-live="polite"></div></div>`).join('')}${i<7?'<button id="k8next">Sang dạng tiếp theo</button>':''}`);d.l.forEach((_,j)=>tries[i+'-'+j]=0)}
+$('k8tabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){S.d=+b.dataset.i;save();dang()}});
+$('k8dang').addEventListener('click',e=>{if(e.target.id==='k8next'){S.d++;save();dang();$('k8-dang-bai').scrollIntoView();return}
+ const b=e.target.closest('[data-c]');if(!b)return;const j=+b.dataset.c,q=D[S.d].l[j],box=b.closest('.q'),f=box.querySelector('.f');let v;
+ if(q.t==='mc'){const c=box.querySelector('input:checked');if(!c)return put(f,'<div class="fb ex">Em chọn một phương án đã nhé.</div>');v=+c.value}else{v=box.querySelector('input').value.replace(/(\d)[ .](?=\d{3}$)/,'$1');if(isNaN(num(v)))return put(f,'<div class="fb ex">Em điền một số vào ô, ví dụ 2,5.</div>')}
+ const lock=()=>{b.disabled=true;box.querySelectorAll('input').forEach(x=>x.disabled=true);if(q.t==='mc')box.querySelector('[data-o="0"]').classList.add('r')};
+ if(right(q,v)){lock();put(f,`<div class="fb ok"><b>Đúng.</b> ${q.e}</div>`)}else if(++tries[S.d+'-'+j]<2)put(f,`<div class="fb no"><b>Chưa đúng.</b> Gợi ý: ${q.h}</div>`);
+ else{if(q.t==='mc')box.querySelector(`[data-o="${v}"]`).classList.add('w');lock();put(f,`<div class="fb ex"><b>Đáp án: ${key(q)}.</b> ${q.e}</div>`)}});
+
+// ===== Luyện nhanh: mỗi ô trả về {q, o:[phương án], a, e} hoặc {q, n:số, u, e} =====
+const BD=[['Nước đá tan',0],['Cồn để hở bị bay hơi',0],['Hoà tan muối vào nước',0],['Cô cạn nước muối',0],['Nghiền đá vôi thành bột',0],['Uốn cong dây đồng',0],['Sắt nung nóng chảy ra',0],['Nước bốc hơi tạo mây',0],['Đốt cồn',1],['Than cháy',1],['Sắt bị gỉ',1],['Nung đá vôi thành vôi sống',1],['Đường cháy thành than',1],['Kẽm tan trong acid, sủi bọt khí',1],['Thức ăn bị ôi thiu',1],['Đốt dây magnesium cháy sáng',1]],
+OX=[['CaO',0],['Na2O',0],['CuO',0],['MgO',0],['K2O',0],['CO2',1],['SO2',1],['SO3',1],['P2O5',1],['Al2O3',2],['ZnO',2],['CO',3],['NO',3],['N2O',3]],LO=['Oxide base','Oxide acid','Lưỡng tính','Trung tính'],LY=['oxide của kim loại, phản ứng với acid','oxide của phi kim, phản ứng với base','phản ứng với cả acid và base','không phản ứng với acid lẫn base'],
+MM=[['H2',2,1],['O2',32,1],['N2',28,1],['CO2',44,1],['SO2',64,1],['CaCO3',100,0],['MgO',40,0],['NaOH',40,0]];
+const DR=[['Vật lí hay hoá học?',()=>{const [t,h]=pick(BD);return{q:t,o:['Vật lí','Hoá học'],a:h,e:h?'có chất mới tạo thành.':'không có chất mới.'}}],
+['Oxide này thuộc loại nào?',()=>{const [t,h]=pick(OX);return{q:t,o:LO,a:h,e:`${t} là ${LY[h]}.`}}],
+['Muối này có tan không?',()=>{let m,g,c;do{const i=Math.random()*6|0;g=pick(GO);m=KL[i];c=g[3][i]}while(c==='-'||(c==='t'&&Math.random()<.5));return{q:`${muoi(m,g)} (${m[2]} ${g[2]})`,o:['Dễ tan','Ít tan','Không tan'],a:'tik'.indexOf(c),e:`${muoi(m,g)} ${TT[c]}.`}}],
+['Tính nhanh số mol',()=>{const [t,M,kh]=pick(MM),n=pick([.1,.2,.25,.3,.5]),z=pick(kh?[0,1,2,3]:[0,1]),m=vn(n*M),V=vn(n*24.79);return z===0?{q:`${m} g ${t} là bao nhiêu mol?`,n,u:'mol',e:`n = ${m} : ${M} = ${vn(n)} mol.`}:z===1?{q:`${vn(n)} mol ${t} nặng bao nhiêu gam?`,n:n*M,u:'g',e:`m = ${vn(n)} × ${M} = ${m} g.`}:z===2?{q:`${vn(n)} mol khí ${t} có thể tích bao nhiêu lít (điều kiện chuẩn)?`,n:n*24.79,u:'L',e:`V = ${vn(n)} × 24,79 = ${V} L.`}:{q:`${V} L khí ${t} (điều kiện chuẩn) là bao nhiêu mol?`,n,u:'mol',e:`n = ${V} : 24,79 = ${vn(n)} mol.`}}]];
+$('k8dr').innerHTML=DR.map((d,i)=>`<div class="drill" data-i="${i}"><h3 style="margin-top:0">${d[0]}</h3><div class="big" style="line-height:1.4"></div><div class="row a"></div><div class="f" aria-live="polite"></div><p class="s" style="margin:12px 0 0"></p></div>`).join('');
+const cur=[],str=[0,0,0,0],box=i=>$('k8dr').children[i];
+function next(i){let q;do q=DR[i][1]();while(cur[i]&&cur[i].q===q.q);cur[i]=q;const b=box(i);put(b.querySelector('.big'),q.q);b.querySelector('.a').innerHTML=q.o?q.o.map((x,j)=>`<button data-v="${j}">${x}</button>`).join(''):`<input type="text" inputmode="decimal" autocomplete="off" style="width:130px" id="k8n" aria-label="Kết quả"><span>${q.u}</span><button class="pri" data-v="n">Kiểm tra</button>`}
+function ans(i,v){const q=cur[i],b=box(i),f=b.querySelector('.f');let ok;if(q.o)ok=v===q.a;else{const x=num(b.querySelector('input').value);if(isNaN(x))return put(f,'<div class="fb ex">Em điền một số vào ô, ví dụ 2,5.</div>');ok=Math.abs(x-q.n)<=q.n*.012}
+ str[i]=ok?str[i]+1:0;put(f,`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Đúng':'Chưa đúng'}.</b> ${i===0?q.q+': '+q.o[q.a].toLowerCase()+', ':''}${q.e}</div>`);b.querySelector('.s').textContent='Đúng liên tiếp: '+str[i];next(i)}
+$('k8dr').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)ans(+b.closest('.drill').dataset.i,b.dataset.v==='n'?null:+b.dataset.v)});
+$('k8dr').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='k8n'){ans(3);$('k8n').focus()}});
+
+// ===== Đề ôn =====
+const st=()=>S.e[S.x]??={a:{},sub:false},H={0:'Phần 1. Trắc nghiệm',8:'Phần 2. Đúng hay sai',9:'Phần 3. Điền khuyết',10:'Phần 4. Tự luận'};let warn=false;
+function calc(j){const A=S.e[j]?.a||{},r={mc:0,tf:0,cl:0,es:0};E[j].q.forEach((q,i)=>{const v=A[i];if(q.t==='mc')r.mc+=v===0?.5:0;if(q.t==='tf')q.s.forEach((s,n)=>r.tf+=v?.[n]===s[1]?.25:0);if(q.t==='cl')q.b.forEach((b,n)=>r.cl+=v?.[n]===b[0]?.25:0);if(q.t==='es')q.r.forEach((s,n)=>r.es+=v?.[n]?s[0]:0)});r.tot=r.mc+r.tf+r.cl+r.es;return r}
+const left=()=>{const A=st().a;return E[S.x].q.filter((q,i)=>q.t==='mc'?A[i]==null:q.t==='es'?false:[0,1,2,3].some(j=>A[i]?.[j]==null||A[i][j]==='')).length};
+function stat(){const z=st();$('k8done').textContent=z.sub?'Đã nộp bài':`Đã làm ${10-left()}/10 câu trên máy`;if(!z.sub){$('k8score').innerHTML='';return}const c=calc(S.x);
+ $('k8etabs').children[S.x].innerHTML=E[S.x].n+'<br>'+vn(c.tot)+' điểm';
+ $('k8score').innerHTML=`<p style="margin-top:20px;font-size:18px"><b>${vn(c.tot)}</b> / 10 điểm</p><p>Trắc nghiệm ${vn(c.mc)}/4, đúng sai ${vn(c.tf)}/1, điền khuyết ${vn(c.cl)}/1, tự luận ${vn(c.es)}/4.${c.es?'':' Em chấm phần tự luận ở trên để cộng thêm điểm.'}</p>`}
+function exam(){const z=st(),ex=E[S.x],A=z.a,sub=z.sub;
+ $('k8etabs').innerHTML=E.map((x,j)=>`<button data-i="${j}" aria-pressed="${j===S.x}">${x.n}${S.e[j]?.sub?'<br>'+vn(calc(j).tot)+' điểm':''}</button>`).join('');
+ put($('k8exam'),ex.q.map((q,i)=>{const id=`k8e${S.x}_${i}`,v=A[i];let h=(H[i]?`<h3 class="part">${H[i]}</h3>`:'')+`<div class="q" data-q="${i}">`;
+ if(q.t==='cl')h+=`<p class="cz"><b>Câu ${i+1}.</b> `+q.q.replace(/\{(\d)\}/g,(_,n)=>`<select id="${id}_${n}" data-s="${n}" aria-label="Chỗ trống ${+n+1}"${sub?` disabled class="${v?.[n]===q.b[n][0]?'r':'w'}"`:''}><option value="">(${+n+1}) chọn</option>${sao(q.b[n]).map(o=>`<option${v?.[n]===o?' selected':''}>${o}</option>`).join('')}</select>`)+'</p>'+(sub?`<div class="fb ex"><p><b>Đáp án:</b> ${q.b.map((b,n)=>`(${n+1}) ${b[0]}`).join('; ')}.</p><p>${q.e}</p></div>`:'');
+ else h+=`<p><b>Câu ${i+1}.</b> ${q.q}</p>`;
+ if(q.t==='mc')h+=opts(q,id,v)+(sub?`<div class="fb ${right(q,v)?'ok':'no'}"><b>${right(q,v)?'Đúng':`Đáp án: ${key(q)}`}.</b> ${q.e}</div>`:'');
+ if(q.t==='tf')h+=q.s.map((s,j)=>`<div class="tf"><span>${'abcd'[j]}) ${s[0]}</span><span class="row">${[1,0].map(y=>`<label><input type="radio" name="${id}_${j}" data-s="${j}" value="${y}"${v?.[j]===y?' checked':''}>${y?'Đúng':'Sai'}</label>`).join('')}</span>${sub?`<div class="fb ${v?.[j]===s[1]?'ok':'no'}">${s[1]?'Đúng':'Sai'}. ${s[2]}</div>`:''}</div>`).join('');
+ if(q.t==='es')h+=sub?`<div class="fb ex"><p><b>Lời giải. Đánh dấu những ý em làm đúng để cộng điểm:</b></p>${q.r.map((r,j)=>`<label class="opt" style="margin:6px 0"><input type="checkbox" id="${id}_${j}" data-r="${j}"${v?.[j]?' checked':''}><span>${r[1]} <b>(${vn(r[0])}đ)</b></span></label>`).join('')}</div>`:'<p style="color:var(--mut)">Làm ra giấy. Lời giải hiện sau khi nộp bài.</p>';
+ return h+'</div>'}).join(''));
+ if(sub)$('k8exam').querySelectorAll('.q').forEach((b,i)=>{const q=ex.q[i];if(q.t!=='es')b.querySelectorAll('input').forEach(x=>x.disabled=true);if(q.t==='mc'){b.querySelector('[data-o="0"]').classList.add('r');if(A[i]>0)b.querySelector(`[data-o="${A[i]}"]`).classList.add('w')}});
+ $('k8submit').disabled=sub;$('k8submit').textContent=sub?'Đã nộp':'Nộp bài';warn=false;stat()}
+$('k8etabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){S.x=+b.dataset.i;save();exam();tick()}});
+$('k8exam').addEventListener('input',e=>{const t=e.target,i=+t.closest('[data-q]').dataset.q,q=E[S.x].q[i],A=st().a;if(q.t==='mc')A[i]=+t.value;else if(q.t==='tf')(A[i]??={})[t.dataset.s]=+t.value;else if(q.t==='cl')(A[i]??={})[t.dataset.s]=t.value;else(A[i]??={})[t.dataset.r]=t.checked;save();stat()});
+$('k8submit').addEventListener('click',()=>{const n=left();if(n&&!warn){warn=true;$('k8score').innerHTML=`<p style="margin-top:16px">Còn ${n} câu chưa làm xong. Bấm “Vẫn nộp” nếu em muốn nộp luôn.</p>`;$('k8submit').textContent='Vẫn nộp';return}st().sub=true;delete st().end;save();exam();tick();$('k8score').scrollIntoView({block:'center'})});
+$('k8redo').addEventListener('click',()=>{S.e[S.x]={a:{},sub:false};save();exam();tick();$('k8-de-on').scrollIntoView()});
+$('k8tstart').addEventListener('click',()=>{const z=st();if(z.end)delete z.end;else z.end=Date.now()+27e5;save();tick()});
+function tick(){const z=st(),s=z.end?Math.max(0,Math.round((z.end-Date.now())/1000)):2700;$('k8clock').textContent=z.end&&!s?'Hết giờ':`${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;$('k8tstart').textContent=z.end?'Đặt lại giờ':'Tính giờ';$('k8tstart').hidden=z.sub}
+setInterval(tick,1000);air();tan();dang();[0,1,2,3].forEach(next);exam();tick();
+// ===== Menu chọn lớp: #lop-8 hoặc #k8-... mở lớp 8, còn lại mở lớp 9 =====
+function mo(){const h=location.hash.slice(1),t=h&&document.getElementById(h),l8=!!(t&&t.closest('#lop-8'));$('lop-8').hidden=!l8;$('lop-9').hidden=l8;$('m8').setAttribute('aria-current',l8);$('m9').setAttribute('aria-current',!l8);if(t){if(h==='lop-8'||h==='lop-9')scrollTo(0,0);else t.scrollIntoView()}}
+addEventListener('hashchange',mo);
+// một số khung xem không đổi hash, nên tự mở khi bấm menu
+for(const [m,l] of [['m8','lop-8'],['m9','lop-9']])$(m).addEventListener('click',e=>{e.preventDefault();try{history.replaceState(null,'','#'+l)}catch(x){}if(location.hash!=='#'+l)location.hash=l;mo()});
+mo();
 }
 </script>
 </body></html>
