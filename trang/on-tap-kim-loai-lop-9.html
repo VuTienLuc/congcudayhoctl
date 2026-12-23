@@ -41,7 +41,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 <svg id="tube" viewBox="0 0 270 320" role="img" aria-label="Ống nghiệm minh hoạ phản ứng"></svg>
 <div id="res" aria-live="polite"></div></div>
 </header>
-<nav aria-label="Các phần"><a href="#kien-thuc">Kiến thức trọng tâm</a><a href="#dang-bai">8 dạng bài</a><a href="#luyen-nhanh">Luyện nhanh</a><a href="#de-on">4 đề ôn</a></nav>
+<nav aria-label="Các phần"><a href="#kien-thuc">Kiến thức trọng tâm</a><a href="#hoa-tri">Hoá trị, cân bằng</a><a href="#dang-bai">8 dạng bài</a><a href="#luyen-nhanh">Luyện nhanh</a><a href="#de-on">4 đề ôn</a></nav>
 
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -71,6 +71,38 @@ ul,ol{margin:0 0 12px;padding-left:22px}li{margin:4px 0;max-width:70ch}.ser{font
 </section>
 
 <style>
+.val{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:16px 0}.val>div{border-top:3px solid var(--cu);padding-top:10px}.val b.r{font-size:34px;line-height:1.1;color:var(--cu);display:block}@media(max-width:760px){.val{grid-template-columns:minmax(0,1fr)}}
+.cross{font-size:clamp(26px,5vw,38px);font-weight:700;margin:14px 0 6px;line-height:1.5}.cross sup{color:var(--cu);font-size:.55em;margin-left:2px}.pickr button{min-width:52px;padding:8px 10px}.num td,.num th{padding-right:8px}.num td:nth-child(n+2){font-weight:600;white-space:nowrap}@media(max-width:600px){.num{font-size:14px}}
+</style>
+<section id="hoa-tri" class="band soft">
+<h2>Hoá trị và mẹo cân bằng</h2>
+<p>Viết sai công thức thì cân bằng kiểu gì cũng sai. Thuộc hoá trị trước, cân bằng sau.</p>
+<h3>1. Hoá trị dùng trong Bài 18, 19</h3>
+<div class="val"><div><b class="r">I</b><p><b>K, Na, Ag, H, Cl</b><br>Nhóm <b>OH</b>, nhóm <b>NO3</b></p><p>Câu nhớ: <b>K</b>hông <b>N</b>ên <b>Ă</b>n <b>H</b>ành <b>C</b>hua.</p></div>
+<div><b class="r">II</b><p><b>Mg, Ca, Ba, Zn, Cu, Pb, O</b><br>Nhóm <b>SO4</b>, S trong muối sulfide</p><p>Câu nhớ: <b>M</b>ẹ <b>C</b>ần <b>B</b>a <b>Z</b>úp <b>C</b>uốc <b>P</b>hần <b>Ổ</b>i.</p></div>
+<div><b class="r">III</b><p><b>Al</b> luôn là III</p><p>Câu nhớ: <b>Al</b> là <b>A</b>nh <b>Ba</b>.</p></div></div>
+<p><b>Sắt có hai hoá trị.</b> Gặp HCl, H2SO4 loãng, dung dịch muối đồng hoặc S thì ra <b>Fe(II)</b>. Gặp Cl2 thì ra <b>Fe(III)</b>. Gặp O2 hoặc hơi nước nóng thì ra Fe3O4.</p>
+<div class="cols"><div class="drill"><h3 style="margin-top:0">2. Quy tắc bắt chéo</h3><p>Hoá trị của bên này thành chỉ số của bên kia, rồi rút gọn. Chọn thử:</p><div class="row pickr" id="vm"></div><div class="row pickr" id="vg" style="margin-top:8px"></div><div id="vr" aria-live="polite"></div></div>
+<div class="drill"><h3 style="margin-top:0">3. Em tự lập công thức</h3><div class="big" id="cq" style="line-height:1.4"></div><div class="row" id="co"></div><div id="cf" aria-live="polite"></div><p id="cs" style="margin:12px 0 0"></p></div></div>
+<h3>4. Năm mẹo cân bằng</h3>
+<div class="two"><ol><li><b>Chỉ thêm hệ số đứng trước, không sửa chỉ số.</b> Thiếu Cl thì viết 2HCl, không đổi MgCl2 thành MgCl.</li><li><b>Theo thứ tự:</b> kim loại, rồi phi kim hoặc nhóm nguyên tử, rồi H, cuối cùng đếm O để kiểm tra.</li><li><b>Coi nhóm SO4, NO3 là một khối.</b> Al2(SO4)3 có 3 nhóm SO4 nên cần 3H2SO4.</li></ol>
+<ol start="4"><li><b>Lẻ thì nhân đôi.</b> Al2O3 có 3 O (lẻ), O2 luôn chẵn. Nhân đôi thành 2Al2O3 có 6 O, suy ra 3O2, rồi 4Al.</li><li><b>Dò lại bằng phép nhân.</b> Số nguyên tử bằng hệ số nhân chỉ số: 3H2SO4 có 3 × 2 = 6 H, nên vế kia cần 3H2.</li></ol></div>
+<h3>5. Bảng hệ số theo hoá trị kim loại</h3>
+<p>Biết hoá trị là đọc ra hệ số, theo đúng thứ tự các chất trong phương trình. Dùng để làm nhanh hoặc dò lại kết quả.</p>
+<table class="num"><thead><tr><th>Kim loại tác dụng với</th><th>Hoá trị I</th><th>Hoá trị II</th><th>Hoá trị III</th></tr></thead><tbody>
+<tr><td>HCl, tạo muối + H2</td><td>2, 2, 2, 1</td><td>1, 2, 1, 1</td><td>2, 6, 2, 3</td></tr>
+<tr><td>H2SO4 loãng, tạo muối + H2</td><td>2, 1, 1, 1</td><td>1, 1, 1, 1</td><td>2, 3, 1, 3</td></tr>
+<tr><td>O2, tạo oxide (trừ Fe)</td><td>4, 1, 2</td><td>2, 1, 2</td><td>4, 3, 2</td></tr>
+<tr><td>Cl2, tạo muối</td><td>2, 1, 2</td><td>1, 1, 1</td><td>2, 3, 2</td></tr>
+<tr><td>AgNO3, tạo muối + Ag</td><td>không dùng</td><td>1, 2, 1, 2</td><td>1, 3, 1, 3</td></tr>
+<tr><td>H2O, tạo base + H2</td><td>2, 2, 2, 1</td><td>1, 2, 1, 1</td><td>không dùng</td></tr></tbody></table>
+<p style="margin-top:12px">Ví dụ Al (III) với HCl đọc 2, 6, 2, 3: <span class="eq">2Al + 6HCl -> 2AlCl3 + 3H2</span>. Zn (II) với AgNO3 đọc 1, 2, 1, 2: <span class="eq">Zn + 2AgNO3 -> Zn(NO3)2 + 2Ag</span>.</p>
+<h3>6. Làm mẫu một câu: Al + H2SO4 loãng</h3>
+<div class="sol"><p>Lập công thức muối: Al (III) và SO4 (II), bắt chéo được Al2(SO4)3.</p><p>Kim loại: vế phải có 2 Al, thêm 2 trước Al.</p><p>Nhóm: vế phải có 3 nhóm SO4, thêm 3 trước H2SO4.</p><p>H: vế trái có 6 H, thêm 3 trước H2.</p><p class="eq">2Al + 3H2SO4 -> Al2(SO4)3 + 3H2</p></div>
+<p style="margin-top:14px">Xong phần này, em sang <a href="#luyen-nhanh" style="color:var(--link)">Luyện nhanh</a> để tập điền hệ số.</p>
+</section>
+
+<style>
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 24px}.tabs button{text-align:left;font-size:15px}@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 .sol{border-left:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
@@ -80,16 +112,16 @@ ul,ol{margin:0 0 12px;padding-left:22px}li{margin:4px 0;max-width:70ch}.ser{font
 .fb{border-radius:6px;padding:10px 14px;margin:10px 0 0}.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--nob);color:var(--no)}.fb.ex{background:var(--soft)}.soft .fb.ex{background:var(--bg)}.fb p{margin:3px 0}
 input[type=text]{font-family:inherit;font-weight:600;font-size:16px;width:130px;min-height:44px;padding:6px 10px;border:1.5px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--ink)}
 </style>
-<section id="dang-bai" class="band soft">
+<section id="dang-bai" class="band">
 <h2>8 dạng bài hay gặp</h2>
 <p>Mỗi dạng đọc cách làm, xem bài mẫu, rồi tự làm phần luyện tương tự. Sai lần đầu có gợi ý, sai lần hai mới hiện lời giải.</p>
 <div class="tabs" id="tabs"></div><div id="dang"></div>
 </section>
 
 <style>
-.drill{border:1.5px solid var(--line);border-radius:6px;padding:18px}.drill .big{font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:6px 0 14px;line-height:1.9}.drill input[type=text]{width:46px;padding:4px;text-align:center}
+.drill{background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:18px}.drill .big{font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:6px 0 14px;line-height:1.9}.drill input[type=text]{width:46px;padding:4px;text-align:center}
 </style>
-<section id="luyen-nhanh" class="band">
+<section id="luyen-nhanh" class="band soft">
 <h2>Luyện nhanh</h2><p>Câu hỏi đổi liên tục. Đúng 10 câu liền ở mỗi ô là em nắm chắc phần này.</p>
 <div class="cols"><div class="drill"><h3 style="margin-top:0">Có phản ứng hay không?</h3><div class="big" id="pq"></div><div class="row"><button id="pyes">Có phản ứng</button><button id="pno">Không phản ứng</button></div><div id="pf" aria-live="polite"></div><p id="ps" style="margin:12px 0 0"></p></div>
 <div class="drill"><h3 style="margin-top:0">Điền hệ số cân bằng</h3><div class="big" id="bq"></div><div class="row"><button class="pri" id="bc">Kiểm tra</button><button id="bn">Câu khác</button></div><div id="bf" aria-live="polite"></div><p id="bs" style="margin:12px 0 0"></p></div></div>
@@ -330,6 +362,18 @@ $('redo').addEventListener('click',()=>{S.e[S.x]={a:{},sub:false};save();exam();
 $('tstart').addEventListener('click',()=>{const z=st();if(z.end)delete z.end;else z.end=Date.now()+27e5;save();tick()});
 function tick(){const z=st(),s=z.end?Math.max(0,Math.round((z.end-Date.now())/1000)):2700;$('clock').textContent=z.end&&!s?'Hết giờ':`${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;$('tstart').textContent=z.end?'Đặt lại giờ':'Tính giờ';$('tstart').hidden=z.sub}
 setInterval(tick,1000);
+// ===== Hoá trị =====
+const VM=[['Na',1],['K',1],['Ag',1],['Mg',2],['Ca',2],['Zn',2],['Cu',2],['Fe',2,'Fe(II)'],['Fe',3,'Fe(III)'],['Al',3]],VG=[['Cl',1],['OH',1],['NO3',1],['SO4',2],['O',2]],RM=['','I','II','III'];
+const ct=(m,x,g,y)=>m+k(x)+(y>1&&g.length>1&&g!=='Cl'?`(${g})${y}`:g+k(y));
+const lap=(m,g)=>{const d=gcd(m[1],g[1]);return ct(m[0],g[1]/d,g[0],m[1]/d)};
+let vi=9,vj=3;$('vm').innerHTML=VM.map((m,i)=>`<button data-i="${i}">${m[2]||m[0]}</button>`).join('');put($('vg'),VG.map((g,i)=>`<button data-i="${i}">${g[0]}</button>`).join(''));
+function cheo(){const m=VM[vi],g=VG[vj],d=gcd(m[1],g[1]),bad=m[0]==='Ag'&&g[0]==='OH';for(const [id,n] of [['vm',vi],['vg',vj]])$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ put($('vr'),`<div class="cross">${m[0]}<sup>${RM[m[1]]}</sup> ${g[0]}<sup>${RM[g[1]]}</sup> → ${lap(m,g)}</div><p>${m[1]===g[1]?`Hai hoá trị bằng nhau nên chỉ số đều là 1.`:`Bắt chéo: ${m[0]} nhận số ${g[1]}, ${g[0]} nhận số ${m[1]}.${d>1?' Sau đó rút gọn.':''} Chỉ số 1 không viết.`}${m[1]>1&&m[1]!==g[1]&&g[0].length>1&&g[0]!=='Cl'?' Nhóm nguyên tử có chỉ số thì phải đặt trong ngoặc.':''}${bad?' Riêng AgOH không bền, phân huỷ ngay thành Ag2O, nên không gặp trong bài.':''}</p>`)}
+$('vm').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vi=+b.dataset.i;cheo()}});$('vg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vj=+b.dataset.i;cheo()}});
+let C,cs=0;function newC(){let m,g;do{m=pick(VM);g=pick(VG)}while((m[0]==='Ag'&&g[0]==='OH')||(C&&C.m===m&&C.g===g));const r=lap(m,g),w=[[1,1],[1,2],[2,1],[1,3],[2,3],[3,2]].map(p=>ct(m[0],p[0],g[0],p[1])).filter(x=>x!==r).sort(()=>Math.random()-.5).slice(0,3);C={m,g,r};
+ put($('cq'),`${m[2]||m[0]} và ${g[0].length>1&&g[0]!=='Cl'?'nhóm ':''}${g[0]}`);put($('co'),[r,...w].sort().map(x=>`<button data-v="${x}">${x}</button>`).join(''))}
+$('co').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {m,g,r}=C,ok=b.dataset.v===r;cs=ok?cs+1:0;put($('cf'),`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Đúng':'Chưa đúng'}: ${r}.</b> ${m[0]} hoá trị ${RM[m[1]]}, ${g[0]} hoá trị ${RM[g[1]]}.</div>`);$('cs').textContent=`Đúng liên tiếp: ${cs}`;newC()});
+cheo();newC();
 S.d=Math.min(7,S.d|0);S.x=Math.min(3,S.x|0);
 fmt(document.body);lab();dang();newP();newB();exam();tick();
 }
