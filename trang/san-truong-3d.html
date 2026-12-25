@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Sân trường 3D · THPT Nguyễn Hữu Cảnh</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1f4a6b">
 <meta name="description" content="Cả lớp cùng vào sân trường 3D, chia 16 nhóm, xây mô hình STEM toán học bằng khối hình học.">
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d3b2c;--g:#2f7950;--ink:#203a2c;--cream:#fffcf2}
@@ -54,7 +55,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .note{font-size:12px;color:#5d7059;margin-top:8px}
 .lays{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lay{background:#eef2e6;border-radius:12px;padding:9px 4px;border:2px solid transparent}.lay b{display:block;font-size:15px}.lay small{font-size:11px;color:#5d7059}.lay.on{border-color:#1f6fb2;background:#e3eefb}
 .stat{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.stat td,.stat th{border-bottom:1px solid #e3e8d8;padding:5px 4px;text-align:left}.stat th{font-size:11px;color:#6b7e63}
-body.building .joy{bottom:340px}.brand{flex:1}.brand>div{min-width:0}.brand strong{overflow:hidden;text-overflow:ellipsis}
+.rot{position:fixed;inset:0;z-index:40;background:#14263ee6;color:#fff;display:grid;place-items:center;text-align:center;padding:20px}.rot b{font-size:22px}.rot p{color:#d9ecff;max-width:300px;margin:8px auto 14px}
+body.building .joy{bottom:340px}
+@media (max-height:500px) and (orientation:landscape){.top{height:46px;padding:4px 10px}.logo{width:32px;height:32px;font-size:19px;border-radius:10px}.brand strong{font-size:15px}.brand small{display:none}.pill{padding:6px 9px;font-size:12px}.pill .t{display:none}.side{display:none}
+ .mapbox{top:52px;padding:4px}.mapbox canvas{width:92px;height:92px}.mapbox span{display:none}.zoom{top:156px;right:12px;flex-direction:row}.zoom button{width:36px;height:36px}
+ .emo{top:52px;right:auto;left:10px}.emo button{width:38px;height:38px;font-size:18px;border-radius:12px}
+ .joy{left:60px;bottom:14px;width:96px;height:96px}#knob{left:26px;top:26px}.jump{right:16px;bottom:16px;width:64px;height:64px}body.building .joy{bottom:14px}body.building .jump{bottom:16px}
+ .build{bottom:4px;width:calc(100% - 300px);min-width:420px;max-height:54vh;overflow:auto;padding:6px 8px;border-radius:14px}.bh{margin-bottom:2px}.bh b{font-size:12.5px}.bh span{font-size:10.5px}.bh .x{padding:5px 9px}
+ .sh{min-width:48px;font-size:8.5px;padding:2px 4px}.sh svg{width:18px;height:18px}.sh .ei{font-size:16px;line-height:18px}.sw{flex-basis:21px;height:21px;border-radius:6px}.brow.wrap{flex-wrap:nowrap}.tl{padding:5px 7px;font-size:11px}.hint{font-size:10.5px;margin-top:2px;min-height:12px}
+ #toast{top:52px;font-size:12.5px;padding:7px 12px}.jcard{padding:14px}.jcard h1{font-size:20px}.jcard .lead{font-size:13px;margin:4px 0 8px}.chars{grid-template-columns:repeat(8,1fr)}.groups{grid-template-columns:repeat(8,1fr)}.jf{grid-template-columns:1fr 1fr}.dialog{max-height:94dvh;padding:16px}}.brand{flex:1}.brand>div{min-width:0}.brand strong{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){.side{display:none}.top{height:58px;padding:7px 10px}.brand strong{font-size:16px}.pill .t{display:none}.mapbox canvas{width:110px;height:110px}.emo{top:220px}.zoom{top:220px;right:66px}.chars{grid-template-columns:repeat(4,1fr)}.groups{grid-template-columns:repeat(4,1fr)}.jf{grid-template-columns:1fr}.build{bottom:6px;padding:7px}.joy{bottom:190px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
@@ -67,6 +76,7 @@ body.building .joy{bottom:340px}.brand{flex:1}.brand>div{min-width:0}.brand stro
   <button class="pill" id="pplBtn" title="Các bạn trong lớp">👥<span class="t" id="pplN">0</span></button>
   <button class="pill" id="grpBtn" title="Khu nhóm của em">🚩<span class="t" id="grpLbl">Nhóm 1</span></button>
   <button class="pill y" id="buildBtn">🧱<span class="t">Xây mô hình</span></button>
+  <button class="pill" id="fsBtn" title="Toàn màn hình, xoay ngang">⛶<span class="t">Toàn màn hình</span></button>
   <a class="pill" href="/nong-thon-3d" style="text-decoration:none" title="Về trang trại của em">🌾<span class="t">Trang trại</span></a>
  </div>
 </header>
@@ -83,6 +93,7 @@ body.building .joy{bottom:340px}.brand{flex:1}.brand>div{min-width:0}.brand stro
  <div class="hint" id="bHint"></div>
 </section>
 <div id="toast" role="status"></div>
+<div class="rot" id="rot" hidden><div><div style="font-size:54px">📱↻</div><b>Xoay ngang điện thoại</b><p>Sân trường rộng hơn khi để ngang. Nếu máy không tự xoay, em mở khóa xoay màn hình.</p><button class="btn p" id="rotOk">Đã hiểu</button></div></div>
 <div class="modal" id="modal" hidden><div class="dialog"><button class="close" id="mClose" aria-label="Đóng">×</button><div id="mc"></div></div></div>
 <div class="join" id="join">
  <div class="jcard">
@@ -361,9 +372,14 @@ function previewChar(i){const W=120,r=new T.WebGLRenderer({antialias:true,alpha:
  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{jch=+b.dataset.c;box.querySelectorAll('.chr').forEach(x=>x.classList.toggle('on',x===b))});
  const gb=$('jGroups');gb.innerHTML=GCOL.map((c,i)=>'<button class="grp'+(i===jgr?' on':'')+'" data-g="'+i+'" style="background:'+hex(c)+'">'+(i+1)+'</button>').join('');gb.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{jgr=+b.dataset.g;gb.querySelectorAll('.grp').forEach(x=>x.classList.toggle('on',x===b))})})();
 $('jGo').onclick=()=>{const n=$('jName').value.trim().replace(/\s+/g,' '),r=$('jRoom').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(n.length<2){toast('Em nhập tên nhé.');$('jName').focus();return}if(!r){toast('Em nhập mã lớp (ví dụ 11B3).');$('jRoom').focus();return}
- Object.assign(ME,{name:n.slice(0,30),room:r.slice(0,12),ch:jch,gr:jgr});saveAcc();$('roomLbl').textContent=ME.room;$('join').hidden=true;setMyLook();goZone(ME.gr);player.position.x+=(Math.random()-.5)*10;renderPeople();connect()};
+ Object.assign(ME,{name:n.slice(0,30),room:r.slice(0,12),ch:jch,gr:jgr});saveAcc();$('roomLbl').textContent=ME.room;$('join').hidden=true;setMyLook();goZone(ME.gr);player.position.x+=(Math.random()-.5)*10;renderPeople();connect();if(isTouch)fullLand()};
 // ---------- vòng lặp ----------
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+const isTouch=matchMedia('(pointer:coarse)').matches;let rotSeen=false;
+function checkRot(){const port=innerHeight>innerWidth;if(isTouch&&port&&!rotSeen&&$('join').hidden)$('rot').hidden=false;if(!port)$('rot').hidden=true}
+async function fullLand(){const d=document.documentElement,fs=document.fullscreenElement||document.webkitFullscreenElement;try{if(!fs){if(d.requestFullscreen)await d.requestFullscreen({navigationUI:'hide'});else if(d.webkitRequestFullscreen)d.webkitRequestFullscreen();else{toast('Trên iPhone: bấm nút Chia sẻ → "Thêm vào MH chính" để mở toàn màn hình, rồi xoay ngang máy.');rotSeen=false;checkRot();return}try{await screen.orientation.lock('landscape')}catch(e){}}else{try{screen.orientation.unlock()}catch(e){}if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen()}}catch(e){}setTimeout(checkRot,500)}
+$('fsBtn').onclick=fullLand;$('rotOk').onclick=()=>{rotSeen=true;$('rot').hidden=true};addEventListener('orientationchange',()=>setTimeout(checkRot,300));
+document.addEventListener('fullscreenchange',()=>{$('fsBtn').querySelector('.t').textContent=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'});
+function resize(){checkRot();renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 const mapC=$('map'),mx=mapC.getContext('2d');function drawMap(){const S=300/200,px=x=>150+x*S,pz=z=>150+(z-14)*S;mx.fillStyle='#9cc77a';mx.fillRect(0,0,300,300);mx.fillStyle='#ddd6c6';mx.fillRect(px(-85),pz(-77),170*S,190*S);mx.fillStyle='#f2d16b';mx.fillRect(px(-52),pz(-72),104*S,12*S);
  for(let i=0;i<NG;i++){const [x0,z0]=zoneOrigin(i);mx.fillStyle=hex(GCOL[i])+(i===ME.gr?'cc':'66');mx.fillRect(px(x0),pz(z0),ZW*S,ZD*S);mx.fillStyle='#fff';mx.font='bold 13px system-ui';mx.textAlign='center';mx.fillText(i+1,px(x0+ZW/2),pz(z0+ZD/2)+5)}
  for(const o of players.values()){mx.fillStyle='#203a52';mx.beginPath();mx.arc(px(o.g.position.x),pz(o.g.position.z),3.5,0,7);mx.fill()}mx.fillStyle='#fff';mx.strokeStyle='#d63a2f';mx.lineWidth=2.5;mx.beginPath();mx.arc(px(player.position.x),pz(player.position.z),5,0,7);mx.fill();mx.stroke()}
