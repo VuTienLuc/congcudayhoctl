@@ -296,7 +296,7 @@ function chuV(x,t,cx,cy,mw,fs,o={}){x.save();x.textAlign=o.al||'center';x.textBa
 const texC=(c,an=4)=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=an;return t};
 // vật liệu có thêm chút sáng nền để mặt khuất nắng và trong phòng không bị tối
 const SANG={value:.3};
-function matSang(o,k=1){const m=new T.MeshStandardMaterial(o);m.onBeforeCompile=s=>{s.uniforms.uSang=SANG;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSang;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uSang*'+k.toFixed(2)+';')};m.customProgramCacheKey=()=>'sang'+k.toFixed(2);return m}
+function matSang(o,k=1){const m=new T.MeshStandardMaterial(o),uK={value:k};m.onBeforeCompile=s=>{s.uniforms.uSang=SANG;s.uniforms.uSangK=uK;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uSang,uSangK;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uSang*uSangK;')};m.customProgramCacheKey=()=>'sang';return m}
 const PCN={W:16,DC:3.2,DB:16.2,Y1:4.2,HT:11.55,B:[],R:[],cur:null,nhin:0};
 // mã phòng: tên, biểu tượng, màu, kệ sách thư viện, bề ngang
 const PHONG={toan:['Phòng Toán học','📐',0x1f6fb2,'toan'],li:['Phòng Vật lí','🧲',0x6a1b9a,'li'],hoa:['Phòng Hóa học','🧪',0x00838f,'hoa'],sinh:['Phòng Sinh học','🧬',0x558b2f,'sinh'],tin:['Phòng Tin học','💻',0x3949ab,'tin'],cn:['Phòng Công nghệ – STEM','🤖',0xe65100,'cn'],anh:['Phòng Ngoại ngữ','🌏',0x2e7d32,'anh'],nhac:['Phòng Âm nhạc','🎵',0xc2185b,''],mt:['Phòng Mĩ thuật','🎨',0xd84315,''],xh:['Phòng Khoa học xã hội','🏛️',0x795548,'su'],da:['Hội trường đa năng','🎤',0x00695c,'',32]};
@@ -1336,9 +1336,18 @@ function dungPhong(R){if(R.g)return;const g=R.g=new T.Group();g.position.set(R.x
  try{NT[R.id](R)}catch(e){console.warn('phong '+R.id,e)}
  for(const [s,v,k] of R.hs)gonHS(s,k==='ngoi'&&!s.tay?[s.head]:[s.head,...s.arms]);
  R.S.done(mNT,g);const t=texC(c,8);if(R.P.L.length)R.P.done(matSang({map:t,roughness:.9},.9),g,1024,1024);if(R.M.L.length)R.M.done(new T.MeshBasicMaterial({map:t,toneMapped:false}),g,1024,1024);R.S=null;chuanBi(R)}
-// chuẩn bị ngầm: biên dịch vật liệu, nạp ảnh từng tấm rồi mới hiện phòng, để máy không khựng khi bước vào
-function chuanBi(R){const g=R.g;if(PCN.ngay)return;g.visible=false;R.cho=true;let p=null;try{p=renderer.compileAsync(g,camera,scene)}catch(e){}
- Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,6000))]).then(async()=>{const L=new Set();g.traverse(o=>{const m=o.material;for(const q of Array.isArray(m)?m:m?[m]:[])for(const k of ['map','emissiveMap','alphaMap'])if(q[k]&&q[k].image)L.add(q[k])});for(const t of L){try{renderer.initTexture(t)}catch(e){}await new Promise(r=>setTimeout(r,16))}}).catch(()=>{}).then(()=>{R.cho=false;if(PCN.cur===R&&R.bao){R.bao=false;if(!exM)toast(R.em+' '+R.ten+' · bấm dấu i để xem dụng cụ')}})}
+// chuẩn bị ngầm để máy không khựng khi bước vào: biên dịch vật liệu, nạp ảnh từng tấm, vẽ thử mỗi loại vật liệu một khung hình, xong mới hiện phòng
+PCN.doi=[];PCN.hang=Promise.resolve();
+const khungSau=()=>new Promise(r=>PCN.doi.push(r));
+function chuanBi(R){if(PCN.ngay)return;R.g.visible=false;R.cho=true;PCN.hang=PCN.hang.then(()=>nap(R)).catch(()=>{}).then(()=>{R.cho=false;if(PCN.cur===R&&R.bao){R.bao=false;if(!exM)toast(R.em+' '+R.ten+' · bấm dấu i để xem dụng cụ')}})}
+async function nap(R){const g=R.g,O=[],A=new Set();let p=null;try{p=renderer.compileAsync(g,camera,scene)}catch(e){}
+ await Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,6000))]);
+ g.traverse(o=>{if(!(o.isMesh||o.isSprite||o.isLine||o.isPoints))return;O.push([o,o.visible,o.frustumCulled]);for(const q of Array.isArray(o.material)?o.material:[o.material])for(const k of ['map','emissiveMap','alphaMap'])if(q[k]&&q[k].image)A.add(q[k])});
+ for(const t of A){try{renderer.initTexture(t)}catch(e){}await new Promise(r=>setTimeout(r,16))}
+ const dd=new Set(),L=[];for(const [o] of O){const m=Array.isArray(o.material)?o.material[0]:o.material,pr=renderer.properties.get(m).currentProgram,k=[pr?pr.id:m.uuid,m.side,m.transparent,m.blending,m.depthWrite,m.depthTest,Object.keys(o.geometry.attributes).sort().join(),!!o.geometry.index].join('|');if(!dd.has(k)&&!PCN.nong.has(k)){dd.add(k);PCN.nong.add(k);L.push(o)}}
+ if(!L.length)return;for(const q of O)q[0].visible=false;R.am=true;g.visible=true;
+ try{for(const o of L){o.visible=true;o.frustumCulled=false;await khungSau();await khungSau();o.visible=false}}finally{for(const [o,v,f] of O){o.visible=v;o.frustumCulled=f}R.am=false;g.visible=false}}
+PCN.nong=new Set();
 // nút, thanh trượt trong thẻ giải thích
 const nut=(el,L,f,sel)=>{const d=document.createElement('div');d.className='exb';L.forEach(([t,v],i)=>{const b=document.createElement('button');b.textContent=t;if(v===sel)b.className='on';b.onclick=()=>{if(sel!==undefined)d.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b));f(v,b)};d.append(b)});el.append(d);return d};
 const truot=(el,ten,a,b,st,v,f,hien)=>{const l=document.createElement('label');l.className='exr';l.innerHTML='<span>'+ten+'</span><input type="range" min="'+a+'" max="'+b+'" step="'+st+'" value="'+v+'"><b></b>';const i=l.querySelector('input'),o=l.querySelector('b'),g=()=>{o.textContent=hien(+i.value);f(+i.value)};i.oninput=g;el.append(l);g();return i};
@@ -1758,8 +1767,8 @@ addEventListener('resize',()=>setTimeout(doKhung,60));
 const _kv=new T.Vector3();
 function canKhung(dt){const m=Math.min(1,dt*7);let wx=kM[0];if(exM&&(kM[0]||kM[1])){_kv.set(exM.x,1,exM.z);const [X,Z]=exM.R.B.toW(exM.R.x0+exM.x,-PCN.DC+exM.z),xa=Math.hypot(X-player.position.x,Z-player.position.z);_kv.set(X,1.2,Z).applyMatrix4(camera.matrixWorldInverse);if(_kv.z<-1){const L=innerWidth*.3;wx+=Math.max(-L,Math.min(L,_kv.x/-_kv.z*innerHeight/2/Math.tan(camera.fov*PI/360)))*Math.max(0,1-Math.max(0,xa-4)/3)}}
  kX+=(wx-kX)*m;kY+=(kM[1]-kY)*m;if(!kM[0]&&!kM[1]&&Math.abs(kX)+Math.abs(kY)<.6){if(camera.view&&camera.view.enabled){kX=kY=0;camera.clearViewOffset()}return}camera.setViewOffset(innerWidth,innerHeight,kX,kY,innerWidth,innerHeight)}
-function pcnTick(dt,t){canKhung(dt);SANG.value=NIGHT?.05:.3;const p=player.position,I=pcnTrong(),cur=I&&I.R||null;choDung-=dt;
- for(const R of PCN.R){const [X,Z]=tamP(R),d=Math.hypot(X-p.x,Z-p.z)-R.w/2;if(!R.g){if(d<(isTouch?16:24)&&choDung<=0){dungPhong(R);choDung=.6}continue}const v=d<30&&!R.cho;if(R.g.visible!==v)R.g.visible=v;if(!v)continue;
+function pcnTick(dt,t){if(PCN.doi.length){const L=PCN.doi;PCN.doi=[];for(const r of L)r()}canKhung(dt);SANG.value=NIGHT?.05:.3;const p=player.position,I=pcnTrong(),cur=I&&I.R||null;choDung-=dt;
+ for(const R of PCN.R){if(R.am)continue;const [X,Z]=tamP(R),d=Math.hypot(X-p.x,Z-p.z)-R.w/2;if(!R.g){if(d<(isTouch?16:24)&&choDung<=0){dungPhong(R);choDung=.6}continue}const v=d<30&&!R.cho;if(R.g.visible!==v)R.g.visible=v;if(!v)continue;
   if(d<20)for(let i=R.tk.length-1;i>=0;i--)R.tk[i](dt,t);
   for(const s of R.dau){const h=R===cur;if(s.visible!==h)s.visible=h;if(h){s.userData.y??=s.position.y;s.position.y=s.userData.y+Math.sin(t*2.6+s.position.x)*.07}}
   if(R===cur||d<12)for(const [s,v,k] of R.hs){if(k==='ngoi'){s.head.rotation.x=.25+Math.sin(t*1.1+v)*.07;s.head.rotation.y=Math.sin(t*.5+v*1.7)*.25}else if(k==='chi'){s.head.rotation.y=Math.sin(t*.6+v)*.3;s.arms[1].rotation.z=Math.sin(t*1.2+v)*.2}else{s.head.rotation.y=Math.sin(t*.8+v)*.22;s.body.position.y=Math.abs(Math.sin(t*1.8+v))*.02}}}
@@ -1767,7 +1776,7 @@ function pcnTick(dt,t){canKhung(dt);SANG.value=NIGHT?.05:.3;const p=player.posit
  let g=null;if(cur&&cur.g){const lx=I.lx-cur.x0,lz=I.lz+PCN.DC;let b=2.1;for(const o of cur.ex){const q=Math.min(Math.hypot(o.p[0]-lx,o.p[1]-lz),Math.hypot(Math.max(0,Math.abs(o.x-lx)-o.w/2),Math.max(0,Math.abs(o.z-lz)-o.d/2))+.5);if(q<b){b=q;g=o}}}
  if(g!==ganM){ganM=g;const e=$('exNear');e.hidden=!g||g===exM;if(g)e.innerHTML='🔎 Xem <b>'+g.t+'</b>'}}
 PCN.tick=pcnTick;
-setTimeout(()=>{if(!PCN.ngay)dungPhong(phongMa('li'))},3500); // dựng ngầm một phòng mẫu lúc các em còn ở màn hình ghi tên
+setTimeout(()=>{if(!PCN.ngay)dungPhong(phongMa('li'))},2500); // dựng ngầm một phòng mẫu lúc các em còn ở màn hình ghi tên
 const huong=B=>B.s<0?PI/2:-PI/2;
 function dungO(R,x,z,nx,nz){const [X,Z]=R.B.toW(R.x0+x,-PCN.DC+z);player.position.set(X,R.san&&z<-8.8&&x>4&&x<28?.6:0,Z);vy=0;warp=null;if(nx!==undefined){const [A,C]=R.B.toW(R.x0+nx,-PCN.DC+nz);player.rotation.y=Math.atan2(A-X,C-Z)}angle=huong(R.B);target.set(X,player.position.y+1.6,Z)}
 const thu=(R,x,z)=>{const [X,Z]=R.B.toW(R.x0+x,-PCN.DC+z);return !chan(X,Z,0)};PCN.thu=thu;
