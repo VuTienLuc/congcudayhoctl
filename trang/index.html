@@ -134,7 +134,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
   const LUAT = [
     ['toan-anh', 'Math English Lab', /^math-english/, /^Math English Lab:\s*/i],
     ['cong-cu', 'Trên lớp học', /cong-cu|san-khau|trinh-chieu|goi-ten|chon-ten|dong-ho|tro-choi|game/],
-    ['thcs', 'Ôn tuyển sinh vào 10', /vao-10/],
+    ['thcs', 'Ôn tuyển sinh vào 10', /vao-10|^chuyen-|thi-chuyen/],
     ['thpt', 'Ôn thi tốt nghiệp THPT', /tot-nghiep|thpt-qg/],
     ['tieu-hoc', 'Lớp 4 · Ôn tập học kì 1', /^on-tap-hoc-ki-1-.*-4$/, /^Ôn tập học kì 1\s*|\s+4(?=\s*\(|$)/g],
     ['tieu-hoc', 'Lớp 4 · Ôn tập học kì 2', /^on-tap-hoc-ki-2-.*-4$/, /^Ôn tập học kì 2\s*|\s+4(?=\s*\(|$)/g],
@@ -146,7 +146,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
     ['khac', 'Khác', /./]
   ];
   const ICON = [[/toán|toan|math/i, '🔢'], [/tiếng việt/i, '📖'], [/khoa học|khtn/i, '🔬'], [/lịch sử|địa lí/i, '🗺️'], [/công nghệ/i, '🛠️'], [/kim loại|hóa|hoá/i, '🧪'],
-    [/chúc mừng|sân khấu/i, '🎉'], [/công cụ/i, '🧰'], [/tiếng anh|english/i, '🌏'], [/vào 10/i, '🎯'], [/.*/, '📄']];
+    [/chúc mừng|sân khấu/i, '🎉'], [/công cụ/i, '🧰'], [/tiếng anh|chuyên anh|english/i, '🌏'], [/vào 10/i, '🎯'], [/.*/, '📄']];
   const ten = s => s.replace(/\s*\(cần mật khẩu\)\s*/i, '').trim();
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
