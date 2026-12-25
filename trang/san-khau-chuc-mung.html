@@ -207,6 +207,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes ctCloud{to{left:110%}}
 @media (max-aspect-ratio:4/5){.bn-city svg{width:200%;left:-50%;bottom:8vh}}
 @media (prefers-reduced-motion:reduce){.bn-city .ct-mon,.bn-city .ct-eye,.bn-city .ct-arm,.bn-city .cl{animation:none}}
+/* Tất niên Sài Gòn, Hà Nội */
+.bn-branch{position:absolute;top:0;width:clamp(130px,19vw,320px);z-index:1;transform-origin:0 0;animation:bnBranch 5s ease-in-out infinite alternate;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.bn-branch svg{width:100%;height:auto;display:block;overflow:visible}
+.bn-branch.l{left:0}.bn-branch.r{right:0;transform-origin:100% 0;animation-name:bnBranchR}.bn-branch.r svg{transform:scaleX(-1)}
+@keyframes bnBranch{from{rotate:0deg}to{rotate:2.5deg}}
+@keyframes bnBranchR{from{rotate:0deg}to{rotate:-2.5deg}}
+.bn-scene .sg-shim rect{animation:sgShim 2.6s ease-in-out infinite}
+@keyframes sgShim{0%,100%{opacity:.15;transform:translateX(0)}50%{opacity:.75;transform:translateX(12px)}}
+.bn-scene .sg-blink{animation:sgBlink 1.4s steps(1) infinite}@keyframes sgBlink{50%{opacity:.15}}
+.bn-scene .hn-sway{transform-box:fill-box;transform-origin:50% 0;animation:hnSway 4s ease-in-out infinite alternate}
+@keyframes hnSway{from{transform:skewX(-4deg)}to{transform:skewX(5deg)}}
+.bn-moon{position:absolute;right:13%;top:30%;width:clamp(60px,11vh,130px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffaf0,#ffe9c4 60%,#f5cf90);box-shadow:0 0 60px 20px rgba(255,230,190,.28),0 0 160px 60px rgba(255,210,170,.12)}
+.bn-mist{position:absolute;left:-10%;right:-10%;bottom:12%;height:20%;background:linear-gradient(180deg,transparent,rgba(220,230,255,.13) 45%,transparent);filter:blur(6px);animation:bnFlood 7s ease-in-out infinite alternate}
+.show:not(.lay-top) .bn-moon{top:8%}
+@media (max-width:640px){.bn-branch{width:30vw}.bn-moon{top:24%;right:6%}}
+@media (prefers-reduced-motion:reduce){.bn-branch,.bn-scene .sg-shim rect,.bn-scene .hn-sway,.bn-mist{animation:none}}
 /* Chủ đề sáng (môn Toán): nền tươi, chữ tối để tương phản */
 .stage.light .bg::after{background:radial-gradient(circle at 50% 120%,rgba(0,40,90,.14),transparent 55%)}
 .stage.light .bn-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.78),rgba(255,255,255,0) 62%)}
@@ -1108,7 +1124,14 @@ const TYPES = {
     pal: ['#f0284f', '#2f6fe4', '#00a37a', '#ff9f1c', '#7b2cbf'], emo: ['🧮', '🔢', '➗', '📊', '💡', '⭐'], shapes: ['burst', 'ring', 'star', 'double'] },
   bn_city3d: { key: 'bn_city3d', ic: '🏙️', label: 'Banner Thành phố hình học 3D', who: '🏙️ Thành phố hình học 3D', banner: true, grp: 'banner', light: true, icon: '🔺', l2: 'THÀNH PHỐ HÌNH HỌC 3D', place: 'Sân trường', song: 'win', style: 'banner', rays: false, fxs: { balloon: true },
     th: { bg1: '#fbfcff', bg2: '#9fd3ff', ray: 'rgba(112,72,232,.10)', c1: '#1b1f5e', c2: '#ff6b00', c3: '#7048e8', glow: 'rgba(255,120,0,.3)' },
-    pal: ['#ff6b6b', '#4dabf7', '#ffd43b', '#51cf66', '#9775fa', '#ff922b'], emo: ['🧊', '🔺', '🏙️', '🧱', '⭐'], shapes: ['burst', 'ring', 'star', 'double'] }
+    pal: ['#ff6b6b', '#4dabf7', '#ffd43b', '#51cf66', '#9775fa', '#ff922b'], emo: ['🧊', '🔺', '🏙️', '🧱', '⭐'], shapes: ['burst', 'ring', 'star', 'double'] },
+  /* Tất niên: Sài Gòn (hoa mai, phố đêm, sông, pháo hoa) và Hà Nội (hoa đào, Hồ Gươm, Tháp Rùa, cầu Thê Húc) */
+  bn_tn_sg: { key: 'bn_tn_sg', ic: '🌼', label: 'Banner Tất niên Sài Gòn', who: '🌼 Tất niên · Sài Gòn', banner: true, grp: 'banner', tet: true, side: true, icon: '🌼', l2: 'TIỆC TẤT NIÊN', place: 'Hội trường nhà trường', song: 'win', style: 'banner', rays: false, fxs: { balloon: false },
+    th: { bg1: '#5b1f8f', bg2: '#08041c', ray: 'rgba(255,210,63,.16)', c1: '#ffffff', c2: '#ffd23f', glow: 'rgba(255,90,200,.5)' },
+    pal: ['#ffd23f', '#ff5ac8', '#3be8ff', '#ffffff', '#ff8a3d'], emo: ['🌼', '🎆', '🧧', '✨', '🥂'], shapes: ['willow', 'burst', 'palm', 'ring', 'double'] },
+  bn_tn_hn: { key: 'bn_tn_hn', ic: '🌸', label: 'Banner Tất niên Hà Nội', who: '🌸 Tất niên · Hà Nội', banner: true, grp: 'banner', tet: true, side: true, icon: '🌸', l2: 'TẤT NIÊN', place: 'Hội trường nhà trường', song: 'win', style: 'banner', rays: false, fxs: { balloon: false },
+    th: { bg1: '#2c3f73', bg2: '#060914', ray: 'rgba(255,196,214,.14)', c1: '#fff6e8', c2: '#ffc9a8', glow: 'rgba(255,170,190,.45)' },
+    pal: ['#ffb3c8', '#ffd98a', '#ffffff', '#ff7a9c', '#ffcf66'], emo: ['🌸', '🏮', '🍵', '✨', '🧧'], shapes: ['willow', 'burst', 'ring', 'double'] }
 };
 
 /* Lời chúc mẫu: 20 câu cho mỗi loại, nhiều văn phong. Mã đầu câu là văn phong:
@@ -1626,6 +1649,76 @@ function bnCity() {
       <linearGradient id="ctCyl1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#96f2d7"/><stop offset=".45" stop-color="#20c997"/><stop offset="1" stop-color="#087f5b"/></linearGradient></defs>
     ${out.join('')}</svg></div>`;
 }
+/* Cành mai (Sài Gòn) hoặc cành đào (Hà Nội) ở hai góc trên */
+function bnBranch(kind, side) {
+  const pet = kind === 'mai' ? ['#ffd23f', '#ffe680', '#e07b00'] : ['#ff9ec2', '#ffd0e0', '#c2185b'];
+  const fl = (x, y, r, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="${-r * .62}" rx="${r * .48}" ry="${r * .62}" transform="rotate(${a})" fill="${pet[0]}" stroke="${pet[1]}" stroke-width="1.2"/>`).join('')}<circle r="${r * .3}" fill="${pet[2]}"/>${[0, 60, 120, 180, 240, 300].map(a => `<line x1="0" y1="0" x2="0" y2="${-r * .55}" transform="rotate(${a})" stroke="${pet[2]}" stroke-width="1"/>`).join('')}</g>`;
+  const bud = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r * .7}" ry="${r}" fill="${kind === 'mai' ? '#9acd32' : '#e85d8c'}"/>`;
+  const F = [[70, 40, 16, 10], [128, 58, 19, 40], [186, 92, 17, 5], [232, 128, 15, 30], [104, 96, 14, 60], [160, 22, 13, 20], [268, 158, 12, 50], [56, 120, 13, 15], [210, 60, 12, 70]];
+  const Bd = [[150, 74, 6], [250, 104, 5], [90, 70, 5], [200, 140, 5], [40, 80, 5], [290, 178, 4]];
+  return `<div class="bn-branch ${side}" aria-hidden="true"><svg viewBox="0 0 320 220">
+    <g fill="none" stroke="#5a3a24" stroke-linecap="round"><path d="M-10 6 C60 30 120 50 190 96 S280 150 300 186" stroke-width="9"/><path d="M60 26 C90 60 100 90 104 110" stroke-width="5"/><path d="M130 52 C150 30 160 20 170 10" stroke-width="4"/><path d="M200 102 C230 90 240 70 250 54" stroke-width="4"/><path d="M40 16 C44 60 50 100 56 130" stroke-width="4"/></g>
+    ${Bd.map(b => bud(...b)).join('')}${F.map(f => fl(...f)).join('')}</svg></div>`;
+}
+/* Sài Gòn về đêm: hàng cao ốc có đèn, tháp nhiều tầng, toà tháp có sân đỗ trực thăng, nhà thờ hai tháp chuông, chợ có tháp đồng hồ, dòng sông phản chiếu */
+function bnSaigon() {
+  let sd = 11; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const win = (x0, x1, y0, y1) => { let w = ''; for (let y = y0 + 12; y < y1 - 10; y += 15) for (let x = x0 + 7; x < x1 - 9; x += 13) if (rnd() < .45) w += `<rect x="${x}" y="${y}" width="5" height="7"/>`; return w; };
+  const far = Array.from({ length: 24 }, (_, i) => { const x = i * 68 + rnd() * 18, w = 44 + rnd() * 36, h = 120 + rnd() * 200; return `<rect x="${x.toFixed(0)}" y="${(760 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}"/>`; }).join('');
+  const near = [[0, 70, 260], [75, 80, 340], [165, 60, 230], [235, 100, 300], [335, 42, 180], [490, 70, 260], [568, 62, 350], [640, 55, 210], [825, 60, 190], [1050, 70, 290], [1125, 60, 240], [1300, 90, 330], [1395, 70, 260], [1470, 80, 380], [1555, 60, 240]];
+  let W = '';
+  const nearR = near.map(([x, w, h]) => { W += win(x, x + w, 760 - h, 760); return `<rect x="${x}" y="${760 - h}" width="${w}" height="${h}" rx="2"/>`; }).join('');
+  W += win(1200, 1280, 370, 760) + win(395, 465, 360, 760) + win(905, 1035, 704, 760);
+  const city = `<g fill="#26296b" opacity=".75">${far}</g><g fill="#151a4d">${nearR}
+      <path d="M385 760 L395 335 Q430 292 465 335 L475 760Z"/><ellipse cx="398" cy="420" rx="44" ry="9"/><rect x="396" y="420" width="8" height="18"/><path d="M430 300 V250" stroke="#151a4d" stroke-width="4"/>
+      <path d="M1195 760 L1200 362 H1210 L1212 302 H1224 L1226 242 H1236 L1238 192 H1242 L1244 242 H1254 L1256 302 H1268 L1270 362 H1280 L1285 760Z"/><path d="M1240 192 V140" stroke="#151a4d" stroke-width="4"/>
+      <rect x="900" y="704" width="140" height="56"/><rect x="950" y="634" width="40" height="126"/><path d="M946 634 L970 608 L994 634Z"/>
+      <rect x="704" y="640" width="112" height="120"/><rect x="707" y="562" width="32" height="198"/><rect x="781" y="562" width="32" height="198"/><path d="M707 562 L723 500 L739 562Z M781 562 L797 500 L813 562Z M739 640 L760 614 L781 640Z"/></g>
+    <g fill="none" stroke-width="2.5"><path d="M395 335 Q430 292 465 335" stroke="#ff5ac8"/><path d="M1200 362 H1210 L1212 302 H1224 L1226 242 H1236 L1238 192 H1242 L1244 242 H1254 L1256 302 H1268 L1270 362 H1280" stroke="#3be8ff"/><ellipse cx="398" cy="420" rx="44" ry="9" stroke="#ff5ac8"/></g>
+    <circle cx="970" cy="660" r="11" fill="#ffe8a3"/><circle cx="760" cy="676" r="13" fill="none" stroke="#ffd23f" stroke-width="3"/><path d="M723 500 v-14 M717 492 h12 M797 500 v-14 M791 492 h12" stroke="#ffd23f" stroke-width="2.5"/>
+    <circle cx="1240" cy="140" r="4" fill="#ff4d4d" class="sg-blink"/><circle cx="430" cy="250" r="4" fill="#ff4d4d" class="sg-blink"/>
+    <g fill="#ffd98a" opacity=".85">${W}</g>`;
+  const shim = Array.from({ length: 26 }, (_, i) => `<rect x="${(rnd() * 1560).toFixed(0)}" y="${(772 + rnd() * 120).toFixed(0)}" width="${(30 + rnd() * 90).toFixed(0)}" height="3" rx="1.5" fill="${['#ffd23f', '#ff5ac8', '#3be8ff'][i % 3]}" style="animation-delay:-${(rnd() * 3).toFixed(2)}s"/>`).join('');
+  return `<div class="bn-city bn-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet"><defs>
+      <linearGradient id="sgRiver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1f5c"/><stop offset="1" stop-color="#04051a"/></linearGradient>
+      <clipPath id="sgClip"><rect x="0" y="760" width="1600" height="140"/></clipPath></defs>
+    <g id="sgCity">${city}</g>
+    <rect x="0" y="760" width="1600" height="140" fill="url(#sgRiver)"/>
+    <g clip-path="url(#sgClip)" opacity=".28"><use href="#sgCity" transform="translate(0 1520) scale(1 -1)"/></g>
+    <rect x="0" y="758" width="1600" height="4" fill="#ffd23f" opacity=".5"/>
+    <g class="sg-shim">${shim}</g></svg></div>`;
+}
+/* Hà Nội: Hồ Gươm đêm trăng, Tháp Rùa, cầu Thê Húc đỏ, đền nhỏ, liễu rủ, sương mờ */
+function bnHanoi() {
+  const arch = (x, y, w, h) => `<path d="M${x} ${y} V${y - h + w / 2} A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y - h + w / 2} V${y}Z"/>`;
+  const tower = `<g><ellipse cx="1120" cy="724" rx="96" ry="11" fill="#14301f"/>
+      <rect x="1068" y="652" width="104" height="70" fill="url(#hnStone)"/><rect x="1060" y="646" width="120" height="8" rx="2" fill="#c9a96a"/>
+      <rect x="1084" y="612" width="72" height="34" fill="url(#hnStone)"/><rect x="1077" y="606" width="86" height="7" rx="2" fill="#c9a96a"/>
+      <rect x="1099" y="580" width="42" height="26" fill="url(#hnStone)"/><rect x="1093" y="575" width="54" height="6" rx="2" fill="#c9a96a"/>
+      <path d="M1104 575 Q1120 548 1136 575Z" fill="#c9a96a"/><path d="M1120 552 V538" stroke="#c9a96a" stroke-width="3"/><circle cx="1120" cy="536" r="4" fill="#ffd98a"/>
+      <g fill="#3b2a18">${arch(1078, 722, 20, 38)}${arch(1110, 722, 20, 44)}${arch(1142, 722, 20, 38)}${arch(1094, 646, 16, 26)}${arch(1130, 646, 16, 26)}${arch(1112, 606, 16, 20)}</g></g>`;
+  const deckY = x => 742 - 100 * Math.sin(Math.PI * (x - 60) / 580);
+  const posts = Array.from({ length: 21 }, (_, i) => { const x = 74 + i * 27.6, y = deckY(x); return `<rect x="${(x - 2.5).toFixed(1)}" y="${(y - 24).toFixed(1)}" width="5" height="24" fill="#e0303f"/>`; }).join('');
+  const curve = off => Array.from({ length: 59 }, (_, i) => { const x = 60 + i * 10; return `${i ? 'L' : 'M'}${x} ${(deckY(x) + off).toFixed(1)}`; }).join(' ');
+  const bridge = `<g><path d="${curve(0)}" stroke="#b81d2e" stroke-width="12" fill="none"/>${posts}<path d="${curve(-24)}" stroke="#ff4757" stroke-width="5" fill="none"/>
+      <path d="${curve(-24)}" stroke="#ffd98a" stroke-width="1.5" fill="none" opacity=".7"/></g>
+    <g><rect x="650" y="688" width="120" height="44" fill="#3a1f14"/><path d="M628 692 Q646 688 660 672 H760 Q774 688 792 692 L770 682 H650Z" fill="#6b2a1a"/><path d="M650 672 Q710 640 770 672Z" fill="#8a3420"/>
+      <rect x="696" y="700" width="28" height="32" fill="#ffcf66" opacity=".85"/></g>`;
+  const willow = (x, flip) => `<g transform="translate(${x} 0) scale(${flip ? -1 : 1} 1)"><path d="M0 760 C10 650 20 560 70 500" stroke="#1a1410" stroke-width="12" fill="none"/>
+      <g stroke="#1e3d2a" stroke-width="3" fill="none" opacity=".9">${Array.from({ length: 16 }, (_, i) => { const sx = 20 + i * 9, sy = 520 + (i % 4) * 12; return `<path class="hn-sway" d="M${sx} ${sy} Q${sx + 18} ${sy + 90} ${sx + 6} ${sy + 200}" style="animation-delay:-${(i * .37 % 3).toFixed(2)}s"/>`; }).join('')}</g>
+      <ellipse cx="80" cy="520" rx="90" ry="40" fill="#163323" opacity=".85"/></g>`;
+  const glints = Array.from({ length: 18 }, (_, i) => `<rect x="${1090 + (i % 3) * 18 - (i % 5) * 6}" y="${740 + i * 8}" width="${40 - (i % 4) * 6}" height="2.5" rx="1" fill="#ffd98a" style="animation-delay:-${(i * .23).toFixed(2)}s"/>`).join('');
+  return `<div class="bn-city bn-scene" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet"><defs>
+      <linearGradient id="hnLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2c58"/><stop offset="1" stop-color="#050812"/></linearGradient>
+      <linearGradient id="hnStone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2dcae"/><stop offset=".6" stop-color="#d9bd84"/><stop offset="1" stop-color="#a98a52"/></linearGradient>
+      <clipPath id="hnClip"><rect x="0" y="742" width="1600" height="160"/></clipPath></defs>
+    <path d="M0 742 V708 Q120 690 240 704 T480 698 T760 706 T1040 696 T1320 704 T1600 700 V742Z" fill="#0e1a36"/>
+    <g id="hnScene">${bridge}${tower}</g>
+    <rect x="0" y="742" width="1600" height="160" fill="url(#hnLake)"/>
+    <g clip-path="url(#hnClip)" opacity=".3"><use href="#hnScene" transform="translate(0 1484) scale(1 -1)"/></g>
+    <g class="sg-shim">${glints}</g>
+    ${willow(-10, false)}${willow(1610, true)}</svg></div>`;
+}
 function bnDeco(k) {
   const frame = '<div class="bn-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
   if (k === 'banner') return frame + `<div class="bn-flood l" aria-hidden="true"></div><div class="bn-flood r" aria-hidden="true"></div><div class="bn-field" aria-hidden="true"><div class="bn-pers">${PITCH}</div></div>`;
@@ -1637,6 +1730,8 @@ function bnDeco(k) {
   if (k === 'bn_contest') return frame + '<div class="bn-grid" aria-hidden="true"></div>' + bnFall(['∑', '∫', 'π', '√', '∞', 'Δ', 'θ', 'f(x)', 'e^x', 'x²'], 22, 'math up');
   if (k === 'bn_show') return frame + '<div class="bn-cur l" aria-hidden="true"></div><div class="bn-cur r" aria-hidden="true"></div><div class="bn-val" aria-hidden="true"></div>';
   if (k === 'bn_city3d') return bnCity() + frame;
+  if (k === 'bn_tn_sg') return bnSaigon() + bnBranch('mai', 'l') + bnBranch('mai', 'r') + frame + bnFall(['🌼', '🌼', '✿', '✨'], 22);
+  if (k === 'bn_tn_hn') return '<div class="bn-moon" aria-hidden="true"></div>' + bnHanoi() + '<div class="bn-mist" aria-hidden="true"></div>' + bnBranch('dao', 'l') + bnBranch('dao', 'r') + frame + bnFall(['🌸', '🌸', '💮'], 26);
   if (k === 'bn_math_sky') return '<div class="bn-gpaper" aria-hidden="true"></div>' + bnCurves() + frame + bnFall(['∑', '∫', 'π', '√', 'Δ', 'x²', 'sin x', 'f(x)', 'y = ax + b', '∞'], 20, 'math up');
   if (k === 'bn_math_sun') return frame + bnShapes() + bnFall(['+', '−', '×', '÷', '=', '%', '½', '∠'], 18, 'math');
   if (k === 'bn_math_mint') return '<div class="bn-dots" aria-hidden="true"></div>' + bnSpiral() + frame + bnFall(['0', '1', '1', '2', '3', '5', '8', '13', '21', 'φ', 'π', 'e'], 22, 'math up');
@@ -1647,6 +1742,8 @@ function bnTexts(T) {
 }
 function bnDefault(T) {
   if (T.key === 'bn_tet') { const t = nextTet(); return t ? 'XUÂN ' + canChi(t.y).toLocaleUpperCase('vi') + ' ' + t.y : 'CHÚC MỪNG NĂM MỚI'; }
+  if (T.tet) { const t = nextTet(), y = t ? t.y : new Date().getFullYear() + 1, cc = canChi(y).toLocaleUpperCase('vi');
+    return T.key === 'bn_tn_sg' ? `TIỆC TẤT NIÊN ${y - 1} – CHÀO XUÂN ${cc}` : `TẤT NIÊN ${y - 1} – ĐÓN XUÂN ${cc}`; }
   return T.l2;
 }
 function bnInfo() {
@@ -1655,7 +1752,7 @@ function bnInfo() {
   if (S.bnDate !== false) parts.push(`<span><i aria-hidden="true">📅</i>${vnDate(d)}</span>`);
   if (S.bnLunar) parts.push(`<span><i aria-hidden="true">🌙</i>${lunarText(d)} (âm lịch)</span>`);
   if (S.bnClock !== false) parts.push(`<span class="bn-clock"><i aria-hidden="true">🕘</i>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</span>`);
-  if (T.key === 'bn_tet') { const t = nextTet(d); if (t && t.days > 0) parts.push(`<span class="bn-count"><i aria-hidden="true">🧨</i>Còn ${t.days} ngày đến Tết</span>`); else if (t) parts.push('<span class="bn-count"><i aria-hidden="true">🧧</i>Chúc mừng năm mới</span>'); }
+  if (T.key === 'bn_tet' || T.tet) { const t = nextTet(d); if (t && t.days > 0) parts.push(`<span class="bn-count"><i aria-hidden="true">🧨</i>Còn ${t.days} ngày đến Tết</span>`); else if (t) parts.push('<span class="bn-count"><i aria-hidden="true">🧧</i>Chúc mừng năm mới</span>'); }
   return parts.join('<b class="dot" aria-hidden="true">•</b>');
 }
 /* Biểu tượng giữa sân khấu: theo chủ đề, cúp, vương miện, huy chương, ngôi sao hoặc không có */
@@ -1697,7 +1794,7 @@ function bnFit() {
     if (side && room < W * .55 && head) { const cb = $('.bn-clogos', show).getBoundingClientRect().bottom, ht = head.getBoundingClientRect().top; head.style.paddingTop = Math.max(0, cb - ht + 10) + 'px'; }
     else if (side) maxW = Math.min(maxW, room);
   }
-  if (top && RUN.T && RUN.T.key === 'bn_tet') maxW = Math.min(maxW, W * .76);
+  if (top && RUN.T && (RUN.T.key === 'bn_tet' || RUN.T.side)) maxW = Math.min(maxW, W * (RUN.T.side ? .68 : .76));
   maxW = Math.max(maxW, W * .42);
   $('.bn-l2', show).style.maxWidth = maxW + 'px';
   const maxH = top ? H * .25 : H * .34;
@@ -3303,7 +3400,7 @@ function syncType() {
   applyTheme(T);
 }
 form.addEventListener('change', e => {
-  if (e.target.name === 'bntheme' && e.target.value === 'bn_tet' && !$('#fBnLunar').checked) $('#fBnLunar').checked = true;
+  if (e.target.name === 'bntheme' && TYPES[e.target.value] && (e.target.value === 'bn_tet' || TYPES[e.target.value].tet) && !$('#fBnLunar').checked) $('#fBnLunar').checked = true;
   if (e.target.name === 'type' || e.target.name === 'bdfor' || e.target.name === 'bntheme') syncType();
   if (e.target.id === 'fMusic') syncSong();
   if (e.target.name === 'wishMode') { readForm(); syncWish(); }
