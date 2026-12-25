@@ -87,6 +87,26 @@ body.night .glass{background:rgba(255,253,241,.94)}
 .g11tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.g11tools button{background:#edf1e3;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:800}.g11tools button.on{background:#ffd977}
 .g11card.min .g11body,.g11card.min .g11tools,.g11card.min .g11dots{display:none}
 @media (pointer:coarse){.g11card{top:52px;left:62px;width:300px;max-height:calc(100dvh - 64px);padding:9px 11px}.g11card h3{font-size:15px}.g11body{font-size:12.5px}.g11m{padding:12px}.g11h h2{font-size:18px}}
+.libm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,95vw);height:min(640px,86dvh);display:flex;flex-direction:column;border-radius:22px;padding:16px 18px;z-index:21}
+.libbody{flex:1;min-height:0;display:grid;grid-template-columns:240px 1fr;gap:12px;margin-top:10px}
+#libNav{overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
+#libNav button{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;background:#fff;border:2px solid transparent;text-align:left;font-weight:800;font-size:13px}
+#libNav button .i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c);font-size:16px;flex-shrink:0}
+#libNav button .t{flex:1;line-height:1.2}#libNav button .c{min-width:22px;text-align:center;border-radius:10px;background:#edf1e3;font-size:11px;padding:1px 6px}
+#libNav button.on{border-color:var(--c);background:#fffdf3}
+#libList{overflow:auto}
+.libhd{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:16px;padding:10px 14px}.libhd>span{font-size:28px}.libhd b{display:block;font-size:17px}.libhd small{opacity:.88}.libhd div{flex:1}.libhd button{background:#ffffff30;color:#fff;border-radius:12px;padding:7px 12px;font-weight:850;white-space:nowrap}
+.libbooks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.book{position:relative;display:flex;flex-direction:column;gap:5px;text-align:left;background:#fff;border:1px solid #e3e8d8;border-radius:12px 14px 14px 12px;padding:12px 12px 10px 24px;color:#17293a;text-decoration:none;min-height:112px;box-shadow:0 2px 0 #e3e8d8;transition:.15s;font:inherit}
+.book:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.09)}
+.book .sp{position:absolute;left:0;top:0;bottom:0;width:13px;border-radius:12px 0 0 12px;background:var(--c)}
+.book .bt{font-weight:850;font-size:14px;line-height:1.3}
+.book .bm{font-size:12px;color:#5d7059}.book .bm i{font-style:normal;background:#edf1e3;border-radius:8px;padding:1px 7px;font-weight:800;color:#17293a;margin-right:5px}
+.book .bgo{margin-top:auto;align-self:flex-end;font-weight:850;font-size:12.5px;color:var(--c)}
+.empty{grid-column:1/-1;background:#fff;border:2px dashed #d9dfcc;border-radius:14px;padding:18px;text-align:center;color:#5d7059;font-weight:700}
+.libnear{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;z-index:7;background:#1f4a8a;color:#fff;border-radius:16px;padding:10px 18px;font-weight:850;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:lpulse 1.6s infinite}
+@keyframes lpulse{50%{transform:translateX(-50%) scale(1.05)}}
+@media (max-width:760px),(pointer:coarse){.libbody{grid-template-columns:160px 1fr}#libNav button{font-size:11.5px;padding:5px 7px}#libNav button .i{width:24px;height:24px;font-size:13px}.libbooks{grid-template-columns:1fr 1fr}.libm{padding:10px 12px}.libm .g11h p{display:none}.book{min-height:96px}.book .bt{font-size:12.5px}}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.ps{background:#edf1e3;border-radius:12px;padding:6px 2px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px}.ps svg{width:28px;height:28px}.ps .ei{font-size:26px;line-height:28px}.ps small{font-size:10px;font-weight:750}.ps.on{border-color:#b38b36;background:#f8dc8f}
 .pcol{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:8px}.pc{aspect-ratio:1;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #0002}.pc.on{box-shadow:0 0 0 3px #1f3a52}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.si{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:6px;text-align:left;background:#e3eefb;border-radius:12px;padding:8px}.si span{grid-row:1/3;font-size:22px;align-self:center}.si b{font-size:13px}.si small{font-size:10.5px;color:#4f6250}.si.on{background:#1f6fb2;color:#fff}.si.on small{color:#dbe9f7}
@@ -108,6 +128,7 @@ body.night .glass{background:rgba(255,253,241,.94)}
  <div class="tb">
   <button class="pill" id="pplBtn" title="Các bạn trong lớp">👥<span class="t" id="pplN">0</span></button>
   <button class="pill" id="grpBtn" title="Khu nhóm của em">🚩<span class="t" id="grpLbl">Nhóm 1</span></button>
+  <button class="pill" id="libBtn" title="Thư viện trường">📚<span class="t">Thư viện</span></button>
   <button class="pill" id="g11Btn" title="Mô hình hình học không gian lớp 11">📐<span class="t">Hình học 11</span></button>
   <button class="pill" id="nightBtn" title="Trời tối / trời sáng (phím N)">🌙<span class="t">Trời tối</span></button>
   <button class="pill" id="flyBtn" title="Chong chóng bay (phím F)">🚁<span class="t">Bay</span></button>
@@ -121,6 +142,8 @@ body.night .glass{background:rgba(255,253,241,.94)}
 <div class="zoom"><button id="zin" title="Phóng to">+</button><button id="zout" title="Thu nhỏ">−</button></div>
 <div class="emo" id="emo"><button id="chatBtn" class="chatb" title="Nhắn tin cho cả lớp (phím T)">💬</button><button>👏</button><button>❤️</button><button>😂</button><button>⭐</button><button>👍</button></div>
 <div class="joy" id="joy"><div id="knob"></div></div><button class="jump" id="jumpBtn" aria-label="Nhảy">⤒ Nhảy</button><button class="jump down" id="downBtn" hidden aria-label="Xuống">▼ Xuống</button><div class="alt" id="alt" hidden></div>
+<div class="libm glass" id="libPanel" hidden><div class="g11h"><div><div class="eyebrow">THƯ VIỆN TRƯỜNG THPT NGUYỄN HỮU CẢNH</div><h2>📚 Thư viện số</h2><p>Chọn kệ sách theo môn rồi bấm vào một cuốn để học. Bài học mở ở thẻ mới, Sân trường 3D vẫn giữ nguyên.</p></div><button class="px" id="libX" aria-label="Đóng">×</button></div><div class="libbody"><nav id="libNav"></nav><section id="libList"></section></div></div>
+<button class="libnear" id="libNear" hidden></button>
 <div class="g11m glass" id="g11Menu" hidden>
  <div class="g11h"><div><div class="eyebrow">PHÒNG MÔ HÌNH · TOÁN 11 KẾT NỐI TRI THỨC</div><h2>📐 Hình học không gian lớp 11</h2><p>Chọn một mô hình: mô hình lớn hiện ra ngay trước mặt em. Đi vòng quanh, bay lên để quan sát, bấm từng bước để hiểu khái niệm và định lí.</p></div><button class="px" id="g11X" aria-label="Đóng">×</button></div>
  <div class="g11tabs" id="g11Tabs"><button data-c="IV">∥ Quan hệ song song</button><button data-c="VII">⊥ Quan hệ vuông góc</button><button data-c="V">🧊 Khối đa diện · Thể tích</button></div>
@@ -237,10 +260,10 @@ for(let z=-30;z<=90;z+=20){bigTree(-80,z,'xanh',.9);bigTree(80,z,'xanh',.9)}
 for(let x=-60;x<=60;x+=30)if(x)bigTree(x,-46,'xanh',.75);
 // ghế đá, tường rào, cổng
 for(let z=-20;z<=80;z+=25)for(const s of [-1,1]){const g=new T.Group();g.position.set(s*72,0,z);scene.add(g);box(g,3,.25,1,0xb9b3a6,0,.75,0);box(g,.3,.75,.8,0xa9a396,-1.2,.37,0);box(g,.3,.75,.8,0xa9a396,1.2,.37,0)}
-for(const [w,d,x,z] of [[180,.6,0,-76],[.6,190,-90,12],[.6,190,90,12],[80,.6,-50,106],[80,.6,50,106]])box(scene,w,1.6,d,0xe9dcc0,x,.8,z);
+for(const [w,d,x,z] of [[180,.6,0,-76],[.6,190,-90,12],[.6,99,90,-33.5],[.6,83,90,65.5],[80,.6,-50,106],[80,.6,50,106]])box(scene,w,1.6,d,0xe9dcc0,x,.8,z);
 {const G=new T.Group();G.position.set(0,0,106);scene.add(G);for(const s of [-1,1])box(G,1.4,5,1.4,0xd7b35c,s*9,2.5,0);box(G,20,1.4,1.2,0xb5533c,0,5.4,0);const gs=new T.Mesh(new T.PlaneGeometry(17,1.2),new T.MeshBasicMaterial({map:textTex('THPT NGUYỄN HỮU CẢNH',1024,90,'#8a1f1a','#ffe7a8',60),side:T.DoubleSide}));gs.position.set(0,5.4,.62);G.add(gs)}
 // ---------- phối cảnh ngoài trường: đường, cây phượng, nhà cao tầng, học sinh ----------
-const NPC=[],WLIGHTS=[],NIGHTMATS=[];
+const NPC=[],WLIGHTS=[],NIGHTMATS=[],LIB={g:new T.Group(),roof:new T.Group(),shelves:[],SUBJ:[['toan','Toán','📐','#1f6fb2'],['van','Ngữ văn – Tiếng Việt','📖','#b23a48'],['anh','Tiếng Anh','🌏','#2e7d32'],['li','Vật lí','🧲','#6a1b9a'],['hoa','Hóa học','🧪','#00838f'],['sinh','Sinh học','🌱','#558b2f'],['khtn','Khoa học – KHTN','🔬','#00897b'],['su','Lịch sử','🏛️','#8d6e63'],['dia','Địa lí','🗺️','#ef6c00'],['tin','Tin học','💻','#3949ab'],['cn','Công nghệ','🛠️','#5d4037'],['gd','GD kinh tế và pháp luật','⚖️','#ad1457']]};
 const lensMat=new T.MeshStandardMaterial({color:0xfff3c4,emissive:0xffe2a0,emissiveIntensity:0,roughness:.4});lensMat.userData.ni=2.2;NIGHTMATS.push(lensMat);
 function streetLamp(x,z,dx,dz,h=4.6,col=0xffe2a0){cyl(scene,.12,.16,.3,0x37474f,x,.15,z,10);cyl(scene,.07,.1,h,0x455a64,x,h/2,z,8);const arm=box(scene,.08,.08,1.1,0x37474f,x+dx*.5,h-.05,z+dz*.5,false);arm.rotation.y=Math.atan2(dx,dz);const hd=box(scene,.5,.16,.6,0x263238,x+dx*1,h-.12,z+dz*1,false);hd.rotation.y=Math.atan2(dx,dz);const ln=new T.Mesh(new T.BoxGeometry(.4,.05,.48),lensMat);ln.position.set(x+dx*1,h-.22,z+dz*1);ln.rotation.y=Math.atan2(dx,dz);scene.add(ln);WLIGHTS.push([x+dx*1,h-.4,z+dz*1,col])}
 try{
@@ -361,6 +384,43 @@ try{
  for(let z=-30;z<=90;z+=20)for(const sx of [-1,1])streetLamp(sx*69.5,z+10,-sx,0,4.2);
  for(const sx of [-1,1])streetLamp(sx*12.5,100,0,1,4.4);
  for(const [x,z] of [[-30,-118],[30,-118],[-30,-86],[30,-86]])streetLamp(x,z,0,z<-100?1:-1,7);
+
+ // ---- THƯ VIỆN TRƯỜNG (ngoài rào bên phải, có lối đi riêng) ----
+ {const LX0=96,LX1=126,LZ0=4,LZ1=36,H=7,G=LIB.g;scene.add(G);
+  const fl=new T.Mesh(new T.PlaneGeometry(LX1-LX0,LZ1-LZ0),new T.MeshStandardMaterial({color:0xd9c7a3,roughness:.8}));fl.rotation.x=-Math.PI/2;fl.position.set((LX0+LX1)/2,.04,(LZ0+LZ1)/2);fl.receiveShadow=true;G.add(fl);
+  {const p=new T.Mesh(new T.PlaneGeometry(6.4,8),new T.MeshStandardMaterial({color:0xe6dccb,roughness:.95}));p.rotation.x=-Math.PI/2;p.position.set(93,.035,20);G.add(p)}
+  // khung cột và kính
+  for(let x=LX0;x<=LX1;x+=6)for(const z of [LZ0,LZ1])box(G,.5,H,.5,0xf4f1e8,x,H/2,z);for(let z=LZ0+8;z<LZ1;z+=8)for(const x of [LX0,LX1])box(G,.5,H,.5,0xf4f1e8,x,H/2,z);
+  const gm=new T.MeshStandardMaterial({color:0xbfe6ff,transparent:true,opacity:.2,roughness:.05,metalness:.1,side:T.DoubleSide,depthWrite:false});
+  const wall=(w,x,z,ry)=>{const m=new T.Mesh(new T.PlaneGeometry(w,H-.4),gm);m.position.set(x,(H-.4)/2+.2,z);m.rotation.y=ry;m.renderOrder=3;G.add(m)};
+  wall(LX1-LX0,(LX0+LX1)/2,LZ0,0);wall(LX1-LX0,(LX0+LX1)/2,LZ1,0);wall(LZ1-LZ0,LX1,(LZ0+LZ1)/2,Math.PI/2);wall(12,LX0,10,Math.PI/2);wall(12,LX0,30,Math.PI/2);
+  box(G,LX1-LX0+.6,.35,.6,0xf4f1e8,(LX0+LX1)/2,.18,LZ0,false);box(G,LX1-LX0+.6,.35,.6,0xf4f1e8,(LX0+LX1)/2,.18,LZ1,false);box(G,.6,.35,LZ1-LZ0,0xf4f1e8,LX1,.18,(LZ0+LZ1)/2,false);
+  box(G,.6,1.2,8.6,0x7b4a2a,LX0,H-.6,20);
+  // mái (ẩn khi em vào trong)
+  const R=LIB.roof;G.add(R);box(R,LX1-LX0+2,.6,LZ1-LZ0+2,0x2f5d8a,(LX0+LX1)/2,H+.3,(LZ0+LZ1)/2);box(R,LX1-LX0-6,1.4,LZ1-LZ0-8,0x3a6f9f,(LX0+LX1)/2,H+1.2,(LZ0+LZ1)/2);
+  const sg=new T.Mesh(new T.PlaneGeometry(16,2.2),new T.MeshBasicMaterial({map:textTex(['📚 THƯ VIỆN TRƯỜNG'],1024,140,'#1f4a8a','#ffffff',84)}));sg.position.set(LX0-1.05,H+1.4,20);sg.rotation.y=-Math.PI/2;R.add(sg);
+  const sg2=sg.clone();sg2.position.set((LX0+LX1)/2,H+1.4,LZ0-1.05);sg2.rotation.y=Math.PI;R.add(sg2);
+  // đèn trần
+  for(let x=LX0+5;x<LX1;x+=7)for(let z=LZ0+7;z<LZ1;z+=9){box(R,2.4,.12,.5,0xeceff1,x,H-.5,z,false);const ln=new T.Mesh(new T.BoxGeometry(2.2,.05,.36),lensMat);ln.position.set(x,H-.58,z);R.add(ln);WLIGHTS.push([x,H-.9,z,0xfff1cf])}
+  // kệ sách theo môn
+  const spines=(col,n)=>{const c=document.createElement('canvas');c.width=512;c.height=384;const x=c.getContext('2d');x.fillStyle='#6b4428';x.fillRect(0,0,512,384);const base=new T.Color(col);for(let r=0;r<4;r++){const y0=r*96;x.fillStyle='#3f2614';x.fillRect(0,y0+86,512,10);let px=8,k=r*7+n;while(px<500){const w=14+((k*37)%5)*5,h=56+((k*13)%4)*8;const cc=base.clone().offsetHSL((((k*53)%9)-4)*.03,0,(((k*29)%7)-3)*.05);x.fillStyle='#'+cc.getHexString();x.fillRect(px,y0+86-h,w,h);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(px+2,y0+86-h+8,w-4,3);x.fillRect(px+2,y0+86-14,w-4,3);px+=w+3;k++}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+  const shelf=(sub,x,z,ry,big)=>{const W=big?7:4.6,Hh=big?4.2:3.4,g=new T.Group();g.position.set(x,0,z);g.rotation.y=ry;G.add(g);const wood=big?0xc9a227:0x8a5a33;box(g,W+.3,Hh+.3,.9,wood,0,(Hh+.3)/2,0);const f=new T.Mesh(new T.PlaneGeometry(W,Hh),new T.MeshStandardMaterial({map:spines(sub[3],sub[0].length),roughness:.8}));f.position.set(0,Hh/2+.15,.46);g.add(f);
+   const s=new T.Mesh(new T.PlaneGeometry(W,big?1.2:.9),new T.MeshBasicMaterial({map:textTex([sub[2]+' '+sub[1].toUpperCase()],1024,big?170:150,sub[3],'#ffffff',big?82:70)}));s.position.set(0,Hh+.95,.3);g.add(s);
+   if(big){const st=new T.Mesh(new T.PlaneGeometry(4.4,.7),new T.MeshBasicMaterial({map:textTex(['⭐ BẮT ĐẦU TỪ ĐÂY ⭐'],1024,160,'#c9a227','#1f2a37',78)}));st.position.set(0,Hh+1.95,.3);g.add(st);WLIGHTS.push([x+Math.sin(ry)*1.2,Hh+1.2,z+Math.cos(ry)*1.2,0xffd86b])}
+   g.traverse(o=>{if(o.isMesh)o.userData.subj=sub[0]});LIB.shelves.push({g,sub,x:x+Math.sin(ry)*1.6,z:z+Math.cos(ry)*1.6})};
+  const S=LIB.SUBJ,by=k=>S.find(q=>q[0]===k);
+  shelf(by('toan'),LX1-.6,20,-Math.PI/2,true);shelf(by('van'),LX1-.6,10,-Math.PI/2);shelf(by('anh'),LX1-.6,30,-Math.PI/2);
+  ['li','hoa','sinh','khtn'].forEach((k,i)=>shelf(by(k),LX0+6+i*5.6,LZ0+.6,0));['su','dia','tin','cn'].forEach((k,i)=>shelf(by(k),LX0+6+i*5.6,LZ1-.6,Math.PI));shelf(by('gd'),LX0+.6,8.6,Math.PI/2);
+  // bàn đọc sách, ghế, học sinh đọc sách
+  for(const z of [15.5,24.5]){box(G,12,.12,2,0xb7834d,110,.82,z);for(const x of [104.6,115.4])for(const dz of [-.8,.8])box(G,.12,.8,.12,0x6d4c41,x,.4,z+dz,false);for(let x=105;x<=115;x+=2.5){box(G,.6,.08,.6,0x8d6e63,x,.5,z-1.6,false);box(G,.6,.08,.6,0x8d6e63,x,.5,z+1.6,false)}for(let k=0;k<4;k++){const c=[0xe53935,0x1e88e5,0x43a047,0xf9a825][k];box(G,.5,.06,.36,c,106+k*2.8,.92,z+(k%2?.4:-.4),false)}}
+  hocBai(106.2,13.9,21);hocBai(111.2,13.9,22);hocBai(108.7,17.1,23,Math.PI);hocBai(113.7,17.1,24,Math.PI);hocBai(106.2,22.9,25);hocBai(113.7,26.1,26,Math.PI);
+  // quầy thủ thư, cây xanh, khẩu hiệu
+  box(G,1.2,1.1,4,0x7b4a2a,99.2,.55,9,false);box(G,1.4,.08,4.2,0xd7b98a,99.2,1.12,9,false);{const s=student(true,27,0x2e7d32);s.g.position.set(97.8,0,9);s.g.rotation.y=Math.PI/2;scene.add(s.g);NPC.push({k:'noi',s,ph:2})}
+  for(const [x,z] of [[97.6,4.8],[97.6,35.2],[125,4.8],[125,35.2]]){cyl(G,.4,.32,.6,0xc0603a,x,.3,z,12);ball(G,.7,0x43a047,x,1.2,z,1,1.3,1)}
+  {const s=new T.Mesh(new T.PlaneGeometry(9,1),new T.MeshBasicMaterial({map:textTex(['Mỗi ngày một trang sách – Mỗi ngày một điều hay'],1024,110,'#fff7dc','#7b4a2a',50)}));s.position.set(LX1-.5,6,20);s.rotation.y=-Math.PI/2;G.add(s)}
+  // lối đi từ sân trường sang thư viện
+  {const p=new T.Mesh(new T.PlaneGeometry(6,8),new T.MeshStandardMaterial({color:0xe6dccb,roughness:.95}));p.rotation.x=-Math.PI/2;p.position.set(90,.03,20);scene.add(p);for(const z of [16,24])box(scene,1,3.4,1,0xd7b35c,90,1.7,z);box(scene,1,.8,9,0xb5533c,90,3.6,20);const s=new T.Mesh(new T.PlaneGeometry(7.6,.7),new T.MeshBasicMaterial({map:textTex(['LỐI SANG THƯ VIỆN →'],1024,96,'#1f4a8a','#ffffff',56)}));s.position.set(89.45,3.6,20);s.rotation.y=-Math.PI/2;scene.add(s)}
+ }
 }catch(e){console.warn('phoi canh',e)}
 function npcTick(dt,t){for(const o of NPC){
  if(o.k==='walk'){o.d=(o.d+o.sp*dt)%o.L;let d=o.d;for(const [a,b,l] of o.seg){if(d<=l){const u=d/l;o.s.g.position.set(a[0]+(b[0]-a[0])*u,0,a[1]+(b[1]-a[1])*u);o.s.g.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]);break}d-=l}const w=Math.sin(t*o.sp*4.2+o.L);o.s.legs[0].rotation.x=w*.6;o.s.legs[1].rotation.x=-w*.6;o.s.arms[0].rotation.x=-w*.5;o.s.arms[1].rotation.x=w*.5;o.s.body.position.y=Math.abs(w)*.05}
@@ -803,7 +863,7 @@ if(warp){warp.t=Math.min(1,warp.t+dt/Math.min(1.1,.35+warp.from.distanceTo(warp.
  if(meEmo.emo&&now>meEmo.emoT){player.remove(meEmo.emo);meEmo.emo=null}if(meSay.say&&now>meSay.sayT){player.remove(meSay.say);meSay.say=null}
  if(online&&ready&&now-lastSend>150){const s=player.position.x.toFixed(1)+','+player.position.y.toFixed(1)+','+player.position.z.toFixed(1)+','+player.rotation.y.toFixed(2);if(s!==lastPos){send({t:'mv',x:player.position.x,y:player.position.y,z:player.position.z,ry:player.rotation.y});lastPos=s}lastSend=now}
  if(flag){const P=flag.geometry.attributes.position,B=flag.userData.base;for(let i=0;i<P.count;i++){const X=B[i*3];P.setZ(i,Math.sin(X*1.6-t*4)*.18*X/3.6)}P.needsUpdate=true}
- try{g11Tick(Math.min(dt,.1),t);plTick(dt);chaseTick(dt);npcTick(Math.min(dt,.1),t);if(window.__ledTick)window.__ledTick(Math.min(dt,.1))}catch(e){}
+ try{libTick();g11Tick(Math.min(dt,.1),t);plTick(dt);chaseTick(dt);npcTick(Math.min(dt,.1),t);if(window.__ledTick)window.__ledTick(Math.min(dt,.1))}catch(e){}
  drawMirror();if(ropeDirty)rebuildRopes();
  if(blkDirty)rebuild();
  target.lerp(new T.Vector3(player.position.x,player.position.y+1.6,player.position.z),Math.min(1,dt*5));{const ind=roofAbove();if(ind!==indoor){indoor=ind;$('inChip').hidden=!ind}CLIP.constant=indoor?Math.floor(player.position.y+.01)+2.25:1e6;const ev=indoor?Math.max(elev,.75):elev;const dir=_cd.set(Math.sin(angle)*Math.cos(ev),Math.sin(ev),Math.cos(angle)*Math.cos(ev));const d=indoor?dist:camFree(target,dir,dist);camD=d<camD?d:camD+(d-camD)*Math.min(1,dt*3);camera.position.copy(target).addScaledVector(dir,camD);camera.lookAt(target)}
@@ -1025,6 +1085,29 @@ $('g11Close').onclick=g11Close;$('g11Min').onclick=()=>$('g11Card').classList.to
 $('g11Rot').onclick=()=>{G11S.rot=!G11S.rot;g11Render()};$('g11Lab').onclick=()=>{G11S.lab=!G11S.lab;g11Show();g11Render()};
 $('g11Sm').onclick=()=>{G11S.U=Math.max(.8,G11S.U-.4);g11.scale.setScalar(G11S.U)};$('g11Lg').onclick=()=>{G11S.U=Math.min(4,G11S.U+.4);g11.scale.setScalar(G11S.U)};
 $('g11Here').onclick=()=>{g11Place();toast('Đã đặt mô hình trước mặt em')};$('g11More').onclick=openG11Menu;
+
+// ---- THƯ VIỆN SỐ: kệ sách theo môn, lấy bài học từ Trang học tập ----
+const LIBSTATIC=[['/on-tap-hoc-ki-1-toan-4','Ôn tập học kì 1 Toán 4 (Kết nối tri thức)'],['/on-tap-hinh-hoc-hoc-ki-2-lop-8','Hình học 8 học kì 2 (Kết nối tri thức): luyện tập theo lộ trình'],['/on-thi-vao-10-toan-9','Ôn tuyển sinh vào 10 – Toán 9 (cần mật khẩu)'],['/on-thi-vao-10-hinh-hoc','Hình học tuyển sinh vào 10 – trắc nghiệm ngẫu nhiên (cần mật khẩu)'],['/math-english-lab','Math English Lab: ôn thi Toán tiếng Anh ba cấp (cần mật khẩu)'],['/on-tap-hoc-ki-1-tieng-viet-4','Ôn tập học kì 1 Tiếng Việt 4'],['/on-tap-hoc-ki-1-khoa-hoc-4','Ôn tập học kì 1 Khoa học 4'],['/on-tap-hoc-ki-1-lich-su-dia-li-4','Ôn tập học kì 1 Lịch sử và Địa lí 4'],['/on-tap-hoc-ki-1-cong-nghe-4','Ôn tập học kì 1 Công nghệ 4'],['/on-tap-hoc-ki-1-khtn-8','Ôn tập học kì 1 KHTN 8'],['/on-tap-kim-loai-lop-9','Ôn tập kim loại lớp 9']];
+const LIBRX={toan:/toán|\bmath|hình học|đại số|lượng giác|giải tích/i,van:/tiếng việt|ngữ văn|văn học/i,anh:/tiếng anh|english|chuyên anh/i,li:/vật lí|vật lý/i,hoa:/hóa học|hoá học|kim loại/i,sinh:/sinh học/i,khtn:/khoa học|khtn/i,su:/lịch sử/i,dia:/địa lí|địa lý/i,tin:/tin học/i,cn:/công nghệ/i,gd:/pháp luật|gdcd|công dân/i};
+let LIBPAGES=null,libSub='toan';
+async function libLoad(){if(LIBPAGES)return LIBPAGES;let L=[];try{const r=await fetch('/',{cache:'no-store'});const t=await r.text();const d=new DOMParser().parseFromString(t,'text/html');L=[...d.querySelectorAll('ul a[href^="/"]')].map(a=>[a.getAttribute('href'),a.textContent.trim().replace(/\s+/g,' ')]).filter(x=>x[1].includes(' '))}catch(e){}if(L.length<3)L=LIBSTATIC;
+ LIBPAGES=L.map(([href,full])=>{const khoa=/cần mật khẩu/i.test(full),title=full.replace(/\s*\(cần mật khẩu\)\s*/i,'').trim();let gr='';if(/vào 10/i.test(title))gr='Lớp 9 → 10';else{const m=title.match(/lớp\s*(\d{1,2})/i)||title.match(/(?:toán|tiếng việt|khoa học|công nghệ|khtn|hình học|địa lí|ngữ văn|tiếng anh|vật lí|hóa học|sinh học|tin học)\s+(\d{1,2})\b/i)||href.match(/-(?:lop-)?(\d{1,2})$/);if(m)gr='Lớp '+m[1]}return {href,title,khoa,gr,subs:Object.keys(LIBRX).filter(k=>LIBRX[k].test(title))}});return LIBPAGES}
+async function openLib(sub){if(sub)libSub=sub;$('libPanel').hidden=false;$('libList').innerHTML='<p class="note">Đang mở kệ sách…</p>';renderLib(await libLoad())}
+function closeLib(){$('libPanel').hidden=true}
+function renderLib(P){const cnt=k=>P.filter(p=>p.subs.includes(k)).length+(k==='toan'?1:0);
+ $('libNav').innerHTML=LIB.SUBJ.map(s=>'<button class="'+(s[0]===libSub?'on':'')+'" data-s="'+s[0]+'" style="--c:'+s[3]+'"><span class="i">'+s[2]+'</span><span class="t">'+s[1]+'</span><span class="c">'+cnt(s[0])+'</span></button>').join('');
+ $('libNav').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{libSub=b.dataset.s;renderLib(P)});
+ const S=LIB.SUBJ.find(s=>s[0]===libSub),num=g=>parseInt((g||'').replace(/\D+/,''))||99;const L=P.filter(p=>p.subs.includes(libSub)).sort((a,b)=>num(a.gr)-num(b.gr));
+ let h='<div class="libhd" style="--c:'+S[3]+'"><span>'+S[2]+'</span><div><b>Kệ sách '+S[1]+'</b><small>'+(L.length?L.length+' bài học trên Trang học tập':'Kệ đang chờ thầy cô bổ sung sách')+'</small></div><button id="libGo">🚶 Đến kệ này</button></div><div class="libbooks">';
+ if(libSub==='toan')h+='<button class="book" id="libG11" style="--c:#2f7d4f"><span class="sp"></span><span class="bt">📐 Phòng mô hình Hình học không gian 11</span><span class="bm"><i>Lớp 11</i>Ngay trong Sân trường · 19 mô hình 3D</span><span class="bgo">Mở ▸</span></button>';
+ h+=L.map(p=>'<a class="book" href="'+escT(p.href)+'" target="_blank" rel="noopener" style="--c:'+S[3]+'"><span class="sp"></span><span class="bt">'+escT(p.title)+'</span><span class="bm">'+(p.gr?'<i>'+p.gr+'</i>':'')+(p.khoa?'🔒 cần mật khẩu':'Mở tự do')+'</span><span class="bgo">Mở ↗</span></a>').join('');
+ if(!L.length&&libSub!=='toan')h+='<div class="empty">📭 Kệ này chưa có sách. Khi thầy cô đăng bài '+S[1]+' lên Trang học tập, sách sẽ tự xuất hiện ở đây.</div>';
+ $('libList').innerHTML=h+'</div>';$('libGo').onclick=()=>libGoTo(libSub);if($('libG11'))$('libG11').onclick=()=>{closeLib();openG11Menu()}}
+function libGoTo(k){const sh=LIB.shelves.find(s=>s.sub[0]===k);if(!sh)return;player.position.set(sh.x,0,sh.z);vy=0;angle=Math.atan2(-(sh.g.position.x-sh.x),-(sh.g.position.z-sh.z));dist=Math.min(dist,14);closeLib();toast('Em đang đứng trước kệ '+sh.sub[1]+' trong thư viện')}
+let libNearK=null;
+function libTick(){const p=player.position,inside=p.x>96&&p.x<126&&p.z>4&&p.z<36;LIB.roof.visible=!inside;let best=null,bd=22;if(inside)for(const s of LIB.shelves){const d=(s.x-p.x)**2+(s.z-p.z)**2;if(d<bd){bd=d;best=s}}const k=best?best.sub[0]:null;if(k!==libNearK){libNearK=k;const b=$('libNear');b.hidden=!k;if(k)b.innerHTML='📖 Mở kệ <b>'+best.sub[1]+'</b>'}}
+$('libNear').onclick=()=>openLib(libNearK);$('libX').onclick=closeLib;$('libBtn').onclick=()=>$('libPanel').hidden?openLib():closeLib();
+{let pd=null;cv.addEventListener('pointerdown',e=>{pd=[e.clientX,e.clientY]});cv.addEventListener('click',e=>{if(BUILD.on||!pd||Math.hypot(e.clientX-pd[0],e.clientY-pd[1])>8)return;const r=cv.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);const objs=[];for(const s of LIB.shelves)s.g.traverse(o=>{if(o.isMesh)objs.push(o)});const h=ray.intersectObjects(objs,false)[0];if(h&&h.distance<70&&h.object.userData.subj)openLib(h.object.userData.subj)})}
 
 try{if(localStorage.getItem('santruong-dem')==='1')setTimeout(()=>setNight(true),300)}catch(e){}
 window.__st={setNight,camera,get ROPES(){return ROPES},get MEAS(){return MEAS},get camD(){return camD},CLIP,camFree,target,get BL(){return BL},get NPC(){return NPC},players,player,cam(a,e,d){angle=a;elev=e;dist=d}};
