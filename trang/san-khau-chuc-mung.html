@@ -191,6 +191,36 @@ button,input,select,textarea{font:inherit;color:inherit}
 .bn-clogos .grp{display:flex;gap:12px}
 .show.has-clogo .bn-lan.l{left:22%}.show.has-clogo .bn-lan.r{right:22%}
 @media (max-width:640px){.bn-logo{--lh:clamp(44px,8vh,80px)}.bn-logo img{max-width:38vw}.bn-clogos .bn-logo{--lh:40px}}
+/* Chủ đề sáng (môn Toán): nền tươi, chữ tối để tương phản */
+.stage.light .bg::after{background:radial-gradient(circle at 50% 120%,rgba(0,40,90,.14),transparent 55%)}
+.stage.light .bn-card::before{background:radial-gradient(ellipse at center,rgba(255,255,255,.78),rgba(255,255,255,0) 62%)}
+.stage.light .bn-l1 span{color:var(--c3);text-shadow:0 1px 0 rgba(255,255,255,.9)}
+.stage.light .bn-l1 i{background:linear-gradient(90deg,transparent,var(--c3))}.stage.light .bn-l1 i::after{background:var(--c3)}
+.stage.light .bn-l2-in{background:linear-gradient(110deg,var(--c1) 0%,var(--c1) 34%,var(--c2) 46%,var(--c1) 58%,var(--c1) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .045em 0 #fff) drop-shadow(0 .1em .16em rgba(10,30,80,.22))}
+.stage.light .bn-rule i{background:linear-gradient(90deg,transparent,var(--c2),var(--c3))}.stage.light .bn-rule i:last-child{background:linear-gradient(270deg,transparent,var(--c2),var(--c3))}
+.stage.light .bn-info{background:rgba(255,255,255,.86);border:2px solid color-mix(in srgb,var(--c3) 30%,transparent);color:var(--c1);box-shadow:0 10px 30px rgba(10,30,80,.16)}
+.stage.light .bn-info .bn-count{color:var(--c2)}
+.stage.light .bn-frame{border-color:color-mix(in srgb,var(--c1) 18%,transparent);box-shadow:none}
+.stage.light .bn-frame i{border-color:var(--c2)}
+.stage.light .bn-emb{filter:drop-shadow(0 10px 18px rgba(10,30,80,.25))}
+.stage.light .show.lay-top .bn-mid .bn-emb{filter:drop-shadow(0 16px 26px rgba(10,30,80,.28))}
+.stage.light .bn-fall.math i{opacity:.3}
+.stage.light .bn-logo{filter:drop-shadow(0 8px 18px rgba(10,30,80,.22))}
+.bn-gpaper{position:absolute;inset:0;background-image:linear-gradient(rgba(30,136,229,.16) 2px,transparent 2px),linear-gradient(90deg,rgba(30,136,229,.16) 2px,transparent 2px),linear-gradient(rgba(30,136,229,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(30,136,229,.07) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center}
+.bn-curves,.bn-spiral{position:absolute;inset:0}
+.bn-curves svg{width:100%;height:100%;display:block}
+.bn-spiral svg{position:absolute;right:-4%;bottom:-6%;width:min(78vw,140vh);height:auto}
+.bn-curves .cv,.bn-spiral .cv{stroke-dasharray:1;stroke-dashoffset:1;animation:bnDraw 3.2s cubic-bezier(.6,0,.3,1) .6s forwards}
+.bn-curves .cv.b{animation-delay:1.6s}
+@keyframes bnDraw{to{stroke-dashoffset:0}}
+.bn-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(6,63,61,.13) 2px,transparent 2.5px);background-size:30px 30px}
+.bn-shapes i{position:absolute;width:var(--sz);height:var(--sz);animation:bnBob var(--d) ease-in-out var(--l) infinite alternate}
+.bn-shapes svg{width:100%;height:100%;display:block;overflow:visible;animation:bnTurn calc(var(--d) * 2.4) linear var(--l) infinite;filter:drop-shadow(0 6px 10px rgba(80,40,0,.18))}
+@keyframes bnBob{from{transform:translate(0,0)}to{transform:translate(calc(var(--r) * 3vw),-4vh)}}
+@keyframes bnTurn{to{transform:rotate(calc(var(--r) * 360deg))}}
+@media (prefers-reduced-motion:reduce){.bn-shapes i,.bn-shapes svg{animation:none}.bn-curves .cv,.bn-spiral .cv{animation:none;stroke-dashoffset:0}}
 @keyframes bnWipe{to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
 @keyframes bnShine{to{background-position:-300% 0}}
 @keyframes bnGrow{to{opacity:1;transform:none}}
@@ -1049,7 +1079,17 @@ const TYPES = {
     pal: GOLD.concat(['#7cc4ff']), emo: ['🏆', '📐', '🧠', '⭐', '🥇'], shapes: ['willow', 'star', 'burst', 'ring', 'double'] },
   bn_show: { key: 'bn_show', ic: '🎤', label: 'Banner văn nghệ', who: '🎤 Văn nghệ', banner: true, grp: 'banner', icon: '🎤', l2: 'HỘI DIỄN VĂN NGHỆ CHÀO MỪNG 20-11', place: 'Hội trường nhà trường', song: 'win', style: 'banner', rays: false, fxs: { balloon: false },
     th: { bg1: '#4b1585', bg2: '#0c0216', ray: 'rgba(255,200,255,.2)', c1: '#ffffff', c2: '#ff9ef0', glow: 'rgba(220,120,255,.55)' },
-    pal: ['#ff9ef0', '#ffd36b', '#7cf0ff', '#ffffff', '#b388ff'], emo: ['🎤', '🎵', '🎶', '💃', '🎸', '⭐'], shapes: ['burst', 'star', 'ring', 'double'] }
+    pal: ['#ff9ef0', '#ffd36b', '#7cf0ff', '#ffffff', '#b388ff'], emo: ['🎤', '🎵', '🎶', '💃', '🎸', '⭐'], shapes: ['burst', 'star', 'ring', 'double'] },
+  /* Chủ đề sáng cho môn Toán: nền tươi, chữ đậm tương phản */
+  bn_math_sky: { key: 'bn_math_sky', ic: '📈', label: 'Banner Toán – Trời xanh', who: '📈 Toán · Trời xanh', banner: true, grp: 'banner', light: true, icon: '📐', l2: 'NGÀY HỘI TOÁN HỌC 2026', place: 'Hội trường nhà trường', song: 'win', style: 'banner', rays: false, fxs: { balloon: true },
+    th: { bg1: '#ffffff', bg2: '#b9dcff', ray: 'rgba(30,136,229,.10)', c1: '#0b2a6f', c2: '#ff6d00', c3: '#1e88e5', glow: 'rgba(255,120,0,.32)' },
+    pal: ['#1e88e5', '#ff6d00', '#e63946', '#00a37a', '#7b2cbf'], emo: ['📐', '📏', '➗', '✖️', '➕', '🔢'], shapes: ['burst', 'ring', 'star', 'double'] },
+  bn_math_sun: { key: 'bn_math_sun', ic: '✏️', label: 'Banner Toán – Nắng vàng', who: '✏️ Toán · Nắng vàng', banner: true, grp: 'banner', light: true, icon: '✏️', l2: 'VUI HỌC TOÁN – THỬ THÁCH TƯ DUY', place: 'Sân trường', song: 'win', style: 'banner', rays: true, fxs: { balloon: true },
+    th: { bg1: '#fffdf0', bg2: '#ffcf4a', ray: 'rgba(255,150,0,.16)', c1: '#3b157a', c2: '#e8430c', c3: '#d6336c', glow: 'rgba(255,90,40,.3)' },
+    pal: ['#e8430c', '#7b2cbf', '#0077b6', '#d6336c', '#00a37a'], emo: ['✏️', '📐', '🔺', '🟦', '🟣', '⭐'], shapes: ['burst', 'star', 'ring', 'palm', 'double'] },
+  bn_math_mint: { key: 'bn_math_mint', ic: '🧮', label: 'Banner Toán – Bạc hà', who: '🧮 Toán · Bạc hà', banner: true, grp: 'banner', light: true, icon: '🧮', l2: 'SÂN CHƠI TOÁN HỌC 2026', place: 'Thư viện nhà trường', song: 'win', style: 'banner', rays: false, fxs: { balloon: false },
+    th: { bg1: '#f6fffb', bg2: '#97e6cb', ray: 'rgba(0,140,110,.10)', c1: '#063f3d', c2: '#f0284f', c3: '#2f6fe4', glow: 'rgba(240,40,80,.28)' },
+    pal: ['#f0284f', '#2f6fe4', '#00a37a', '#ff9f1c', '#7b2cbf'], emo: ['🧮', '🔢', '➗', '📊', '💡', '⭐'], shapes: ['burst', 'ring', 'star', 'double'] }
 };
 
 /* Lời chúc mẫu: 20 câu cho mỗi loại, nhiều văn phong. Mã đầu câu là văn phong:
@@ -1457,6 +1497,36 @@ const COURT = `<svg viewBox="0 0 1000 560" preserveAspectRatio="none"><rect x="0
   <rect x="496" y="40" width="8" height="480" fill="#111"/><rect x="494" y="40" width="12" height="6" fill="#fff"/></svg>`;
 const HILLS = `<svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 120 Q150 40 320 110 T650 90 T1000 70 V200 H0Z" fill="#eef6ff"/><path d="M0 160 Q200 100 420 150 T820 130 T1000 140 V200 H0Z" fill="#fff"/></svg>`;
 function lantern(side) { return `<div class="bn-lan ${side}" aria-hidden="true"><i class="str"></i><i class="cap"></i><i class="body"><b>${side === 'l' ? 'Phúc' : 'Lộc'}</b></i><i class="cap b"></i><i class="tas"></i></div>`; }
+/* Trời xanh: giấy kẻ ô + trục toạ độ, parabol và đường sin tự vẽ ra */
+function bnCurves() {
+  const par = Array.from({ length: 81 }, (_, i) => { const x = 300 + i * 12.5; return `${i ? 'L' : 'M'}${x.toFixed(1)} ${(340 + .0015 * (x - 800) ** 2).toFixed(1)}`; }).join(' ');
+  const sin = Array.from({ length: 161 }, (_, i) => { const x = i * 10; return `${i ? 'L' : 'M'}${x} ${(560 - 110 * Math.sin(x / 150)).toFixed(1)}`; }).join(' ');
+  return `<div class="bn-curves" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#1e88e5" stroke-width="3" opacity=".35" fill="none"><path d="M0 560 H1600 M800 0 V900"/><path d="M1585 552 L1600 560 L1585 568 M792 15 L800 0 L808 15"/></g>
+    <path class="cv" pathLength="1" d="${sin}" stroke="#1e88e5" stroke-width="6" fill="none" opacity=".5"/>
+    <path class="cv b" pathLength="1" d="${par}" stroke="#ff6d00" stroke-width="7" fill="none" opacity=".55"/></svg></div>`;
+}
+/* Nắng vàng: hình học nhiều màu trôi lơ lửng */
+function bnShapes() {
+  const C = ['#e8430c', '#7b2cbf', '#0077b6', '#d6336c', '#00a37a', '#ff9f1c'];
+  const S = [
+    c => `<polygon points="50,6 94,86 6,86" fill="none" stroke="${c}" stroke-width="8" stroke-linejoin="round"/>`,
+    c => `<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="8"/>`,
+    c => `<rect x="12" y="12" width="76" height="76" rx="6" fill="none" stroke="${c}" stroke-width="8"/>`,
+    c => `<polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="${c}" stroke-width="8" stroke-linejoin="round"/>`,
+    c => `<polygon points="50,6 94,86 6,86" fill="${c}" opacity=".85"/>`,
+    c => `<circle cx="50" cy="50" r="34" fill="${c}" opacity=".8"/>`];
+  const pos = [[6, 18], [16, 66], [28, 34], [72, 20], [86, 58], [92, 30], [60, 78], [38, 84], [8, 44], [80, 84], [50, 10], [22, 8]];
+  return `<div class="bn-shapes" aria-hidden="true">${pos.map(([x, y], i) => `<i style="left:${x}%;top:${y}%;--sz:${(4 + (i * 7) % 6).toFixed(0)}vh;--d:${(9 + i % 5 * 2)}s;--l:${-i * 1.3}s;--r:${i % 2 ? 1 : -1}"><svg viewBox="0 0 100 100">${S[i % S.length](C[(i * 5) % C.length])}</svg></i>`).join('')}</div>`;
+}
+/* Bạc hà: xoắn ốc vàng (Fibonacci) tự vẽ ra */
+function bnSpiral() {
+  const sq = [[0, 0, 89], [89, 0, 55], [110, 55, 34], [89, 68, 21], [89, 55, 13]], k = 7;
+  const rects = sq.map(([x, y, w]) => `<rect x="${x * k}" y="${y * k}" width="${w * k}" height="${w * k}"/>`).join('');
+  const arc = `M0 ${89 * k} A${89 * k} ${89 * k} 0 0 1 ${89 * k} 0 A${55 * k} ${55 * k} 0 0 1 ${144 * k} ${55 * k} A${34 * k} ${34 * k} 0 0 1 ${110 * k} ${89 * k} A${21 * k} ${21 * k} 0 0 1 ${89 * k} ${68 * k} A${13 * k} ${13 * k} 0 0 1 ${102 * k} ${55 * k}`;
+  return `<div class="bn-spiral" aria-hidden="true"><svg viewBox="-20 -20 ${144 * k + 40} ${89 * k + 40}"><g fill="none" stroke="#2f6fe4" stroke-width="5" opacity=".28">${rects}</g>
+    <path class="cv" pathLength="1" d="${arc}" fill="none" stroke="#f0284f" stroke-width="10" stroke-linecap="round" opacity=".5"/></svg></div>`;
+}
 function bnDeco(k) {
   const frame = '<div class="bn-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>';
   if (k === 'banner') return frame + `<div class="bn-flood l" aria-hidden="true"></div><div class="bn-flood r" aria-hidden="true"></div><div class="bn-field" aria-hidden="true"><div class="bn-pers">${PITCH}</div></div>`;
@@ -1467,6 +1537,9 @@ function bnDeco(k) {
   if (k === 'bn_xmas') return frame + bnFall(['❄', '❅', '❆', '•'], 60, 'snow') + `<div class="bn-hills" aria-hidden="true">${HILLS}</div>`;
   if (k === 'bn_contest') return frame + '<div class="bn-grid" aria-hidden="true"></div>' + bnFall(['∑', '∫', 'π', '√', '∞', 'Δ', 'θ', 'f(x)', 'e^x', 'x²'], 22, 'math up');
   if (k === 'bn_show') return frame + '<div class="bn-cur l" aria-hidden="true"></div><div class="bn-cur r" aria-hidden="true"></div><div class="bn-val" aria-hidden="true"></div>';
+  if (k === 'bn_math_sky') return '<div class="bn-gpaper" aria-hidden="true"></div>' + bnCurves() + frame + bnFall(['∑', '∫', 'π', '√', 'Δ', 'x²', 'sin x', 'f(x)', 'y = ax + b', '∞'], 20, 'math up');
+  if (k === 'bn_math_sun') return frame + bnShapes() + bnFall(['+', '−', '×', '÷', '=', '%', '½', '∠'], 18, 'math');
+  if (k === 'bn_math_mint') return '<div class="bn-dots" aria-hidden="true"></div>' + bnSpiral() + frame + bnFall(['0', '1', '1', '2', '3', '5', '8', '13', '21', 'φ', 'π', 'e'], 22, 'math up');
   return frame;
 }
 function bnTexts(T) {
@@ -2015,7 +2088,7 @@ function draw() {
     }
   }
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
-  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  ctx.globalCompositeOperation = RUN.T && RUN.T.light ? 'source-over' : 'lighter'; ctx.lineCap = 'round';
   for (const p of P) {
     if (p.k === 's') {
       let a = Math.pow(p.life / p.max, .7); if (p.tw && Math.random() < .45) a *= .25;
@@ -2506,7 +2579,7 @@ function runLocal() {
   P.length = R.length = B.length = 0; Object.keys(TM).forEach(k => TM[k] = 0);
   applyTheme(RUN.T); show.innerHTML = ''; show.className = 'show';
   photoStart(LINK.role === 'tv' ? (S.photo.on ? TVPH.list : []) : (S.photo.on ? PHOTOS.map(p => p.url) : []));
-  stage.classList.add('run'); stage.classList.remove('has-rays', 'has-spots');
+  stage.classList.add('run'); stage.classList.remove('has-rays', 'has-spots'); stage.classList.toggle('light', !!RUN.T.light);
   $('#hud').hidden = false; $('#hudTog').hidden = false; hudOpen(false); updateHud(); wake();
   if (S.mic && isBday(S.type)) micOn();
   RUN.last = performance.now(); cancelAnimationFrame(RUN.raf); RUN.raf = requestAnimationFrame(loop);
@@ -2517,7 +2590,7 @@ function stop() {
   musicStop(); micOff(); photoStop(); giftClose(true);
   P.length = R.length = B.length = 0; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   show.innerHTML = ''; $('#intro').hidden = true; $('#hud').hidden = true; $('#hudTog').hidden = true; hudOpen(false);
-  stage.classList.remove('run', 'has-rays', 'has-spots', 'intro-on', 'idle');
+  stage.classList.remove('run', 'has-rays', 'has-spots', 'intro-on', 'idle', 'light');
   applyTheme(TYPES[S.type] || TYPES.birthday);
   if (TV.on) { $('#standby').hidden = false; report(); setTimeout(() => $('#btnSound').hidden || $('#btnSound').focus(), 50); return; }
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
