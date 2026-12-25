@@ -104,6 +104,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
   <p class="empty" id="empty">Không tìm thấy trang nào. Thầy cô và các em thử gõ từ khác nhé.</p>
 <!-- Danh sách trang: lệnh đăng web thêm dòng mới ngay dưới thẻ ul; trang tự được xếp vào nhóm -->
 <ul>
+<li><a href="/nong-thon-3d">Nông thôn Việt Nam 3D: trang trại của em</a></li>
 <li><a href="/san-khau-chuc-mung">Sân khấu Chúc mừng <small>(cần mật khẩu)</small></a></li>
 <li><a href="/on-thi-vao-10-toan-9">Ôn tuyển sinh vào 10 – Toán 9 <small>(cần mật khẩu)</small></a></li>
 <li><a href="/on-tap-hoc-ki-1-khoa-hoc-4">Ôn tập học kì 1 Khoa học 4</a></li>
@@ -123,6 +124,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
   const $ = (s, r = document) => r.querySelector(s);
   /* Nhóm lớn → nhóm con. Trang mới tự vào nhóm theo tên đường dẫn; không khớp thì vào "Trang mới thêm". */
   const NHOM = [
+    { id: 'tro-choi', ten: 'Học tốt nhận quà', mo: 'Làm đúng 100% bài ôn tập để xây trang trại của em', ic: '🎮', c: '#2f9e44' },
     { id: 'tieu-hoc', ten: 'Tiểu học', mo: 'Ôn tập theo môn, bám sách Kết nối tri thức', ic: '🎒', c: '#f08c00' },
     { id: 'thcs', ten: 'Trung học cơ sở', mo: 'Ôn tập học kì và luyện thi vào lớp 10', ic: '📘', c: '#1c7ed6' },
     { id: 'thpt', ten: 'Trung học phổ thông', mo: 'Toán 10, 11, 12 và ôn thi tốt nghiệp', ic: '🎓', c: '#7048e8' },
@@ -132,6 +134,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
   ];
   /* Luật xếp nhóm, xét lần lượt từ trên xuống: [nhóm lớn, nhóm con, mẫu đường dẫn, phần chữ bỏ đi khi hiện trong nhóm] */
   const LUAT = [
+    ['tro-choi', 'Trang trại 3D', /nong-thon|trang-trai/, /^Nông thôn Việt Nam 3D:\s*/i],
     ['toan-anh', 'Math English Lab', /^math-english/, /^Math English Lab:\s*/i],
     ['cong-cu', 'Trên lớp học', /cong-cu|san-khau|trinh-chieu|goi-ten|chon-ten|dong-ho|tro-choi|game/],
     ['thcs', 'Ôn tuyển sinh vào 10', /vao-10|^chuyen-|thi-chuyen/],
@@ -146,7 +149,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
     ['khac', 'Khác', /./]
   ];
   const ICON = [[/toán|toan|math/i, '🔢'], [/tiếng việt/i, '📖'], [/khoa học|khtn/i, '🔬'], [/lịch sử|địa lí/i, '🗺️'], [/công nghệ/i, '🛠️'], [/kim loại|hóa|hoá/i, '🧪'],
-    [/chúc mừng|sân khấu/i, '🎉'], [/công cụ/i, '🧰'], [/tiếng anh|chuyên anh|english/i, '🌏'], [/vào 10/i, '🎯'], [/.*/, '📄']];
+    [/nông thôn|trang trại/i, '🌾'], [/chúc mừng|sân khấu/i, '🎉'], [/công cụ/i, '🧰'], [/tiếng anh|chuyên anh|english/i, '🌏'], [/vào 10/i, '🎯'], [/.*/, '📄']];
   const ten = s => s.replace(/\s*\(cần mật khẩu\)\s*/i, '').trim();
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();

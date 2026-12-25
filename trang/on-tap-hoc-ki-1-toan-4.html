@@ -480,6 +480,7 @@ function resultPage(){
  let data=result?.summary||session?.summary;
  if(!data){setContent('<div class="empty">Chưa có kết quả bài làm.</div>');return}
  let title=result?.title||session?.title||"Kết quả";let percent=Math.round(data.correct/data.total*100),exam=(result?.mode||session?.mode)==="exam";
+ if(data.total&&data.correct===data.total&&window.NTQ)NTQ.tang('on-tap-hoc-ki-1-toan-4:'+title+(exam?':'+new Date().toISOString().slice(0,10):''),'Toán 4 · '+title);
  setContent(`<h1>Kết quả ${esc(title)}</h1><div class="panel" style="margin:17px 0"><div class="result-top"><div class="score-circle"><div><strong>${data.correct}/${data.total}</strong><small>câu đúng</small></div></div><div><h2>${exam?String(data.correct/2).replace(".",",")+"/10 điểm":percent+"% chính xác"}</h2><p>Thời gian: ${timeFmt(data.seconds)} · ${data.assisted} câu dùng hỗ trợ ${data.expired?" · Hết giờ":""}</p><div class="btnrow" style="margin-top:12px"><button class="btn" id="retrywrong">Luyện các câu cần ôn</button><button class="btn secondary" id="backhome">Trang chủ</button></div></div></div></div><div class="panel"><h2>Kết quả từng chuyên đề</h2>${Object.entries(data.topics).map(([id,v])=>`<div class="review-row"><span>${esc(topicById(id)?.name||id)}</span>${progressBar(Math.round(v.correct/v.total*100))}<span>${v.correct}/${v.total}</span></div>`).join("")}</div><div class="sectionhead"><h2>Xem lại từng câu</h2><label class="labelrow"><input id="onlywrong" type="checkbox"> Chỉ câu cần ôn</label></div><div class="resultlist">${data.reviewData.map((r,i)=>`<details data-review="${r.correct&&!r.assisted?"mastered":"review"}" ${!r.correct?"open":""}><summary><span class="tag ${r.correct&&!r.assisted?"l1":r.correct?"l2":"l3"}">${r.correct?(r.assisted?"Đúng + hỗ trợ":"Đúng"):"Sai / bỏ qua"}</span>Câu ${i+1} · ${esc(fam(r.question.family)?.name||r.question.family)}</summary><div style="margin:12px 0"><div class="en-question">${esc(r.question.vi)}</div>${diagram(r.question)}<div class="translation">${esc(r.question.en)}</div><p>Đã nhập: <strong>${esc(r.answer||"—")}</strong></p><div class="solution"><strong>Đáp án: ${esc(r.question.answer)}</strong>${sol(r.question.solution)}</div></div></details>`).join("")}</div>`);
  $("#onlywrong").onchange=e=>$$("[data-review=mastered]").forEach(d=>d.classList.toggle("hidden",e.target.checked));$("#backhome").onclick=()=>navigate("home");$("#retrywrong").onclick=()=>{let qs=data.wrongIds.map(qById).filter(Boolean);startPractice(qs,qs.length,"Ôn câu cần luyện")};
 }
@@ -519,6 +520,11 @@ function adminPage(){
  $("#resetBank").onclick=()=>{if(confirm("Khôi phục dữ liệu gốc của website, bỏ toàn bộ chỉnh sửa cục bộ?")){bank=clone(BASE);store("teacher-bank",null);adminEdit=null;render();toast("Đã khôi phục ngân hàng gốc.")}}
 }
 render();
+</script>
+<script>
+/* Quà Nông thôn Việt Nam 3D: làm đúng 100% thì gửi một món quà vào trang trại /nong-thon-3d (cùng tên miền nên dùng chung bộ nhớ trình duyệt) */
+window.NTQ={tang:function(id,ten){try{var K='nongthon3d-cho',L=JSON.parse(localStorage.getItem(K)||'[]'),D=JSON.parse(localStorage.getItem('nongthon3d-da')||'[]');if(L.some(function(x){return x.id===id})||D.indexOf(id)>=0)return;L.push({id:id,ten:ten,trang:document.title,t:Date.now()});localStorage.setItem(K,JSON.stringify(L.slice(-60)))}catch(e){return}
+var d=document.createElement('a');d.href='/nong-thon-3d';d.target='_blank';d.rel='noopener';d.textContent='🎁 Con được 1 món quà cho trang trại Nông thôn 3D! Bấm để nhận';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483000;background:#2f7d32;color:#fff;padding:14px 22px;border-radius:999px;font:700 16px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.28);text-decoration:none;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},10000)}};
 </script>
 </body>
 </html>

@@ -421,6 +421,7 @@ function calc(j){const A=S.e[j]?.a||{},r={mc:0,tf:0,nu:0,es:0};E[j].q.forEach((q
 let warn=false;const left=()=>{const A=st().a;return E[S.x].q.filter((q,i)=>q.t==='mc'?A[i]==null:q.t==='nu'?!(A[i]||'').trim():q.t==='tf'?[0,1,2,3].some(j=>A[i]?.[j]==null):false).length};
 function stat(){const z=st();$('done').textContent=z.sub?'Đã nộp bài':`Đã làm ${11-left()}/11 câu trên máy`;
  if(!z.sub){$('score').innerHTML='';return}const c=calc(S.x),m=c.es===0?' Em chấm phần tự luận ở trên để cộng thêm điểm.':'';
+ if(c.mc>=4&&c.tf>=1&&c.nu>=1&&window.NTQ)NTQ.tang('khtn-9:de'+S.x,'KHTN 9 · '+E[S.x].n+' (phần trắc nghiệm đúng hết)');
  $('etabs').children[S.x].innerHTML=E[S.x].n+'<br>'+vn(c.tot)+' điểm';
  $('score').innerHTML=`<p style="margin-top:20px"><b>${vn(c.tot)}</b> / 10 điểm</p><p>Trắc nghiệm ${vn(c.mc)}/4, đúng sai ${vn(c.tf)}/1, trả lời ngắn ${vn(c.nu)}/1, tự luận ${vn(c.es)}/4.${m}</p>`}
 $('etabs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){S.x=+b.dataset.i;save();exam();tick()}});
@@ -605,6 +606,7 @@ const st=()=>S.e[S.x]??={a:{},sub:false},H={0:'Phần 1. Trắc nghiệm',8:'Ph�
 function calc(j){const A=S.e[j]?.a||{},r={mc:0,tf:0,cl:0,es:0};E[j].q.forEach((q,i)=>{const v=A[i];if(q.t==='mc')r.mc+=v===0?.5:0;if(q.t==='tf')q.s.forEach((s,n)=>r.tf+=v?.[n]===s[1]?.25:0);if(q.t==='cl')q.b.forEach((b,n)=>r.cl+=v?.[n]===b[0]?.25:0);if(q.t==='es')q.r.forEach((s,n)=>r.es+=v?.[n]?s[0]:0)});r.tot=r.mc+r.tf+r.cl+r.es;return r}
 const left=()=>{const A=st().a;return E[S.x].q.filter((q,i)=>q.t==='mc'?A[i]==null:q.t==='es'?false:[0,1,2,3].some(j=>A[i]?.[j]==null||A[i][j]==='')).length};
 function stat(){const z=st();$('k8done').textContent=z.sub?'Đã nộp bài':`Đã làm ${10-left()}/10 câu trên máy`;if(!z.sub){$('k8score').innerHTML='';return}const c=calc(S.x);
+ if(c.mc>=4&&c.tf>=1&&c.cl>=1&&window.NTQ)NTQ.tang('khtn-8:de'+S.x,'KHTN 8 · '+E[S.x].n+' (phần trắc nghiệm đúng hết)');
  $('k8etabs').children[S.x].innerHTML=E[S.x].n+'<br>'+vn(c.tot)+' điểm';
  $('k8score').innerHTML=`<p style="margin-top:20px;font-size:18px"><b>${vn(c.tot)}</b> / 10 điểm</p><p>Trắc nghiệm ${vn(c.mc)}/4, đúng sai ${vn(c.tf)}/1, điền khuyết ${vn(c.cl)}/1, tự luận ${vn(c.es)}/4.${c.es?'':' Em chấm phần tự luận ở trên để cộng thêm điểm.'}</p>`}
 function exam(){const z=st(),ex=E[S.x],A=z.a,sub=z.sub;
@@ -632,5 +634,10 @@ addEventListener('hashchange',mo);
 for(const [m,l] of [['m8','lop-8'],['m9','lop-9']])$(m).addEventListener('click',e=>{e.preventDefault();try{history.replaceState(null,'','#'+l)}catch(x){}if(location.hash!=='#'+l)location.hash=l;mo()});
 mo();
 }
+</script>
+<script>
+/* Quà Nông thôn Việt Nam 3D: làm đúng 100% thì gửi một món quà vào trang trại /nong-thon-3d (cùng tên miền nên dùng chung bộ nhớ trình duyệt) */
+window.NTQ={tang:function(id,ten){try{var K='nongthon3d-cho',L=JSON.parse(localStorage.getItem(K)||'[]'),D=JSON.parse(localStorage.getItem('nongthon3d-da')||'[]');if(L.some(function(x){return x.id===id})||D.indexOf(id)>=0)return;L.push({id:id,ten:ten,trang:document.title,t:Date.now()});localStorage.setItem(K,JSON.stringify(L.slice(-60)))}catch(e){return}
+var d=document.createElement('a');d.href='/nong-thon-3d';d.target='_blank';d.rel='noopener';d.textContent='🎁 Con được 1 món quà cho trang trại Nông thôn 3D! Bấm để nhận';d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2147483000;background:#2f7d32;color:#fff;padding:14px 22px;border-radius:999px;font:700 16px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.28);text-decoration:none;max-width:92vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},10000)}};
 </script>
 </body></html>
