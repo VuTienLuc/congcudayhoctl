@@ -105,6 +105,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
 <!-- Danh sách trang: lệnh đăng web thêm dòng mới ngay dưới thẻ ul; trang tự được xếp vào nhóm -->
 <ul>
 <li><a href="/nong-thon-3d">Nông thôn Việt Nam 3D: trang trại của em</a></li>
+<li><a href="/san-truong-3d">Sân trường 3D: cả lớp xây mô hình STEM</a></li>
 <li><a href="/san-khau-chuc-mung">Sân khấu Chúc mừng <small>(cần mật khẩu)</small></a></li>
 <li><a href="/on-thi-vao-10-hinh-hoc">Hình học tuyển sinh vào 10 – trắc nghiệm ngẫu nhiên <small>(cần mật khẩu)</small></a></li>
 <li><a href="/on-thi-vao-10-toan-9">Ôn tuyển sinh vào 10 – Toán 9 <small>(cần mật khẩu)</small></a></li>
@@ -135,6 +136,7 @@ footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);colo
   ];
   /* Luật xếp nhóm, xét lần lượt từ trên xuống: [nhóm lớn, nhóm con, mẫu đường dẫn, phần chữ bỏ đi khi hiện trong nhóm] */
   const LUAT = [
+    ['tro-choi', 'Sân trường 3D', /san-truong/, /^Sân trường 3D:\s*/i],
     ['tro-choi', 'Trang trại 3D', /nong-thon|trang-trai/, /^Nông thôn Việt Nam 3D:\s*/i],
     ['toan-anh', 'Math English Lab', /^math-english/, /^Math English Lab:\s*/i],
     ['cong-cu', 'Trên lớp học', /cong-cu|san-khau|trinh-chieu|goi-ten|chon-ten|dong-ho|tro-choi|game/],
