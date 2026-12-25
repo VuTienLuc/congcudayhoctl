@@ -1335,7 +1335,10 @@ function dungPhong(R){if(R.g)return;const g=R.g=new T.Group();g.position.set(R.x
  const c=document.createElement('canvas');c.width=c.height=1024;R.x=c.getContext('2d');R.x.fillStyle='#fff';R.x.fillRect(0,0,1024,1024);
  try{NT[R.id](R)}catch(e){console.warn('phong '+R.id,e)}
  for(const [s,v,k] of R.hs)gonHS(s,k==='ngoi'&&!s.tay?[s.head]:[s.head,...s.arms]);
- R.S.done(mNT,g);const t=texC(c,8);if(R.P.L.length)R.P.done(matSang({map:t,roughness:.9},.9),g,1024,1024);if(R.M.L.length)R.M.done(new T.MeshBasicMaterial({map:t,toneMapped:false}),g,1024,1024);R.S=null}
+ R.S.done(mNT,g);const t=texC(c,8);if(R.P.L.length)R.P.done(matSang({map:t,roughness:.9},.9),g,1024,1024);if(R.M.L.length)R.M.done(new T.MeshBasicMaterial({map:t,toneMapped:false}),g,1024,1024);R.S=null;chuanBi(R)}
+// chuẩn bị ngầm: biên dịch vật liệu, nạp ảnh từng tấm rồi mới hiện phòng, để máy không khựng khi bước vào
+function chuanBi(R){const g=R.g;if(PCN.ngay)return;g.visible=false;R.cho=true;let p=null;try{p=renderer.compileAsync(g,camera,scene)}catch(e){}
+ Promise.race([Promise.resolve(p),new Promise(r=>setTimeout(r,6000))]).then(async()=>{const L=new Set();g.traverse(o=>{const m=o.material;for(const q of Array.isArray(m)?m:m?[m]:[])for(const k of ['map','emissiveMap','alphaMap'])if(q[k]&&q[k].image)L.add(q[k])});for(const t of L){try{renderer.initTexture(t)}catch(e){}await new Promise(r=>setTimeout(r,16))}}).catch(()=>{}).then(()=>{R.cho=false;if(PCN.cur===R&&R.bao){R.bao=false;if(!exM)toast(R.em+' '+R.ten+' · bấm dấu i để xem dụng cụ')}})}
 // nút, thanh trượt trong thẻ giải thích
 const nut=(el,L,f,sel)=>{const d=document.createElement('div');d.className='exb';L.forEach(([t,v],i)=>{const b=document.createElement('button');b.textContent=t;if(v===sel)b.className='on';b.onclick=()=>{if(sel!==undefined)d.querySelectorAll('button').forEach(q=>q.classList.toggle('on',q===b));f(v,b)};d.append(b)});el.append(d);return d};
 const truot=(el,ten,a,b,st,v,f,hien)=>{const l=document.createElement('label');l.className='exr';l.innerHTML='<span>'+ten+'</span><input type="range" min="'+a+'" max="'+b+'" step="'+st+'" value="'+v+'"><b></b>';const i=l.querySelector('input'),o=l.querySelector('b'),g=()=>{o.textContent=hien(+i.value);f(+i.value)};i.oninput=g;el.append(l);g();return i};
@@ -1756,19 +1759,20 @@ const _kv=new T.Vector3();
 function canKhung(dt){const m=Math.min(1,dt*7);let wx=kM[0];if(exM&&(kM[0]||kM[1])){_kv.set(exM.x,1,exM.z);const [X,Z]=exM.R.B.toW(exM.R.x0+exM.x,-PCN.DC+exM.z),xa=Math.hypot(X-player.position.x,Z-player.position.z);_kv.set(X,1.2,Z).applyMatrix4(camera.matrixWorldInverse);if(_kv.z<-1){const L=innerWidth*.3;wx+=Math.max(-L,Math.min(L,_kv.x/-_kv.z*innerHeight/2/Math.tan(camera.fov*PI/360)))*Math.max(0,1-Math.max(0,xa-4)/3)}}
  kX+=(wx-kX)*m;kY+=(kM[1]-kY)*m;if(!kM[0]&&!kM[1]&&Math.abs(kX)+Math.abs(kY)<.6){if(camera.view&&camera.view.enabled){kX=kY=0;camera.clearViewOffset()}return}camera.setViewOffset(innerWidth,innerHeight,kX,kY,innerWidth,innerHeight)}
 function pcnTick(dt,t){canKhung(dt);SANG.value=NIGHT?.05:.3;const p=player.position,I=pcnTrong(),cur=I&&I.R||null;choDung-=dt;
- for(const R of PCN.R){const [X,Z]=tamP(R),d=Math.hypot(X-p.x,Z-p.z)-R.w/2;if(!R.g){if(d<24&&choDung<=0){dungPhong(R);choDung=.25}continue}const v=d<30;if(R.g.visible!==v)R.g.visible=v;if(!v)continue;
+ for(const R of PCN.R){const [X,Z]=tamP(R),d=Math.hypot(X-p.x,Z-p.z)-R.w/2;if(!R.g){if(d<(isTouch?16:24)&&choDung<=0){dungPhong(R);choDung=.6}continue}const v=d<30&&!R.cho;if(R.g.visible!==v)R.g.visible=v;if(!v)continue;
   if(d<20)for(let i=R.tk.length-1;i>=0;i--)R.tk[i](dt,t);
   for(const s of R.dau){const h=R===cur;if(s.visible!==h)s.visible=h;if(h){s.userData.y??=s.position.y;s.position.y=s.userData.y+Math.sin(t*2.6+s.position.x)*.07}}
   if(R===cur||d<12)for(const [s,v,k] of R.hs){if(k==='ngoi'){s.head.rotation.x=.25+Math.sin(t*1.1+v)*.07;s.head.rotation.y=Math.sin(t*.5+v*1.7)*.25}else if(k==='chi'){s.head.rotation.y=Math.sin(t*.6+v)*.3;s.arms[1].rotation.z=Math.sin(t*1.2+v)*.2}else{s.head.rotation.y=Math.sin(t*.8+v)*.22;s.body.position.y=Math.abs(Math.sin(t*1.8+v))*.02}}}
- if(cur!==PCN.cur){if(cur&&!PCN.cur){PCN.sd=!$('side').hidden;$('side').hidden=true}else if(!cur&&PCN.sd){if($('g11Card').hidden)$('side').hidden=false;PCN.sd=false}PCN.cur=cur;if(cur){if(cur.g)cur.g.visible=true;if(!exM)toast(cur.em+' '+cur.ten+' · bấm dấu i để xem dụng cụ')}else if(exM)dongHV()}
+ if(cur!==PCN.cur){if(cur&&!PCN.cur){PCN.sd=!$('side').hidden;$('side').hidden=true}else if(!cur&&PCN.sd){if($('g11Card').hidden)$('side').hidden=false;PCN.sd=false}PCN.cur=cur;if(cur){if(cur.g&&!cur.cho)cur.g.visible=true;cur.bao=!!cur.cho;if(!exM)toast(cur.em+' '+cur.ten+(cur.cho?' · đang bày dụng cụ…':' · bấm dấu i để xem dụng cụ'))}else if(exM)dongHV()}
  let g=null;if(cur&&cur.g){const lx=I.lx-cur.x0,lz=I.lz+PCN.DC;let b=2.1;for(const o of cur.ex){const q=Math.min(Math.hypot(o.p[0]-lx,o.p[1]-lz),Math.hypot(Math.max(0,Math.abs(o.x-lx)-o.w/2),Math.max(0,Math.abs(o.z-lz)-o.d/2))+.5);if(q<b){b=q;g=o}}}
  if(g!==ganM){ganM=g;const e=$('exNear');e.hidden=!g||g===exM;if(g)e.innerHTML='🔎 Xem <b>'+g.t+'</b>'}}
 PCN.tick=pcnTick;
+setTimeout(()=>{if(!PCN.ngay)dungPhong(phongMa('li'))},3500); // dựng ngầm một phòng mẫu lúc các em còn ở màn hình ghi tên
 const huong=B=>B.s<0?PI/2:-PI/2;
 function dungO(R,x,z,nx,nz){const [X,Z]=R.B.toW(R.x0+x,-PCN.DC+z);player.position.set(X,R.san&&z<-8.8&&x>4&&x<28?.6:0,Z);vy=0;warp=null;if(nx!==undefined){const [A,C]=R.B.toW(R.x0+nx,-PCN.DC+nz);player.rotation.y=Math.atan2(A-X,C-Z)}angle=huong(R.B);target.set(X,player.position.y+1.6,Z)}
 const thu=(R,x,z)=>{const [X,Z]=R.B.toW(R.x0+x,-PCN.DC+z);return !chan(X,Z,0)};PCN.thu=thu;
 function choTrong(R,x,z,rx,rz){for(let i=0;i<14;i++){const a=x+(Math.random()-.5)*rx,b=z+(Math.random()-.5)*rz;if(thu(R,a,b))return [a,b]}return [x,z]}
-function vaoPhong(R,giua){if(FLY.on)setFly(false);dungPhong(R);R.g.visible=true;$('pcnMenu').hidden=true;closeLib();const c=R.w>16,[x,z]=giua?[c?16:8,c?-1.2:-2.3]:choTrong(R,c?16:8,c?-1.2:-2.3,c?14:6,c?.6:1.8);dungO(R,x,z,x,-6);dist=c?18:13;elev=.7;R.B.ct=1}
+function vaoPhong(R,giua){if(FLY.on)setFly(false);dungPhong(R);if(!R.cho)R.g.visible=true;$('pcnMenu').hidden=true;closeLib();const c=R.w>16,[x,z]=giua?[c?16:8,c?-1.2:-2.3]:choTrong(R,c?16:8,c?-1.2:-2.3,c?14:6,c?.6:1.8);dungO(R,x,z,x,-6);dist=c?18:13;elev=.7;R.B.ct=1}
 PCN.vao=id=>vaoPhong(phongMa(id),true);
 const raSan=()=>{dongHV();$('pcnMenu').hidden=true;closeLib();goZone(ME.gr)};
 function dongHV(){if(exM&&exM.dong)exM.dong();exM=null;$('exCard').hidden=true;document.body.classList.remove('exop','exmin');$('exCard').classList.remove('min');doKhung();ganM=null;$('exNear').hidden=true}
