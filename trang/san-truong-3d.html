@@ -71,6 +71,22 @@ body.building .joy{bottom:86px}body.building .jump{bottom:86px}
 .txp{display:flex;flex-direction:column;gap:8px}.txl{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:12.5px}.txl input{font:inherit;font-size:22px;font-weight:900;letter-spacing:2px;padding:8px 12px;border:2px solid #b38b36;border-radius:12px;background:#fff;width:100%}.txk{display:flex;flex-wrap:wrap;gap:5px}.txk button{min-width:36px;height:34px;border-radius:9px;background:#edf1e3;font-weight:850;font-size:16px}.txk .bk{background:#f6d6cf}.txr{display:flex;gap:8px;align-items:center;font-weight:750;font-size:13px}.txr input{width:20px;height:20px}.txs{font-size:11.5px;opacity:.75;line-height:1.35}
 .pnote{grid-column:1/-1;font-size:11.5px;opacity:.75;margin:2px 2px 0;line-height:1.35}.mchip,.inchip{position:fixed;left:50%;transform:translateX(-50%);z-index:5;background:#1f3a52e8;color:#fff;border-radius:14px;padding:5px 8px 5px 12px;font-weight:800;font-size:13px;display:flex;gap:6px;align-items:center}.mchip{top:118px}.mchip button{background:#ffffff26;color:#fff;border-radius:10px;padding:4px 10px;font-weight:800;font-size:12.5px}.inchip{top:80px;pointer-events:none;background:#2f7d4fe6}.views{display:grid;grid-template-columns:1fr 1fr;gap:10px}.views figure{margin:0;text-align:center;background:#fff;border-radius:12px;padding:8px;border:1px solid #dfe6d4}.views img{max-width:100%;image-rendering:pixelated}.views figcaption{font-weight:800;font-size:13px;margin-top:4px}.views small{font-weight:600;opacity:.7}
 body.night .glass{background:rgba(255,253,241,.94)}
+.g11m{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,94vw);max-height:84dvh;overflow:auto;border-radius:22px;padding:16px 18px;z-index:21}
+.g11h{display:flex;gap:10px;align-items:flex-start}.g11h h2{margin:2px 0 4px;font-size:22px}.g11h p{margin:0;font-size:13px;color:#4f6250}.g11h .px{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#edf1e3;font-size:22px;flex-shrink:0}
+.g11tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.g11tabs button{background:#edf1e3;border-radius:18px;padding:8px 14px;font-weight:850;font-size:13px}.g11tabs button.on{background:#1f3a52;color:#fff}
+.g11grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.g11c{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#fff;border:2px solid #e3e8d8;border-radius:16px;padding:8px 10px 10px;gap:3px;transition:.15s}.g11c:hover{border-color:#b38b36;transform:translateY(-2px)}.g11c.on{border-color:#2f7d4f}.g11c img{width:100%;height:96px;object-fit:contain;background:#f6f8f1;border-radius:10px}.g11c .n{position:absolute;top:12px;left:14px;background:#1f3a52;color:#fff;border-radius:10px;font-size:11px;font-weight:850;padding:1px 7px}.g11c b{font-size:13.5px;line-height:1.25}.g11c small{font-size:11.5px;color:#5d7059}.g11c i{font-style:normal;font-size:10.5px;color:#b38b36;font-weight:800}
+.g11card{position:fixed;top:78px;left:14px;width:350px;max-height:calc(100dvh - 180px);overflow:auto;border-radius:18px;padding:12px 14px;z-index:6}
+.g11top{display:flex;align-items:center;gap:6px}.g11top .sp{flex:1}.g11top button{width:28px;height:28px;border-radius:9px;background:#edf1e3;font-weight:900}
+.g11card h3{margin:4px 0 6px;font-size:17px}
+.g11dots{display:flex;gap:5px;margin-bottom:8px}.g11dots button{width:28px;height:28px;border-radius:50%;background:#edf1e3;font-weight:850;font-size:12px}.g11dots .done{background:#cfe8d6}.g11dots .on{background:#2f7d4f;color:#fff}
+.g11body{font-size:13.5px;line-height:1.5}.g11body #g11St{display:block;color:#1f3a52;margin-bottom:3px}
+.thm{margin-top:8px;background:#fff7dc;border-left:4px solid #e0a82e;border-radius:10px;padding:7px 10px;font-size:12.8px}
+.g11q{margin-top:8px;background:#e9f4ff;border-radius:10px;padding:8px 10px;font-size:13px}.g11q button{margin-left:6px;background:#1e88e5;color:#fff;border-radius:9px;padding:3px 9px;font-weight:800;font-size:12px}.g11q span{display:block;margin-top:5px}
+.g11nav{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:6px}.g11nav button{background:#edf1e3;border-radius:12px;padding:8px 14px;font-weight:850}.g11nav .pri{background:#2f7d4f;color:#fff}.g11nav button:disabled{opacity:.4}.g11nav span{font-weight:800;font-size:12px;color:#5d7059}
+.g11tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.g11tools button{background:#edf1e3;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:800}.g11tools button.on{background:#ffd977}
+.g11card.min .g11body,.g11card.min .g11tools,.g11card.min .g11dots{display:none}
+@media (pointer:coarse){.g11card{top:52px;left:62px;width:300px;max-height:calc(100dvh - 64px);padding:9px 11px}.g11card h3{font-size:15px}.g11body{font-size:12.5px}.g11m{padding:12px}.g11h h2{font-size:18px}}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}.ps{background:#edf1e3;border-radius:12px;padding:6px 2px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px}.ps svg{width:28px;height:28px}.ps .ei{font-size:26px;line-height:28px}.ps small{font-size:10px;font-weight:750}.ps.on{border-color:#b38b36;background:#f8dc8f}
 .pcol{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-top:8px}.pc{aspect-ratio:1;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #0002}.pc.on{box-shadow:0 0 0 3px #1f3a52}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.si{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:6px;text-align:left;background:#e3eefb;border-radius:12px;padding:8px}.si span{grid-row:1/3;font-size:22px;align-self:center}.si b{font-size:13px}.si small{font-size:10.5px;color:#4f6250}.si.on{background:#1f6fb2;color:#fff}.si.on small{color:#dbe9f7}
@@ -92,6 +108,7 @@ body.night .glass{background:rgba(255,253,241,.94)}
  <div class="tb">
   <button class="pill" id="pplBtn" title="Các bạn trong lớp">👥<span class="t" id="pplN">0</span></button>
   <button class="pill" id="grpBtn" title="Khu nhóm của em">🚩<span class="t" id="grpLbl">Nhóm 1</span></button>
+  <button class="pill" id="g11Btn" title="Mô hình hình học không gian lớp 11">📐<span class="t">Hình học 11</span></button>
   <button class="pill" id="nightBtn" title="Trời tối / trời sáng (phím N)">🌙<span class="t">Trời tối</span></button>
   <button class="pill" id="flyBtn" title="Chong chóng bay (phím F)">🚁<span class="t">Bay</span></button>
   <button class="pill y" id="buildBtn">🧱<span class="t">Xây mô hình</span></button>
@@ -104,6 +121,19 @@ body.night .glass{background:rgba(255,253,241,.94)}
 <div class="zoom"><button id="zin" title="Phóng to">+</button><button id="zout" title="Thu nhỏ">−</button></div>
 <div class="emo" id="emo"><button id="chatBtn" class="chatb" title="Nhắn tin cho cả lớp (phím T)">💬</button><button>👏</button><button>❤️</button><button>😂</button><button>⭐</button><button>👍</button></div>
 <div class="joy" id="joy"><div id="knob"></div></div><button class="jump" id="jumpBtn" aria-label="Nhảy">⤒ Nhảy</button><button class="jump down" id="downBtn" hidden aria-label="Xuống">▼ Xuống</button><div class="alt" id="alt" hidden></div>
+<div class="g11m glass" id="g11Menu" hidden>
+ <div class="g11h"><div><div class="eyebrow">PHÒNG MÔ HÌNH · TOÁN 11 KẾT NỐI TRI THỨC</div><h2>📐 Hình học không gian lớp 11</h2><p>Chọn một mô hình: mô hình lớn hiện ra ngay trước mặt em. Đi vòng quanh, bay lên để quan sát, bấm từng bước để hiểu khái niệm và định lí.</p></div><button class="px" id="g11X" aria-label="Đóng">×</button></div>
+ <div class="g11tabs" id="g11Tabs"><button data-c="IV">∥ Quan hệ song song</button><button data-c="VII">⊥ Quan hệ vuông góc</button><button data-c="V">🧊 Khối đa diện · Thể tích</button></div>
+ <div class="g11grid" id="g11Grid"></div>
+</div>
+<div class="g11card glass" id="g11Card" hidden>
+ <div class="g11top"><span class="eyebrow" id="g11Ch"></span><span class="sp"></span><button id="g11Min" title="Thu gọn / mở rộng">▁</button><button id="g11Close" title="Đóng mô hình">×</button></div>
+ <h3 id="g11T"></h3>
+ <div class="g11dots" id="g11Dots"></div>
+ <div class="g11body"><b id="g11St"></b><div id="g11Tx"></div><div id="g11Q"></div></div>
+ <div class="g11nav"><button id="g11Prev">◀ Trước</button><span id="g11N"></span><button id="g11Next" class="pri">Tiếp ▶</button></div>
+ <div class="g11tools"><button id="g11Rot">🔄 Tự xoay</button><button id="g11Lab">🏷️ Nhãn</button><button id="g11Sm" title="Thu nhỏ mô hình">➖</button><button id="g11Lg" title="Phóng to mô hình">➕</button><button id="g11Here">📍 Đặt trước mặt</button><button id="g11More">📚 Mô hình khác</button></div>
+</div>
 <div class="chatlog" id="chatLog" aria-live="polite"></div>
 <div class="chatbar glass" id="chatBar" hidden><div class="qk" id="chatQk"></div><div class="crow"><input id="chatIn" maxlength="80" autocomplete="off" placeholder="Nhắn cho cả lớp… (Enter để gửi)"><button id="chatSend" class="cs2">Gửi</button><button id="chatX" class="cx" aria-label="Đóng">×</button></div><small id="chatWarn"></small></div>
 <div class="mchip" id="measChip" hidden><span id="measN"></span><button id="measTg"></button><button id="measClr">Xóa hết</button></div><div class="inchip" id="inChip" hidden>🏠 Đang ở trong phòng · mái được cắt để nhìn vào bên trong</div>
@@ -773,12 +803,229 @@ if(warp){warp.t=Math.min(1,warp.t+dt/Math.min(1.1,.35+warp.from.distanceTo(warp.
  if(meEmo.emo&&now>meEmo.emoT){player.remove(meEmo.emo);meEmo.emo=null}if(meSay.say&&now>meSay.sayT){player.remove(meSay.say);meSay.say=null}
  if(online&&ready&&now-lastSend>150){const s=player.position.x.toFixed(1)+','+player.position.y.toFixed(1)+','+player.position.z.toFixed(1)+','+player.rotation.y.toFixed(2);if(s!==lastPos){send({t:'mv',x:player.position.x,y:player.position.y,z:player.position.z,ry:player.rotation.y});lastPos=s}lastSend=now}
  if(flag){const P=flag.geometry.attributes.position,B=flag.userData.base;for(let i=0;i<P.count;i++){const X=B[i*3];P.setZ(i,Math.sin(X*1.6-t*4)*.18*X/3.6)}P.needsUpdate=true}
- try{plTick(dt);chaseTick(dt);npcTick(Math.min(dt,.1),t);if(window.__ledTick)window.__ledTick(Math.min(dt,.1))}catch(e){}
+ try{g11Tick(Math.min(dt,.1),t);plTick(dt);chaseTick(dt);npcTick(Math.min(dt,.1),t);if(window.__ledTick)window.__ledTick(Math.min(dt,.1))}catch(e){}
  drawMirror();if(ropeDirty)rebuildRopes();
  if(blkDirty)rebuild();
  target.lerp(new T.Vector3(player.position.x,player.position.y+1.6,player.position.z),Math.min(1,dt*5));{const ind=roofAbove();if(ind!==indoor){indoor=ind;$('inChip').hidden=!ind}CLIP.constant=indoor?Math.floor(player.position.y+.01)+2.25:1e6;const ev=indoor?Math.max(elev,.75):elev;const dir=_cd.set(Math.sin(angle)*Math.cos(ev),Math.sin(ev),Math.cos(angle)*Math.cos(ev));const d=indoor?dist:camFree(target,dir,dist);camD=d<camD?d:camD+(d-camD)*Math.min(1,dt*3);camera.position.copy(target).addScaledVector(dir,camD);camera.lookAt(target)}
  if(frame++%10===0)drawMap();renderer.render(scene,camera);requestAnimationFrame(tick)}
 player.position.set(0,0,98);requestAnimationFrame(tick);
+// ================= PHÒNG MÔ HÌNH HÌNH HỌC KHÔNG GIAN 11 =================
+const V3=(a)=>new T.Vector3(a[0],a[1],a[2]);
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],vmul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],vdot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vlen=a=>Math.hypot(a[0],a[1],a[2]),vnorm=a=>vmul(a,1/(vlen(a)||1)),vlerp=(a,b,t)=>vadd(a,vmul(vsub(b,a),t));
+const footPL=(p,a,b)=>{const d=vsub(b,a),t=vdot(vsub(p,a),d)/vdot(d,d);return vlerp(a,b,t)};
+function lineX(p1,p2,p3,p4){const d1=vsub(p2,p1),d2=vsub(p4,p3),r=vsub(p1,p3),a=vdot(d1,d1),b=vdot(d1,d2),c=vdot(d2,d2),d=vdot(d1,r),e=vdot(d2,r),den=a*c-b*b;const s=(b*e-c*d)/den;return vlerp(p1,p2,s)}
+const SQ=()=>({A:[-2,0,2],B:[2,0,2],C:[2,0,-2],D:[-2,0,-2],O:[0,0,0]});
+const CUBE=(s=4)=>{const h=s/2,P={A:[-h,0,h],B:[h,0,h],C:[h,0,-h],D:[-h,0,-h]};for(const k of 'ABCD')P[k+"'"]=[P[k][0],s,P[k][2]];return P};
+const K0=0x24364a,KR=0xe53935,KB=0x1e88e5,KG=0x2e9e57,KO=0xff8f00,KP=0x8e24aa;
+const FB=0x64b5f6,FO=0xffb74d,FG=0x81c784,FP=0xf48fb1,FY=0xfff176;
+const thmBox=(t,h)=>'<div class="thm"><b>'+t+'</b><br>'+h+'</div>';
+const G11=[
+// ---------- CHƯƠNG IV ----------
+{id:'chop',ch:'IV',title:'Hình chóp và hình tứ diện',sub:'Đỉnh, cạnh bên, mặt bên, mặt đáy',
+ pts:{...SQ(),S:[0,4.6,0]},
+ build(D){D.face(['A','B','C','D'],{c:FB,s:0});for(const [a,b] of [['A','B'],['B','C'],['C','D'],['D','A']])D.seg(a,b,{s:0});for(const k of 'ABCD')D.pt(k,{s:0});D.pt('S',{s:1});for(const k of 'ABCD')D.seg('S',k,{s:1,c:KR});D.face(['S','A','B'],{c:FO,s:2,op:.22});D.face(['S','B','C'],{c:FG,s:2,op:.22});D.face(['S','C','D'],{c:FP,s:2,op:.22});D.face(['S','D','A'],{c:FY,s:2,op:.22});D.seg('A','C',{s:3,c:KP,w:1.3});D.face(['S','A','C'],{c:0xce93d8,s:3,op:.35})},
+ steps:[{t:'Mặt đáy',h:'Đa giác <b>ABCD</b> nằm trong một mặt phẳng gọi là <b>mặt đáy</b> của hình chóp.'},
+  {t:'Đỉnh và cạnh bên',h:'Lấy điểm <b>S</b> không thuộc mặt phẳng đáy. Nối S với các đỉnh của đáy, ta được các <b>cạnh bên</b> SA, SB, SC, SD.'},
+  {t:'Mặt bên',h:'Các tam giác SAB, SBC, SCD, SDA là các <b>mặt bên</b>. Hình gồm mặt đáy và các mặt bên gọi là <b>hình chóp S.ABCD</b> (hình chóp tứ giác).'},
+  {t:'Hình tứ diện',h:'Cắt theo mặt (SAC) ta được hình chóp tam giác <b>S.ABC</b>, còn gọi là <b>hình tứ diện</b>: có 4 đỉnh, 6 cạnh, 4 mặt đều là tam giác.'+thmBox('Ghi nhớ','Hình chóp có đáy là n-giác thì có n + 1 mặt, 2n cạnh và n + 1 đỉnh.')}],
+ q:['Hình chóp S.ABCD có bao nhiêu cạnh?','8 cạnh: 4 cạnh đáy và 4 cạnh bên.']},
+{id:'giaotuyen',ch:'IV',title:'Giao tuyến của hai mặt phẳng',sub:'(SAC) ∩ (SBD) = SO',
+ pts:{A:[-2.4,0,1.6],B:[2.2,0,2.2],C:[1.8,0,-2],D:[-1.8,0,-1.8],S:[0.2,4.6,0.1]},
+ prep(P){P.O=lineX(P.A,P.C,P.B,P.D)},
+ build(D){for(const [a,b] of [['A','B'],['B','C'],['C','D'],['D','A']])D.seg(a,b,{s:0});for(const k of 'ABCD')D.seg('S',k,{s:0});for(const k of 'ABCDS')D.pt(k,{s:0});D.face(['S','A','C'],{c:FO,s:1,op:.32});D.seg('A','C',{s:1,c:KO});D.face(['S','B','D'],{c:FB,s:2,op:.32});D.seg('B','D',{s:2,c:KB});D.pt('O',{s:3});D.seg('S','O',{s:3,c:KR,w:2.2})},
+ steps:[{t:'Đề bài',h:'Hình chóp S.ABCD có đáy là tứ giác ABCD. Tìm <b>giao tuyến</b> của hai mặt phẳng (SAC) và (SBD).'},
+  {t:'Mặt phẳng (SAC)',h:'Mặt phẳng (SAC) chứa đường chéo AC của đáy (màu cam).'},
+  {t:'Mặt phẳng (SBD)',h:'Mặt phẳng (SBD) chứa đường chéo BD của đáy (màu xanh).'},
+  {t:'Hai điểm chung',h:'S là điểm chung thứ nhất. Trong mặt đáy gọi <b>O = AC ∩ BD</b>, O thuộc cả hai mặt phẳng. Vậy <b>(SAC) ∩ (SBD) = SO</b>.'+thmBox('Phương pháp','Muốn tìm giao tuyến của hai mặt phẳng, ta tìm <b>hai điểm chung phân biệt</b> của chúng.')}],
+ q:['Giao tuyến của (SAB) và (SAD) là đường nào?','SA, vì S và A là hai điểm chung của hai mặt phẳng.']},
+{id:'giaodiem',ch:'IV',title:'Giao điểm của đường thẳng và mặt phẳng',sub:'Dùng mặt phẳng phụ',
+ pts:{S:[-0.4,4.7,-0.2],A:[-2.6,0,1.4],B:[1.9,0,2.1],C:[0.6,0,-2.3]},
+ prep(P){P.M=vlerp(P.S,P.A,.42);P.N=vlerp(P.S,P.B,.7);P.I=lineX(P.M,P.N,P.A,P.B)},
+ build(D){for(const [a,b] of [['S','A'],['S','B'],['S','C'],['A','B'],['B','C'],['C','A']])D.seg(a,b,{s:0});for(const k of ['S','A','B','C','M','N'])D.pt(k,{s:0});D.seg('M','N',{s:0,c:KR,w:1.5});D.face(['S','A','B'],{c:FO,s:1,op:.3});D.seg('A','B',{s:2,c:KB,w:1.6});D.face(['A','B','C'],{c:FB,s:2,op:.22});D.seg('N','I',{s:3,c:KR,dash:1});D.seg('B','I',{s:3,c:KB,dash:1});D.pt('I',{s:3,c:KR})},
+ steps:[{t:'Đề bài',h:'Tứ diện S.ABC; M ∈ SA, N ∈ SB sao cho MN không song song với AB. Tìm giao điểm của <b>MN</b> và mặt phẳng <b>(ABC)</b>.'},
+  {t:'Chọn mặt phẳng phụ',h:'Chọn mặt phẳng <b>(SAB)</b> chứa đường thẳng MN.'},
+  {t:'Tìm giao tuyến',h:'Giao tuyến của (SAB) và (ABC) là <b>AB</b>.'},
+  {t:'Kết luận',h:'Trong (SAB), kéo dài MN cắt AB tại <b>I</b>. Vì I ∈ AB ⊂ (ABC) nên <b>I = MN ∩ (ABC)</b>.'+thmBox('Phương pháp','Tìm d ∩ (P): chọn mặt phẳng (Q) chứa d, tìm Δ = (P) ∩ (Q); giao điểm của d và Δ chính là giao điểm cần tìm.')}],
+ q:['Vì sao phải có điều kiện MN không song song với AB?','Nếu MN ∥ AB thì MN ∥ (ABC), không có giao điểm.']},
+{id:'bagt',ch:'IV',title:'Ba giao tuyến – giao tuyến song song',sub:'(SAB) ∩ (SCD) = d ∥ AB',
+ pts:{A:[-2.4,0,2],B:[1.8,0,2],C:[2.4,0,-2],D:[-1.8,0,-2],S:[0,4.6,0]},
+ prep(P){P.d1=vadd(P.S,[-3.2,0,0]);P.d2=vadd(P.S,[3.2,0,0])},
+ build(D){for(const [a,b] of [['A','B'],['B','C'],['C','D'],['D','A']])D.seg(a,b,{s:0});for(const k of 'ABCD')D.seg('S',k,{s:0});for(const k of 'ABCDS')D.pt(k,{s:0});D.seg('A','B',{s:0,c:KB,w:1.6});D.seg('C','D',{s:0,c:KB,w:1.6});D.face(['S','A','B'],{c:FO,s:1,op:.3});D.face(['S','C','D'],{c:FG,s:1,op:.3});D.seg('d1','d2',{s:2,c:KR,w:1.8});D.label('d',P=>vadd(P.d2,[.3,.2,0]),{s:2,c:KR})},
+ steps:[{t:'Hai đường song song',h:'Đáy ABCD là hình bình hành nên <b>AB ∥ CD</b>.'},
+  {t:'Hai mặt phẳng',h:'Hai mặt phẳng (SAB) và (SCD) có điểm chung S, lần lượt chứa AB và CD.'},
+  {t:'Giao tuyến',h:'Giao tuyến d của (SAB) và (SCD) đi qua S và <b>d ∥ AB ∥ CD</b>.'+thmBox('Định lí (ba giao tuyến)','Nếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến ấy hoặc <b>đồng quy</b>, hoặc <b>đôi một song song</b>.')+thmBox('Hệ quả','Nếu hai mặt phẳng cắt nhau lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng song song với hai đường thẳng đó (hoặc trùng với một trong hai đường thẳng đó).')}],
+ q:['Giao tuyến của (SAD) và (SBC) có tính chất gì?','Đi qua S và song song với AD, BC.']},
+{id:'ssmp',ch:'IV',title:'Đường thẳng song song với mặt phẳng',sub:'Dấu hiệu nhận biết',
+ pts:{...SQ(),S:[0,4.6,0]},
+ prep(P){P.M=vlerp(P.S,P.A,.5);P.N=vlerp(P.S,P.B,.5)},
+ build(D){for(const [a,b] of [['A','B'],['B','C'],['C','D'],['D','A']])D.seg(a,b,{s:0});for(const k of 'ABCD')D.seg('S',k,{s:0});for(const k of 'ABCDSMN')D.pt(k,{s:0});D.seg('M','N',{s:0,c:KR,w:1.8});D.seg('A','B',{s:0,c:KB,w:1.4});D.face(['A','B','C','D'],{c:FG,s:1,op:.3});D.face(['S','C','D'],{c:FO,s:2,op:.32});D.seg('C','D',{s:2,c:KB,w:1.4})},
+ steps:[{t:'Đường trung bình',h:'M, N là trung điểm SA, SB. MN là đường trung bình của tam giác SAB nên <b>MN ∥ AB</b>.'},
+  {t:'MN ∥ (ABCD)',h:'AB nằm trong (ABCD), còn MN không nằm trong (ABCD) ⇒ <b>MN ∥ (ABCD)</b>.'},
+  {t:'MN ∥ (SCD)',h:'AB ∥ CD nên MN ∥ CD, mà CD ⊂ (SCD) ⇒ <b>MN ∥ (SCD)</b>.'+thmBox('Định lí','Nếu đường thẳng a không nằm trong (P) và a song song với một đường thẳng b nằm trong (P) thì <b>a ∥ (P)</b>.')}],
+ q:['MN có song song với (SAB) không?','Không, vì MN nằm trong (SAB).']},
+{id:'ss2mp',ch:'IV',title:'Hai mặt phẳng song song',sub:'Hình hộp: (AB′D′) ∥ (BDC′)',
+ pts:(()=>{const v=[0.8,3.8,-0.6],P={A:[-2.4,0,1.6],B:[1.6,0,1.9],C:[2.4,0,-1.6],D:[-1.6,0,-1.9]};for(const k of 'ABCD')P[k+"'"]=vadd(P[k],v);return P})(),
+ build(D){const E=[['A','B'],['B','C'],['C','D'],['D','A']];for(const [a,b] of E){D.seg(a,b,{s:0});D.seg(a+"'",b+"'",{s:0})}for(const k of 'ABCD'){D.seg(k,k+"'",{s:0});D.pt(k,{s:0});D.pt(k+"'",{s:0})}D.face(['A','B','C','D'],{c:FB,s:0,op:.2});D.face(["A'","B'","C'","D'"],{c:FB,s:0,op:.2});D.seg("B'","D'",{s:1,c:KR,w:1.5});D.seg('B','D',{s:1,c:KR,w:1.5});D.seg("A","B'",{s:2,c:KG,w:1.5});D.seg('D',"C'",{s:2,c:KG,w:1.5});D.seg('A',"D'",{s:3,c:KO});D.seg('B',"C'",{s:3,c:KO});D.face(['A',"B'","D'"],{c:FO,s:3,op:.38});D.face(['B','D',"C'"],{c:FG,s:3,op:.38})},
+ steps:[{t:'Hình hộp',h:'Hình hộp ABCD.A′B′C′D′ có 6 mặt là hình bình hành; hai mặt đáy (ABCD) và (A′B′C′D′) <b>song song</b>.'},
+  {t:'B′D′ ∥ BD',h:'BDD′B′ là hình bình hành nên <b>B′D′ ∥ BD</b>.'},
+  {t:'AB′ ∥ DC′',h:'AB′C′D là hình bình hành nên <b>AB′ ∥ DC′</b>.'},
+  {t:'Kết luận',h:'Mặt phẳng (AB′D′) chứa hai đường thẳng cắt nhau AB′, B′D′ cùng song song với (BDC′) ⇒ <b>(AB′D′) ∥ (BDC′)</b>.'+thmBox('Định lí','Nếu mặt phẳng (P) chứa hai đường thẳng cắt nhau a, b và a, b cùng song song với mặt phẳng (Q) thì <b>(P) ∥ (Q)</b>.')}],
+ q:['Hình hộp có mấy cặp mặt phẳng song song chứa các mặt?','3 cặp: hai đáy và hai cặp mặt bên đối diện.']},
+{id:'thales',ch:'IV',title:'Định lí Thalès trong không gian',sub:'Ba mặt phẳng song song chắn hai cát tuyến',
+ pts:{A:[-2,0.5,1.2],C:[-0.6,4.6,-1],"A'":[2.1,0.5,1.4],"C'":[1.2,4.6,-0.8]},
+ prep(P){const y1=.5,y2=2.3,y3=4.6,t=(y2-y1)/(y3-y1);P.B=vlerp(P.A,P.C,t);P["B'"]=vlerp(P["A'"],P["C'"],t);for(const [n,y] of [['p',y1],['q',y2],['r',y3]]){P[n+1]=[-3.6,y,2.4];P[n+2]=[3.6,y,2.4];P[n+3]=[3.6,y,-2.4];P[n+4]=[-3.6,y,-2.4]}P.k=t/(1-t)},
+ build(D){D.plane(['p1','p2','p3','p4'],{c:FB,s:0,label:'(P)'});D.plane(['q1','q2','q3','q4'],{c:FG,s:0,label:'(Q)'});D.plane(['r1','r2','r3','r4'],{c:FO,s:0,label:'(R)'});D.seg('A','C',{s:1,c:KR,w:1.4});for(const k of ['A','B','C'])D.pt(k,{s:1,c:KR});D.seg("A'","C'",{s:2,c:KB,w:1.4});for(const k of ["A'","B'","C'"])D.pt(k,{s:2,c:KB})},
+ steps:[{t:'Ba mặt phẳng song song',h:'Cho ba mặt phẳng đôi một song song <b>(P) ∥ (Q) ∥ (R)</b>.'},
+  {t:'Cát tuyến d',h:'Đường thẳng d cắt (P), (Q), (R) lần lượt tại <b>A, B, C</b>.'},
+  {t:'Cát tuyến d′',h:'Đường thẳng d′ cắt (P), (Q), (R) lần lượt tại <b>A′, B′, C′</b>. Khi đó:'+thmBox('Định lí Thalès','Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì những đoạn thẳng tương ứng tỉ lệ:<br><b>AB / A′B′ = BC / B′C′ = CA / C′A′</b>.')}],
+ q:['Nếu AB = 2, BC = 3, A′B′ = 4 thì B′C′ bằng bao nhiêu?','B′C′ = 6 (cùng tỉ số 2).']},
+{id:'langtru',ch:'IV',title:'Hình lăng trụ',sub:'Cạnh bên song song và bằng nhau',
+ pts:(()=>{const v=[1.2,4,-0.8],P={A:[-2.4,0,1.6],B:[1.8,0,2],C:[0.2,0,-2]};for(const k of 'ABC')P[k+"'"]=vadd(P[k],v);return P})(),
+ build(D){D.face(['A','B','C'],{c:FB,s:0,op:.3});D.face(["A'","B'","C'"],{c:FB,s:0,op:.3});for(const [a,b] of [['A','B'],['B','C'],['C','A']]){D.seg(a,b,{s:0});D.seg(a+"'",b+"'",{s:0})}for(const k of 'ABC'){D.pt(k,{s:0});D.pt(k+"'",{s:0})}for(const k of 'ABC')D.seg(k,k+"'",{s:1,c:KR,w:1.5});D.face(['A','B',"B'","A'"],{c:FO,s:2,op:.25});D.face(['B','C',"C'","B'"],{c:FG,s:2,op:.25});D.face(['C','A',"A'","C'"],{c:FP,s:2,op:.25})},
+ steps:[{t:'Hai đáy',h:'Hai đáy ABC và A′B′C′ là hai tam giác <b>bằng nhau</b>, nằm trong hai mặt phẳng <b>song song</b>.'},
+  {t:'Cạnh bên',h:'Các cạnh bên AA′, BB′, CC′ <b>song song và bằng nhau</b>.'},
+  {t:'Mặt bên',h:'Các mặt bên ABB′A′, BCC′B′, CAA′C′ là các <b>hình bình hành</b>.'+thmBox('Mở rộng','Hình lăng trụ có đáy là hình bình hành gọi là <b>hình hộp</b>. Lăng trụ có cạnh bên vuông góc với đáy gọi là <b>lăng trụ đứng</b>.')}],
+ q:['Lăng trụ tam giác có bao nhiêu cạnh?','9 cạnh: 6 cạnh đáy và 3 cạnh bên.']},
+{id:'chieu',ch:'IV',title:'Phép chiếu song song',sub:'Hình biểu diễn của hình không gian',
+ pts:{A:[-1.6,3.6,0.6],B:[1.6,4.3,1.1],C:[0.2,3.1,-1.4],p1:[-3.8,0,2.8],p2:[3.8,0,2.8],p3:[3.8,0,-2.8],p4:[-3.8,0,-2.8]},
+ prep(P){const l=vnorm([0.45,-1,0.25]);P.l=l;for(const k of 'ABC'){const t=-P[k][1]/l[1];P[k+"'"]=vadd(P[k],vmul(l,t))}P.M=vlerp(P.A,P.B,.5);P["M'"]=vlerp(P["A'"],P["B'"],.5);P.l1=[-3.2,4.6,1.6];P.l2=vadd(P.l1,vmul(l,2.2))},
+ build(D){D.plane(['p1','p2','p3','p4'],{c:FB,s:0,label:'(P)'});D.arrow('l1','l2',{s:0,c:KP,label:'l'});D.face(['A','B','C'],{c:FO,s:0,op:.35});for(const [a,b] of [['A','B'],['B','C'],['C','A']])D.seg(a,b,{s:0});for(const k of 'ABC')D.pt(k,{s:0});for(const k of 'ABC'){D.seg(k,k+"'",{s:1,c:KP,dash:1});D.pt(k+"'",{s:1})}D.face(["A'","B'","C'"],{c:FG,s:2,op:.45});for(const [a,b] of [['A','B'],['B','C'],['C','A']])D.seg(a+"'",b+"'",{s:2,c:KG,w:1.4});D.pt('M',{s:3,c:KR});D.pt("M'",{s:3,c:KR});D.seg('M',"M'",{s:3,c:KR,dash:1})},
+ steps:[{t:'Mặt phẳng chiếu và phương chiếu',h:'Cho mặt phẳng <b>(P)</b> và đường thẳng <b>l</b> cắt (P). Phép chiếu song song theo phương l lên (P).'},
+  {t:'Chiếu từng điểm',h:'Qua A, B, C kẻ các đường thẳng song song với l, cắt (P) tại <b>A′, B′, C′</b>.'},
+  {t:'Hình chiếu',h:'Tam giác <b>A′B′C′</b> là hình chiếu song song của tam giác ABC trên (P).'},
+  {t:'Tính chất',h:'M là trung điểm AB thì M′ là trung điểm A′B′.'+thmBox('Tính chất phép chiếu song song','Biến đường thẳng thành đường thẳng; giữ nguyên <b>quan hệ song song</b> và <b>tỉ số độ dài</b> của hai đoạn thẳng cùng nằm trên một đường thẳng (hoặc trên hai đường thẳng song song).')}],
+ q:['Hình biểu diễn của hình vuông có thể là hình nào?','Một hình bình hành bất kì.']},
+// ---------- CHƯƠNG VII ----------
+{id:'gocdt',ch:'VII',title:'Góc giữa hai đường thẳng',sub:'Hai đường chéo nhau trong hình lập phương',
+ pts:CUBE(4),
+ build(D){const E=[['A','B'],['B','C'],['C','D'],['D','A']];for(const [a,b] of E){D.seg(a,b,{s:0});D.seg(a+"'",b+"'",{s:0})}for(const k of 'ABCD'){D.seg(k,k+"'",{s:0});D.pt(k,{s:0});D.pt(k+"'",{s:0})}D.seg('A',"B'",{s:0,c:KR,w:1.7});D.seg('B',"C'",{s:0,c:KB,w:1.7});D.seg('A',"D'",{s:1,c:KB,w:1.7,dash:1});D.face(['A',"B'","D'"],{c:FO,s:2,op:.35});D.seg("B'","D'",{s:2,c:KO});D.arc('A',"B'","D'",{s:2,label:'60°'})},
+ steps:[{t:'Hai đường chéo nhau',h:'Trong hình lập phương ABCD.A′B′C′D′, hai đường thẳng <b>AB′</b> và <b>BC′</b> chéo nhau. Tính góc giữa chúng.'},
+  {t:'Tịnh tiến về một điểm',h:'ABC′D′ là hình chữ nhật nên <b>AD′ ∥ BC′</b>. Do đó góc (AB′, BC′) = góc (AB′, AD′).'},
+  {t:'Kết luận',h:'Tam giác AB′D′ có ba cạnh là ba đường chéo của ba mặt hình vuông bằng nhau nên là tam giác đều ⇒ <b>góc (AB′, BC′) = 60°</b>.'+thmBox('Định nghĩa','Góc giữa hai đường thẳng a, b là góc giữa hai đường thẳng a′, b′ cùng đi qua một điểm và lần lượt song song (hoặc trùng) với a, b. Góc này thuộc [0°; 90°].')}],
+ q:['Góc giữa AC và B′D′ bằng bao nhiêu?','90°, vì B′D′ ∥ BD và AC ⊥ BD.']},
+{id:'vgmp',ch:'VII',title:'Đường thẳng vuông góc với mặt phẳng',sub:'Điều kiện vuông góc',
+ pts:{O:[0,0,0],p1:[-3.8,0,2.8],p2:[3.8,0,2.8],p3:[3.8,0,-2.8],p4:[-3.8,0,-2.8],a1:[-3.2,0,0],a2:[3.2,0,0],b1:[-1.8,0,-2.4],b2:[1.8,0,2.4],c1:[-2.4,0,1.3],c2:[2.4,0,-1.3],S:[0,4.6,0]},
+ build(D){D.plane(['p1','p2','p3','p4'],{c:FB,s:0,label:'(P)'});D.seg('a1','a2',{s:0,c:KB,w:1.4});D.label('a',P=>vadd(P.a2,[.3,.2,0]),{s:0,c:KB});D.seg('b1','b2',{s:0,c:KG,w:1.4});D.label('b',P=>vadd(P.b2,[.2,.2,.2]),{s:0,c:KG});D.pt('O',{s:0});D.seg('O','S',{s:1,c:KR,w:1.8});D.label('d',P=>vadd(P.S,[.3,.1,0]),{s:1,c:KR});D.right('S','O','a2',{s:1});D.right('S','O','b2',{s:1});D.seg('c1','c2',{s:2,c:KO,w:1.4});D.label('c',P=>vadd(P.c2,[.3,.2,0]),{s:2,c:KO});D.right('S','O','c2',{s:2,c:KO})},
+ steps:[{t:'Hai đường cắt nhau',h:'Trong mặt phẳng (P) có hai đường thẳng <b>a, b cắt nhau</b> tại O.'},
+  {t:'d vuông góc với a và b',h:'Đường thẳng d đi qua O, <b>d ⊥ a</b> và <b>d ⊥ b</b>.'},
+  {t:'Kết luận',h:'Khi đó <b>d ⊥ (P)</b>: d vuông góc với <b>mọi</b> đường thẳng c nằm trong (P).'+thmBox('Định lí','Nếu đường thẳng d vuông góc với hai đường thẳng <b>cắt nhau</b> cùng nằm trong (P) thì d ⊥ (P).')}],
+ q:['Nếu d chỉ vuông góc với hai đường song song trong (P) thì sao?','Chưa đủ để kết luận d ⊥ (P).']},
+{id:'vgchop',ch:'VII',title:'Chứng minh vuông góc trong hình chóp',sub:'S.ABCD có SA ⊥ (ABCD)',
+ pts:{...SQ(),S:[-2,4.8,2]},
+ build(D){for(const [a,b] of [['A','B'],['B','C'],['C','D'],['D','A']])D.seg(a,b,{s:0});for(const k of 'BCD')D.seg('S',k,{s:0});D.seg('S','A',{s:0,c:KR,w:1.7});for(const k of 'ABCDS')D.pt(k,{s:0});D.right('S','A','B',{s:0});D.right('S','A','D',{s:0});D.right('A','B','C',{s:1});D.seg('B','C',{s:1,c:KB,w:1.6});D.face(['S','A','B'],{c:FO,s:2,op:.3});D.right('S','B','C',{s:2,c:KR});D.face(['S','B','C'],{c:FG,s:2,op:.25});D.right('S','D','C',{s:3,c:KR});D.face(['S','C','D'],{c:FP,s:3,op:.25})},
+ steps:[{t:'Giả thiết',h:'Hình chóp S.ABCD có đáy là <b>hình vuông</b> và <b>SA ⊥ (ABCD)</b>, nên SA ⊥ AB, SA ⊥ AD.'},
+  {t:'Hai quan hệ vuông góc',h:'<b>BC ⊥ AB</b> (đáy là hình vuông) và <b>BC ⊥ SA</b> (vì SA ⊥ (ABCD)).'},
+  {t:'BC ⊥ (SAB)',h:'AB và SA cắt nhau trong (SAB) ⇒ <b>BC ⊥ (SAB)</b> ⇒ BC ⊥ SB: tam giác <b>SBC vuông tại B</b>.'},
+  {t:'Tương tự',h:'CD ⊥ AD, CD ⊥ SA ⇒ CD ⊥ (SAD) ⇒ tam giác <b>SCD vuông tại D</b>. Cả bốn mặt bên đều là tam giác vuông!'}],
+ q:['BD có vuông góc với (SAC) không?','Có: BD ⊥ AC và BD ⊥ SA.']},
+{id:'bavg',ch:'VII',title:'Định lí ba đường vuông góc',sub:'a ⊥ SB ⇔ a ⊥ AB',
+ pts:{p1:[-3.8,0,2.8],p2:[3.8,0,2.8],p3:[3.8,0,-2.8],p4:[-3.8,0,-2.8],S:[-1,4.4,-0.8],A:[-1,0,-0.8],B:[1.6,0,1]},
+ prep(P){const ab=vsub(P.B,P.A),d=vnorm([-ab[2],0,ab[0]]);P.a1=vadd(P.B,vmul(d,-2.1));P.a2=vadd(P.B,vmul(d,2.1))},
+ build(D){D.plane(['p1','p2','p3','p4'],{c:FB,s:0,label:'(P)'});D.seg('S','A',{s:0,c:KR,w:1.6});D.right('S','A','B',{s:0});D.seg('S','B',{s:0,c:KO,w:1.6});D.seg('A','B',{s:0,c:KG,w:1.6,dash:1});for(const k of 'SAB')D.pt(k,{s:0});D.seg('a1','a2',{s:1,c:KB,w:1.6});D.label('a',P=>vadd(P.a2,[.3,.2,0]),{s:1,c:KB});D.right('A','B','a2',{s:1,c:KG});D.right('S','B','a2',{s:2,c:KR})},
+ steps:[{t:'Đường xiên và hình chiếu',h:'SA ⊥ (P) tại A. <b>SB</b> là đường xiên, <b>AB</b> là hình chiếu của SB trên (P).'},
+  {t:'a ⊥ AB',h:'Đường thẳng <b>a</b> nằm trong (P), đi qua B và <b>a ⊥ AB</b>.'},
+  {t:'Kết luận',h:'Khi đó <b>a ⊥ SB</b> (vì a ⊥ AB, a ⊥ SA nên a ⊥ (SAB)).'+thmBox('Định lí ba đường vuông góc','Cho đường thẳng a nằm trong (P), SB là đường xiên và AB là hình chiếu của SB trên (P). Khi đó <b>a ⊥ SB ⇔ a ⊥ AB</b>.')}],
+ q:['Muốn kẻ đường cao SK của tam giác SBC khi SA ⊥ (ABC), ta làm thế nào?','Kẻ AK ⊥ BC thì SK ⊥ BC (ba đường vuông góc).']},
+{id:'nhidien',ch:'VII',title:'Góc nhị diện – hai mặt phẳng vuông góc',sub:'Góc phẳng nhị diện',
+ pts:(()=>{const f=Math.PI/3,L=4.2,Z=2.6;return {d1:[0,0,Z],d2:[0,0,-Z],P1:[L,0,Z],P2:[L,0,-Z],Q1:[L*Math.cos(f),L*Math.sin(f),Z],Q2:[L*Math.cos(f),L*Math.sin(f),-Z],R1:[0,L,Z],R2:[0,L,-Z],O:[0,0,0],x:[3.2,0,0],y:[3.2*Math.cos(f),3.2*Math.sin(f),0],z:[0,3.2,0]}})(),
+ build(D){D.seg('d1','d2',{s:0,c:K0,w:2});D.label('d',P=>vadd(P.d2,[0,.3,-.3]),{s:0});D.face(['d1','P1','P2','d2'],{c:FB,s:0,op:.3});D.label('(P)',P=>vadd(P.P2,[.2,.2,0]),{s:0,c:KB});D.face(['d1','Q1','Q2','d2'],{c:FO,s:0,op:.3});D.label('(Q)',P=>vadd(P.Q2,[.2,.3,0]),{s:0,c:KO});D.pt('O',{s:1});D.seg('O','x',{s:1,c:KB,w:1.6});D.seg('O','y',{s:1,c:KO,w:1.6});D.label('x',P=>vadd(P.x,[.3,0,0]),{s:1,c:KB});D.label('y',P=>vadd(P.y,[.2,.3,0]),{s:1,c:KO});D.right('x','O','d1',{s:1});D.right('y','O','d1',{s:1});D.arc('O','x','y',{s:2,label:'60°'});D.face(['d1','R1','R2','d2'],{c:FG,s:3,op:.28});D.seg('O','z',{s:3,c:KG,w:1.6});D.right('x','O','z',{s:3,c:KG});D.label('(R)',P=>vadd(P.R2,[.3,.2,0]),{s:3,c:KG})},
+ steps:[{t:'Góc nhị diện',h:'Hai nửa mặt phẳng (P), (Q) có chung bờ là đường thẳng <b>d</b> tạo thành <b>góc nhị diện</b> [P, d, Q].'},
+  {t:'Dựng góc phẳng',h:'Lấy O ∈ d. Trong (P) kẻ <b>Ox ⊥ d</b>, trong (Q) kẻ <b>Oy ⊥ d</b>.'},
+  {t:'Số đo',h:'Góc <b>xOy</b> là góc phẳng nhị diện. Ở mô hình này góc nhị diện bằng <b>60°</b>.'},
+  {t:'Hai mặt phẳng vuông góc',h:'Khi góc phẳng nhị diện bằng <b>90°</b> (mặt (R) màu xanh lá) thì hai mặt phẳng vuông góc.'+thmBox('Định lí','Nếu mặt phẳng (Q) chứa một đường thẳng vuông góc với (P) thì <b>(Q) ⊥ (P)</b>.')}],
+ q:['Số đo của góc nhị diện nằm trong khoảng nào?','Từ 0° đến 180°.']},
+{id:'kcmp',ch:'VII',title:'Khoảng cách từ điểm đến mặt phẳng',sub:'d(A, (SBC)) = AH',
+ pts:{A:[-2.2,0,1.4],B:[2.2,0,2],C:[0.8,0,-2.4],S:[-2.2,4.6,1.4]},
+ prep(P){P.K=footPL(P.A,P.B,P.C);P.H=footPL(P.A,P.S,P.K)},
+ build(D){for(const [a,b] of [['S','A'],['S','B'],['S','C'],['A','B'],['B','C'],['C','A']])D.seg(a,b,{s:0});for(const k of 'SABC')D.pt(k,{s:0});D.right('S','A','B',{s:0});D.seg('A','K',{s:1,c:KB,w:1.5});D.pt('K',{s:1});D.right('A','K','B',{s:1});D.seg('S','K',{s:1,c:KB});D.face(['S','A','K'],{c:FO,s:1,op:.3});D.seg('A','H',{s:2,c:KR,w:2});D.pt('H',{s:2,c:KR});D.right('A','H','S',{s:2,c:KR});D.face(['S','B','C'],{c:FG,s:3,op:.3})},
+ steps:[{t:'Đề bài',h:'Hình chóp S.ABC có <b>SA ⊥ (ABC)</b>. Dựng và tính khoảng cách từ A đến mặt phẳng (SBC).'},
+  {t:'Kẻ AK ⊥ BC',h:'Kẻ <b>AK ⊥ BC</b> (K ∈ BC). Vì BC ⊥ SA nên <b>BC ⊥ (SAK)</b>.'},
+  {t:'Kẻ AH ⊥ SK',h:'Trong (SAK) kẻ <b>AH ⊥ SK</b>. AH ⊥ SK và AH ⊥ BC (vì BC ⊥ (SAK)) ⇒ <b>AH ⊥ (SBC)</b>.'},
+  {t:'Kết luận',h:'<b>d(A, (SBC)) = AH</b>, với tam giác SAK vuông tại A: <b>1/AH² = 1/SA² + 1/AK²</b>.'}],
+ q:['Khoảng cách từ S đến (ABC) bằng gì?','Bằng SA, vì SA ⊥ (ABC).']},
+{id:'kccheo',ch:'VII',title:'Khoảng cách giữa hai đường chéo nhau',sub:'Đoạn vuông góc chung',
+ pts:CUBE(4),
+ build(D){const E=[['A','B'],['B','C'],['C','D'],['D','A']];for(const [a,b] of E){D.seg(a,b,{s:0});D.seg(a+"'",b+"'",{s:0})}for(const k of 'ABCD'){D.seg(k,k+"'",{s:0});D.pt(k,{s:0});D.pt(k+"'",{s:0})}D.seg('A',"A'",{s:0,c:KR,w:1.8});D.seg('B','D',{s:0,c:KB,w:1.8});D.seg('A','C',{s:1,c:K0,dash:1});D.pt('O',{s:1});D.seg('A','O',{s:2,c:KO,w:2.3});D.right('A','O','B',{s:1,c:KO});D.right("A'",'A','O',{s:1,c:KO})},
+ prep(P){P.O=[0,0,0]},
+ steps:[{t:'Hai đường chéo nhau',h:'Hình lập phương cạnh a. Hai đường thẳng <b>AA′</b> và <b>BD</b> chéo nhau.'},
+  {t:'Đoạn vuông góc chung',h:'Gọi O = AC ∩ BD. <b>AO ⊥ BD</b> (hai đường chéo hình vuông) và <b>AO ⊥ AA′</b> (vì AA′ ⊥ (ABCD)).'},
+  {t:'Kết luận',h:'AO là <b>đoạn vuông góc chung</b> của AA′ và BD ⇒ <b>d(AA′, BD) = AO = a√2/2</b>.'+thmBox('Ghi nhớ','Khoảng cách giữa hai đường thẳng chéo nhau là độ dài đoạn vuông góc chung của hai đường thẳng đó.')}],
+ q:['Khoảng cách giữa AA′ và CC′ bằng bao nhiêu?','a√2 (độ dài AC, vì hai đường song song).']},
+// ---------- KHỐI ĐA DIỆN ----------
+{id:'chopdeu',ch:'V',title:'Hình chóp đều',sub:'Góc giữa cạnh bên, mặt bên và đáy',
+ pts:{...SQ(),S:[0,4.6,0]},
+ prep(P){P.M=vlerp(P.C,P.D,.5)},
+ build(D){for(const [a,b] of [['A','B'],['B','C'],['C','D'],['D','A']])D.seg(a,b,{s:0});for(const k of 'ABCD')D.seg('S',k,{s:0});for(const k of 'ABCDS')D.pt(k,{s:0});D.seg('A','C',{s:1,c:K0,dash:1});D.seg('B','D',{s:1,c:K0,dash:1});D.pt('O',{s:1});D.seg('S','O',{s:1,c:KR,w:1.7});D.right('S','O','A',{s:1});D.seg('S','A',{s:2,c:KB,w:1.7});D.arc('A','S','O',{s:2,label:'α'});D.face(['S','A','O'],{c:FB,s:2,op:.3});D.pt('M',{s:3});D.seg('S','M',{s:3,c:KO,w:1.7});D.seg('O','M',{s:3,c:KO,dash:1});D.right('S','M','C',{s:3,c:KO});D.arc('M','S','O',{s:3,label:'β'});D.face(['S','C','D'],{c:FO,s:3,op:.22})},
+ steps:[{t:'Hình chóp tứ giác đều',h:'Đáy là <b>hình vuông</b>, các cạnh bên <b>bằng nhau</b>.'},
+  {t:'Đường cao',h:'Chân đường cao trùng với tâm O của đáy: <b>SO ⊥ (ABCD)</b>.'},
+  {t:'Góc giữa cạnh bên và đáy',h:'Hình chiếu của SA trên đáy là OA nên góc giữa SA và (ABCD) là <b>α = góc SAO</b>.'},
+  {t:'Góc giữa mặt bên và đáy',h:'M là trung điểm CD: SM ⊥ CD, OM ⊥ CD ⇒ góc giữa (SCD) và (ABCD) là <b>β = góc SMO</b>.'+thmBox('Ghi nhớ','Các mặt bên của hình chóp đều là các tam giác cân bằng nhau; SM gọi là <b>trung đoạn</b>.')}],
+ q:['tan α bằng gì?','tan α = SO / OA.']},
+{id:'hhcn',ch:'V',title:'Hình hộp chữ nhật – đường chéo',sub:'AC′ = √(a² + b² + c²)',
+ pts:(()=>{const a=5.2,b=3.2,c=3.4,P={A:[-a/2,0,b/2],B:[a/2,0,b/2],C:[a/2,0,-b/2],D:[-a/2,0,-b/2]};for(const k of 'ABCD')P[k+"'"]=[P[k][0],c,P[k][2]];return P})(),
+ build(D){const E=[['A','B'],['B','C'],['C','D'],['D','A']];for(const [a,b] of E){D.seg(a,b,{s:0});D.seg(a+"'",b+"'",{s:0})}for(const k of 'ABCD'){D.seg(k,k+"'",{s:0});D.pt(k,{s:0});D.pt(k+"'",{s:0})}D.label('a',P=>vadd(vlerp(P.A,P.B,.5),[0,-.35,.35]),{s:0,c:KB});D.label('b',P=>vadd(vlerp(P.B,P.C,.5),[.4,-.3,0]),{s:0,c:KB});D.label('c',P=>vadd(vlerp(P.C,P["C'"],.5),[.4,0,0]),{s:0,c:KB});D.seg('A','C',{s:1,c:KG,w:1.7});D.right('A','B','C',{s:1,c:KG});D.seg('A',"C'",{s:2,c:KR,w:2});D.right('A','C',"C'",{s:2,c:KR});D.face(['A','C',"C'"],{c:FO,s:2,op:.3})},
+ steps:[{t:'Hình hộp chữ nhật',h:'Hình hộp chữ nhật có 6 mặt là hình chữ nhật, ba kích thước <b>a, b, c</b>.'},
+  {t:'Đường chéo mặt đáy',h:'Tam giác ABC vuông tại B ⇒ <b>AC = √(a² + b²)</b>.'},
+  {t:'Đường chéo hình hộp',h:'CC′ ⊥ (ABCD) nên tam giác ACC′ vuông tại C ⇒ <b>AC′ = √(a² + b² + c²)</b>.'+thmBox('Đặc biệt','Hình lập phương cạnh a có đường chéo <b>a√3</b>; thể tích hình hộp chữ nhật <b>V = abc</b>.')}],
+ q:['Hình hộp 3 × 4 × 12 có đường chéo dài bao nhiêu?','√(9 + 16 + 144) = 13.']},
+{id:'thetich',ch:'V',title:'Thể tích khối lăng trụ và khối chóp',sub:'V chóp = ⅓ S·h',
+ pts:(()=>{const h=4.2,P={A:[-2.4,0,1.5],B:[2.2,0,1.8],C:[0,0,-2.2]};for(const k of 'ABC')P[k+"'"]=[P[k][0],h,P[k][2]];return P})(),
+ build(D){for(const [a,b] of [['A','B'],['B','C'],['C','A']]){D.seg(a,b,{s:0});D.seg(a+"'",b+"'",{s:0})}for(const k of 'ABC'){D.seg(k,k+"'",{s:0});D.pt(k,{s:0});D.pt(k+"'",{s:0})}D.face(['A','B','C'],{c:FB,s:0,op:.2});
+  const tet=(q,c,s)=>{for(const f of [[q[0],q[1],q[2]],[q[0],q[1],q[3]],[q[0],q[2],q[3]],[q[1],q[2],q[3]]])D.face(f,{c,s,op:.42})};
+  tet(["A'",'A','B','C'],0xef5350,1);D.seg("A'",'B',{s:1,c:KR});D.seg("A'",'C',{s:1,c:KR});tet(["A'",'B','C',"B'"],0x42a5f5,2);D.seg("B'",'C',{s:2,c:KB});tet(['C',"A'","B'","C'"],0x66bb6a,3)},
+ steps:[{t:'Khối lăng trụ',h:'Khối lăng trụ ABC.A′B′C′ có diện tích đáy S, chiều cao h: <b>V = S·h</b>.'},
+  {t:'Khối chóp thứ nhất',h:'Khối chóp <b>A′.ABC</b> (đỏ) có đáy ABC và chiều cao h.'},
+  {t:'Khối chóp thứ hai',h:'Khối chóp <b>A′.BCB′</b> (xanh dương).'},
+  {t:'Khối chóp thứ ba',h:'Khối chóp <b>C.A′B′C′</b> (xanh lá) có đáy A′B′C′ và chiều cao h. Khối A′.ABC và C.A′B′C′ có thể tích bằng nhau; chứng minh được cả ba khối có thể tích bằng nhau.'+thmBox('Công thức','<b>V lăng trụ = S·h</b> &nbsp;·&nbsp; <b>V chóp = ⅓·S·h</b>')}],
+ q:['Khối chóp có đáy 6 cm², cao 5 cm có thể tích bao nhiêu?','⅓ · 6 · 5 = 10 cm³.']}
+];
+const G11CH={IV:'Chương IV · Quan hệ song song',VII:'Chương VII · Quan hệ vuông góc',V:'Khối đa diện · Thể tích'};
+// ---- dựng mô hình ----
+const g11=new T.Group();g11.visible=false;scene.add(g11);
+const G11S={m:null,step:0,U:2.2,rot:true,lab:true,items:[],P:null};
+function g11Label(t,col){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.font='bold 64px "Segoe UI",system-ui,sans-serif';const w=Math.max(70,x.measureText(t).width+34);x.fillStyle='rgba(255,255,255,.92)';x.strokeStyle='#'+new T.Color(col||0x24364a).getHexString();x.lineWidth=6;x.beginPath();x.roundRect(128-w/2,18,w,92,26);x.fill();x.stroke();x.fillStyle='#17293a';x.textAlign='center';x.textBaseline='middle';x.fillText(t,128,66);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false,transparent:true}));s.scale.set(1.1,.55,1);s.renderOrder=35;return s}
+function g11Prep(m){const P={};for(const [k,v] of Object.entries(m.pts))P[k]=v.slice();if(m.prep)m.prep(P);return P}
+function g11Build(m){for(const o of G11S.items){o.o.traverse(q=>{if(q.geometry)q.geometry.dispose();if(q.material){if(q.material.map)q.material.map.dispose();q.material.dispose()}})}g11.clear();G11S.items=[];const P=g11Prep(m);G11S.P=P;
+ let cx=0,cy=0,cz=0,n=0;for(const v of Object.values(P)){cx+=v[0];cy+=v[1];cz+=v[2];n++}const cen=[cx/n,cy/n,cz/n];
+ const add=(o,s,kind,base)=>{g11.add(o);G11S.items.push({o,s:s||0,kind,base})};
+ const cylB=(a,b,r,col)=>{const A=V3(a),B=V3(b),d=B.clone().sub(A),L=d.length();const m=new T.Mesh(new T.CylinderGeometry(r,r,L,10),new T.MeshStandardMaterial({color:col,roughness:.45}));m.position.copy(A).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m};
+ const D={
+  seg(a,b,o={}){const A=P[a],B=P[b],r=.05*(o.w||1),col=o.c??K0;let g;if(o.dash){g=new T.Group();const L=vlen(vsub(B,A)),n=Math.max(1,Math.floor(L/.32));for(let i=0;i<n;i++){const t0=i/n,t1=t0+.55/n;g.add(cylB(vlerp(A,B,t0),vlerp(A,B,t1),r,col))}}else g=cylB(A,B,r,col);add(g,o.s,'seg')},
+  pt(k,o={}){const g=new T.Group();const m=new T.Mesh(new T.SphereGeometry(.12,14,10),new T.MeshStandardMaterial({color:o.c??0x17293a}));m.position.copy(V3(P[k]));g.add(m);const dir=vnorm(vsub(P[k],cen));const lb=g11Label(k,o.c);lb.position.copy(V3(vadd(P[k],vadd(vmul(dir,.5),[0,.28,0]))));lb.userData.lab=true;g.add(lb);add(g,o.s,'pt')},
+  label(t,f,o={}){const lb=g11Label(t,o.c);lb.position.copy(V3(f(P)));lb.userData.lab=true;add(lb,o.s,'lab')},
+  face(list,o={}){const pts=list.map(k=>P[k]),pos=[];for(let i=1;i<pts.length-1;i++)pos.push(...pts[0],...pts[i],...pts[i+1]);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();const op=o.op??.25;const m=new T.Mesh(g,new T.MeshBasicMaterial({color:o.c??FB,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false}));m.renderOrder=2;add(m,o.s,'face',op)},
+  plane(list,o={}){D.face(list,{...o,op:o.op??.2});for(let i=0;i<list.length;i++)D.seg(list[i],list[(i+1)%list.length],{s:o.s,c:o.c?new T.Color(o.c).multiplyScalar(.6).getHex():K0,w:.6});if(o.label){const p=P[list[1]];D.label(o.label,()=>vadd(p,[.4,.25,0]),{s:o.s,c:o.c})}},
+  right(a,b,c,o={}){const B=P[b],u=vmul(vnorm(vsub(P[a],B)),.38),v=vmul(vnorm(vsub(P[c],B)),.38);const g=new T.Group(),col=o.c??0x455a64;g.add(cylB(vadd(B,u),vadd(vadd(B,u),v),.025,col));g.add(cylB(vadd(B,v),vadd(vadd(B,u),v),.025,col));add(g,o.s,'seg')},
+  arc(b,a,c,o={}){const B=P[b],u=vnorm(vsub(P[a],B)),w=vnorm(vsub(P[c],B)),ang=Math.acos(Math.max(-1,Math.min(1,vdot(u,w))));const n=vnorm(vsub(w,vmul(u,vdot(u,w))));const pts=[];for(let i=0;i<=20;i++){const t=ang*i/20;pts.push(V3(vadd(B,vmul(vadd(vmul(u,Math.cos(t)),vmul(n,Math.sin(t))),.85))))}const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.035,6),new T.MeshStandardMaterial({color:o.c??KR}));add(m,o.s,'seg');if(o.label){const mid=vadd(B,vmul(vnorm(vadd(u,w)),1.35));D.label(o.label,()=>mid,{s:o.s,c:o.c??KR})}},
+  arrow(a,b,o={}){D.seg(a,b,{...o,w:1.4});const A=P[a],B=P[b],d=vnorm(vsub(B,A));const cone=new T.Mesh(new T.ConeGeometry(.16,.45,14),new T.MeshStandardMaterial({color:o.c??K0}));cone.position.copy(V3(B));cone.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),V3(d));add(cone,o.s,'seg');if(o.label)D.label(o.label,()=>vadd(B,[.35,.2,0]),{s:o.s,c:o.c})}
+ };
+ m.build(D);g11Show()}
+function g11Show(){const st=G11S.step;for(const it of G11S.items){it.o.visible=it.s<=st;if(it.kind==='face')it.o.material.opacity=it.base;else if(it.kind==='seg')it.o.traverse(q=>{if(q.isMesh&&q.material.emissive)q.material.emissiveIntensity=0});it.o.traverse(q=>{if(q.userData&&q.userData.lab)q.visible=G11S.lab||it.kind==='lab'})}}
+function g11Place(){const v=new T.Vector3();camera.getWorldDirection(v);v.y=0;if(v.lengthSq()<1e-4)v.set(0,0,-1);v.normalize();const U=G11S.U;g11.scale.setScalar(U);g11.position.set(player.position.x+v.x*(9+U*3),Math.max(0,player.position.y)+.05,player.position.z+v.z*(9+U*3));g11.rotation.y=Math.atan2(v.x,v.z)+Math.PI+.5}
+function g11Open(id){const m=G11.find(q=>q.id===id);if(!m)return;G11S.m=m;G11S.step=0;closeG11Menu();dist=Math.max(dist,34);g11Build(m);g11Place();g11.visible=true;$('side').hidden=true;$('g11Card').hidden=false;$('g11Card').classList.remove('min');g11Render();toast('Mô hình "'+m.title+'" đã hiện trước mặt em. Đi vòng quanh hoặc bay lên để quan sát!')}
+function g11Close(){g11.visible=false;G11S.m=null;$('g11Card').hidden=true;$('side').hidden=false}
+function g11Render(){const m=G11S.m;if(!m)return;const st=G11S.step,S=m.steps[st];$('g11Ch').textContent=G11CH[m.ch];$('g11T').textContent=m.title;$('g11Dots').innerHTML=m.steps.map((x,i)=>'<button class="'+(i===st?'on':i<st?'done':'')+'" data-i="'+i+'" title="'+escT(x.t)+'">'+(i+1)+'</button>').join('');$('g11Dots').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{G11S.step=+b.dataset.i;g11Show();g11Render()});
+ $('g11St').textContent='Bước '+(st+1)+'. '+S.t;$('g11Tx').innerHTML=S.h;$('g11N').textContent=(st+1)+' / '+m.steps.length;$('g11Prev').disabled=st===0;$('g11Next').textContent=st===m.steps.length-1?'Câu hỏi ❓':'Tiếp ▶';
+ $('g11Q').innerHTML=st===m.steps.length-1&&m.q?'<div class="g11q"><b>❓ '+m.q[0]+'</b><button id="g11Ans">Xem đáp án</button><span id="g11A" hidden>✅ '+m.q[1]+'</span></div>':'';if($('g11Ans'))$('g11Ans').onclick=()=>{$('g11A').hidden=false;$('g11Ans').hidden=true};
+ $('g11Rot').classList.toggle('on',G11S.rot);$('g11Lab').classList.toggle('on',G11S.lab)}
+function g11Tick(dt,t){if(!g11.visible)return;if(G11S.rot)g11.rotation.y+=dt*.25;const st=G11S.step,k=.5+.5*Math.sin(t*4);for(const it of G11S.items){if(it.s!==st||!it.o.visible)continue;if(it.kind==='face')it.o.material.opacity=it.base*(1+k*.9);else if(it.kind==='seg')it.o.traverse(q=>{if(q.isMesh&&q.material.emissive){q.material.emissive.setHex(0xffffff);q.material.emissiveIntensity=k*.45}})}}
+function g11Thumb(m){const P=g11Prep(m),c=document.createElement('canvas');c.width=150;c.height=110;const x=c.getContext('2d');const pr=v=>[v[0]-.42*v[2],-(v[1]+.28*v[2])];let mn=[1e9,1e9],mx=[-1e9,-1e9];const segs=[],faces=[];const D={seg(a,b,o={}){segs.push([P[a],P[b],o])},face(l,o={}){faces.push([l.map(k=>P[k]),o])},plane(l,o={}){faces.push([l.map(k=>P[k]),{...o,op:.15}]);for(let i=0;i<l.length;i++)segs.push([P[l[i]],P[l[(i+1)%l.length]],{c:0x90a4ae}])},pt(){},label(){},right(){},arc(){},arrow(a,b,o){segs.push([P[a],P[b],o])}};m.build(D);
+ for(const [a,b] of segs)for(const v of [a,b]){const p=pr(v);mn=[Math.min(mn[0],p[0]),Math.min(mn[1],p[1])];mx=[Math.max(mx[0],p[0]),Math.max(mx[1],p[1])]}const sc=Math.min(130/(mx[0]-mn[0]||1),92/(mx[1]-mn[1]||1)),ox=(150-(mx[0]-mn[0])*sc)/2,oy=(110-(mx[1]-mn[1])*sc)/2,tp=v=>{const p=pr(v);return [ox+(p[0]-mn[0])*sc,oy+(p[1]-mn[1])*sc]};
+ for(const [pts,o] of faces){x.fillStyle='#'+new T.Color(o.c??FB).getHexString();x.globalAlpha=Math.min(.6,(o.op??.25)*1.4);x.beginPath();pts.forEach((v,i)=>{const p=tp(v);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill()}x.globalAlpha=1;
+ for(const [a,b,o] of segs){const p=tp(a),q=tp(b);x.strokeStyle='#'+new T.Color(o.c??K0).getHexString();x.lineWidth=(o.w||1)*1.6;x.setLineDash(o.dash?[4,3]:[]);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}return c.toDataURL()}
+let g11Tab='IV',g11Thumbs={};
+function openG11Menu(){$('g11Menu').hidden=false;renderG11Menu()}
+function closeG11Menu(){$('g11Menu').hidden=true}
+function renderG11Menu(){document.querySelectorAll('#g11Tabs [data-c]').forEach(b=>b.classList.toggle('on',b.dataset.c===g11Tab));const L=G11.filter(m=>m.ch===g11Tab);$('g11Grid').innerHTML=L.map((m,i)=>{if(!g11Thumbs[m.id])try{g11Thumbs[m.id]=g11Thumb(m)}catch(e){g11Thumbs[m.id]=''}return '<button class="g11c'+(G11S.m===m?' on':'')+'" data-id="'+m.id+'"><img src="'+g11Thumbs[m.id]+'" alt=""><span class="n">'+(i+1)+'</span><b>'+m.title+'</b><small>'+m.sub+'</small><i>'+m.steps.length+' bước</i></button>'}).join('');$('g11Grid').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>g11Open(b.dataset.id))}
+$('g11Btn').onclick=()=>$('g11Menu').hidden?openG11Menu():closeG11Menu();$('g11X').onclick=closeG11Menu;
+document.querySelectorAll('#g11Tabs [data-c]').forEach(b=>b.onclick=()=>{g11Tab=b.dataset.c;renderG11Menu()});
+$('g11Prev').onclick=()=>{if(G11S.step>0){G11S.step--;g11Show();g11Render()}};
+$('g11Next').onclick=()=>{const m=G11S.m;if(!m)return;if(G11S.step<m.steps.length-1){G11S.step++;g11Show();g11Render()}else{const b=$('g11Ans');if(b)b.click()}};
+$('g11Close').onclick=g11Close;$('g11Min').onclick=()=>$('g11Card').classList.toggle('min');
+$('g11Rot').onclick=()=>{G11S.rot=!G11S.rot;g11Render()};$('g11Lab').onclick=()=>{G11S.lab=!G11S.lab;g11Show();g11Render()};
+$('g11Sm').onclick=()=>{G11S.U=Math.max(.8,G11S.U-.4);g11.scale.setScalar(G11S.U)};$('g11Lg').onclick=()=>{G11S.U=Math.min(4,G11S.U+.4);g11.scale.setScalar(G11S.U)};
+$('g11Here').onclick=()=>{g11Place();toast('Đã đặt mô hình trước mặt em')};$('g11More').onclick=openG11Menu;
+
 try{if(localStorage.getItem('santruong-dem')==='1')setTimeout(()=>setNight(true),300)}catch(e){}
 window.__st={setNight,camera,get ROPES(){return ROPES},get MEAS(){return MEAS},get camD(){return camD},CLIP,camFree,target,get BL(){return BL},get NPC(){return NPC},players,player,cam(a,e,d){angle=a;elev=e;dist=d}};
 </script>
