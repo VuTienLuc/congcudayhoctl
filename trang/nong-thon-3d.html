@@ -21,6 +21,7 @@ a.task{text-decoration:none;color:inherit}.task .task-text small{display:block;f
 #login input{width:100%;height:46px;border:1.5px solid #cfd8c3;border-radius:12px;padding:0 13px;font:inherit;font-size:16px;background:#fbfcf7;color:#193d2d}
 #login input:focus{outline:3px solid #9fcf8f;border-color:#3e8a57}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #login .primary{width:100%;height:50px;margin-top:14px;font-size:16px}#lErr{color:#b3261e;font-weight:650;min-height:1.3em;margin:8px 0 0}
+.real-photo{margin:6px 0 4px;border-radius:14px;overflow:hidden;background:#eef2e6;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6b7e63;font-size:13px}.real-photo img{display:block;width:100%;max-height:260px;object-fit:cover}.real-photo a{align-self:flex-end;font-size:11px;color:#6b7e63;padding:4px 8px}.real-photo span{padding:16px}.explain{background:#f7efd6;border-radius:12px;padding:10px 12px;color:#3f4e3a!important;font-size:14.5px}
 .linkbtn{background:none;color:#2f7950;font-weight:750;text-decoration:underline;padding:10px 0}
 @media(max-width:750px){.who{max-width:38vw;font-size:9px}#tasks{max-height:128px}.task .task-text small{font-size:9px}#sync{top:66px}}
 </style></head><body>
@@ -39,6 +40,7 @@ a.task{text-decoration:none;color:inherit}.task .task-text small{display:block;f
 <p>Mỗi bài ôn tập em làm đúng 100% sẽ được tặng một vật phẩm để xây làng quê: nhà tranh, cây trái, ruộng lúa, trâu bò, gà vịt…</p>
 <div class="avatar-grid"><button type="button" class="avatar-card selected" data-av="boy"><span class="previewAvatar">👦🏻</span>Cậu bé quàng khăn đỏ</button><button type="button" class="avatar-card" data-av="girl"><span class="previewAvatar">👧🏻</span>Cô bé quàng khăn đỏ</button></div>
 <label for="fTen">Họ và tên</label><input id="fTen" maxlength="50" required placeholder="Ví dụ: Nguyễn Minh An">
+<label for="fVillage">Tên làng của em <small style="font-weight:500">(hiện trên cổng làng, có thể đổi sau)</small></label><input id="fVillage" maxlength="28" placeholder="Ví dụ: Làng Hoa Sen">
 <div class="row2"><div><label for="fLop">Mã lớp</label><input id="fLop" maxlength="12" required placeholder="Ví dụ: 4A1"></div><div><label for="fPin">Mã bí mật (4 số)</label><input id="fPin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required placeholder="Tự đặt, nhớ kĩ"></div></div>
 <p style="font-size:13px">Lần đầu em tự đặt mã bí mật. Sang máy khác, gõ đúng họ tên, mã lớp và mã bí mật để mở lại trang trại của mình.</p>
 <p id="lErr" role="alert"></p><button class="primary" id="lGo">Vào trang trại</button><button type="button" class="linkbtn" id="lTry">Chơi thử trên máy này, không lưu lên mạng</button></form></div>
@@ -165,6 +167,107 @@ function buildExtra(g,d,h){
  }
 }
 
+// Ảnh thật và lời giải thích cho từng vật phẩm.
+// [tiêu đề bài Wikipedia tiếng Anh (lấy ảnh đại diện) hoặc '', từ khoá tìm ảnh Wikimedia Commons dự phòng, lời giải thích cho học sinh]
+const INFO={
+ hut:['Thatching','thatched house Vietnam','Nhà mái lợp rơm, cỏ tranh hoặc lá dừa, tường trát đất trộn rơm. Ngày xưa nhiều làng quê Việt Nam ở nhà tranh vì vật liệu có sẵn, mùa hè mát mẻ.'],
+ tilehouse:['Roof_tiles','Vietnamese traditional house tile roof','Nhà lợp ngói đất nung màu đỏ, bền chắc và chống nóng tốt hơn nhà tranh. Mái ngói đỏ giữa vườn cây là hình ảnh quen thuộc của làng quê.'],
+ banana:['Banana','banana plant','Cây thân mềm, lá to và dài. Quả chuối mọc thành buồng, mỗi buồng có nhiều nải; lá chuối dùng để gói bánh chưng, bánh tét.'],
+ bamboo:['Bamboo','bamboo grove Vietnam village','Tre mọc thành bụi dày quanh làng, gọi là lũy tre làng, giúp chắn gió bão. Thân tre dùng làm nhà, rổ rá, đòn gánh, cầu tre.'],
+ coconut:['Coconut','coconut palm','Cây thân cao, lá dài như lông chim, trồng nhiều ở miền Nam và ven biển. Nước dừa để uống, cùi dừa làm kẹo, ép dầu dừa.'],
+ mango:['Mango','mango tree fruit','Cây ăn quả xứ nóng, quả chín vàng, ngọt thơm. Xoài cát Hòa Lộc là đặc sản nổi tiếng của miền Tây Nam Bộ.'],
+ jackfruit:['Jackfruit','jackfruit tree','Quả mít to, vỏ có gai, múi vàng thơm ngọt. Quả mọc ngay trên thân và cành lớn; gỗ mít bền, đẹp.'],
+ paddy:['Paddy_field','rice paddy Vietnam','Ruộng ngập nước để trồng lúa. Cây lúa cho hạt thóc, xay xát thành hạt gạo, nguồn lương thực chính của người Việt.'],
+ veg:['Vegetable','vegetable garden','Đất vun thành luống để trồng rau muống, rau cải, mồng tơi… cho bữa cơm hằng ngày của gia đình.'],
+ flowers:['Garden','flower garden','Vườn trồng hoa như cúc, hướng dương, mười giờ… làm đẹp sân nhà và thu hút ong, bướm đến hút mật.'],
+ chicken:['Chicken','chicken farm yard','Vật nuôi quen thuộc ở nông thôn, cho trứng và thịt. Gà bới đất tìm giun, nhặt thóc ngoài sân.'],
+ duck:['Duck','domestic duck','Vịt bơi giỏi nhờ chân có màng. Đàn vịt thường được thả trên ruộng sau mùa gặt để nhặt thóc rơi, bắt ốc, bắt sâu.'],
+ buffalo:['Water_buffalo','water buffalo Vietnam','Trâu là bạn của nhà nông, kéo cày, kéo bừa trên ruộng lúa. Trâu thích đầm mình trong nước để mát. "Con trâu là đầu cơ nghiệp."'],
+ cow:['Cattle','yellow cattle Vietnam','Bò vàng được nuôi để kéo xe, lấy thịt và sữa. Bò ăn cỏ, rơm và nhai lại thức ăn.'],
+ pig:['Domestic_pig','pig','Lợn (heo) được nuôi lấy thịt. Ngày xưa nhà nào ở quê cũng có chuồng lợn, cho lợn ăn rau, cám.'],
+ lotus:['Nelumbo_nucifera','lotus pond Vietnam','Sen mọc ở ao, đầm, nở hoa vào mùa hè, hương thơm ngát. Hạt sen, ngó sen ăn được; lá sen dùng gói cốm, gói xôi. Sen là quốc hoa của Việt Nam.'],
+ well:['Well','village well Vietnam','Giếng đào sâu xuống lòng đất để lấy nước ngầm dùng nấu ăn, tắm giặt. Giếng làng còn là nơi bà con gặp gỡ, trò chuyện.'],
+ fence:['Fence','bamboo fence','Hàng rào làm bằng tre, nứa quanh vườn để giữ gà vịt không chạy ra ngoài và ngăn trâu bò vào phá rau.'],
+ bridge:['Monkey_bridge','monkey bridge Mekong','Cầu làm từ thân tre bắc qua kênh, mương. Cầu khỉ chỉ có một thân tre và tay vịn là hình ảnh quen thuộc ở miền Tây.'],
+ hay:['Haystack','rice straw stack','Rơm là thân cây lúa sau khi tuốt hạt, phơi khô rồi chất thành đống để làm thức ăn cho trâu bò, lót chuồng, đun bếp.'],
+ threehouse:['Architecture_of_Vietnam','Vietnamese traditional house','Nhà truyền thống miền Bắc thường có ba gian: gian giữa đặt bàn thờ tổ tiên và tiếp khách, hai gian bên để ở và cất đồ.'],
+ stilt:['Stilt_house','stilt house Vietnam','Nhà dựng trên những cột cao cách mặt đất, của đồng bào dân tộc vùng núi. Nhà sàn tránh ẩm thấp, thú dữ; gầm sàn để nông cụ.'],
+ chickenCoop:['Chicken_coop','chicken coop','Chuồng che mưa nắng để gà ngủ ban đêm và đẻ trứng, giữ gà an toàn khỏi chồn, cáo.'],
+ cowshed:['Barn','cattle shed','Chuồng có mái che, nền cao ráo để trâu bò nghỉ ngơi, tránh mưa và rét về mùa đông.'],
+ pigpen:['','pigsty 'pigsty','Chuồng nuôi lợn, cần quét dọn sạch sẽ hằng ngày để lợn khỏe mạnh và không có mùi hôi.'],
+ ricebarn:['Granary','granary','Nơi cất giữ thóc sau mùa gặt. Kho cao ráo, kín đáo để thóc không bị ẩm mốc và chuột phá.'],
+ gazebo:['Gazebo','rice field hut','Chòi nhỏ có mái dựng giữa đồng hay trong vườn để người làm ruộng nghỉ trưa, tránh nắng mưa.'],
+ villageGate:['','cổng làng Việt Nam','Cổng ở đầu làng, thường xây bằng gạch, phía trên ghi tên làng. Cổng làng là niềm tự hào của người dân trong làng.'],
+ school:['School','village school Vietnam','Ngôi trường nhỏ trong làng, nơi các bạn nhỏ đến học chữ, học toán và vui chơi cùng bạn bè.'],
+ market:['Marketplace','rural market Vietnam','Chợ họp ở làng, bà con mang rau, gà, cá, hoa quả đến mua bán, trao đổi. Chợ quê đông vui nhất là những phiên chợ Tết.'],
+ areca:['Areca_catechu','areca palm','Cây thân thẳng, cao vút. Quả cau cùng lá trầu là lễ vật quen thuộc trong đám cưới và ngày Tết ("miếng trầu là đầu câu chuyện").'],
+ banyan:['Ficus_benghalensis','banyan tree','Cây cổ thụ tán rộng, có nhiều rễ phụ buông xuống đất. "Cây đa, bến nước, sân đình" là hình ảnh tiêu biểu của làng quê Việt Nam.'],
+ longan:['Longan','longan fruit tree','Cây ăn quả, quả tròn nhỏ, vỏ vàng nâu, cùi trắng ngọt. Nhãn lồng Hưng Yên rất nổi tiếng.'],
+ pomelo:['Pomelo','pomelo tree','Quả bưởi to, múi mọng nước; hoa bưởi rất thơm. Bưởi Năm Roi, bưởi Đoan Hùng, bưởi Diễn là những đặc sản nổi tiếng.'],
+ starfruit:['Carambola','star fruit','Quả khế có 5 múi, cắt ngang thành hình ngôi sao. Khế chua nấu canh, khế ngọt ăn tươi. Em nhớ truyện cổ tích "Cây khế" chứ?'],
+ guava:['Guava','guava fruit','Quả ổi giòn, thơm, có nhiều vitamin C. Cây ổi dễ trồng, thường có trong vườn nhà.'],
+ tamarind:['Tamarind','tamarind tree','Cây cao, lá nhỏ li ti. Quả me chua dùng nấu canh chua, làm mứt, ô mai.'],
+ papaya:['Papaya','papaya tree','Cây thân thẳng, quả mọc sát thân dưới tán lá. Đu đủ chín ngọt mát; đu đủ xanh làm nộm, kho thịt.'],
+ durian:['Durian','durian fruit','Quả có vỏ đầy gai nhọn, mùi rất đặc biệt, được gọi là "vua của các loại trái cây", trồng nhiều ở miền Nam.'],
+ peach:['Prunus_persica','peach blossom','Cây đào nở hoa màu hồng vào dịp Tết ở miền Bắc, tượng trưng cho may mắn và mùa xuân.'],
+ maize:['Maize','corn field','Ngô (bắp) là cây lương thực. Bắp ngô có râu và nhiều hàng hạt, dùng luộc, nướng và làm thức ăn chăn nuôi.'],
+ sweetpotato:['Sweet_potato','sweet potato field','Dây khoai bò lan trên luống, củ nằm dưới đất. Khoai lang luộc, nướng thơm bùi; ngày xưa là món ăn chống đói của nhà nông.'],
+ cassava:['Cassava','cassava field','Sắn (khoai mì) có củ to dưới đất, nhiều tinh bột. Củ sắn phải bóc vỏ, ngâm và luộc chín kĩ mới ăn được.'],
+ pumpkin:['Pumpkin','pumpkin field','Cây bí leo bò trên giàn hoặc mặt đất. Quả bí đỏ ruột vàng cam, nấu canh, nấu chè rất bổ.'],
+ tomato:['Tomato','tomato plant','Quả cà chua chín đỏ, dùng nấu canh, xào, làm nước sốt, có nhiều vitamin.'],
+ chili:['Chili_pepper','chili pepper plant','Quả ớt cay dùng làm gia vị. Ớt xanh khi còn non, khi chín chuyển sang màu đỏ.'],
+ carrot:['Carrot','carrot field','Củ màu cam mọc dưới đất, ăn ngọt giòn và có nhiều chất tốt cho mắt.'],
+ cabbage:['Cabbage','cabbage field','Rau có lá cuộn tròn thành bắp, trồng nhiều ở vùng khí hậu mát như Đà Lạt, Sa Pa.'],
+ watermelon:['Watermelon','watermelon field','Quả to, vỏ xanh, ruột đỏ ngọt mát, thường có trong ngày Tết. Em đã nghe sự tích Mai An Tiêm và quả dưa hấu chưa?'],
+ sunflower:['Helianthus_annuus','sunflower field','Hoa to màu vàng rực; cây non thường quay theo hướng mặt trời. Hạt hướng dương rang lên ăn rất bùi.'],
+ rooster:['Rooster','rooster','Gà trống có mào đỏ to, đuôi dài óng ánh và gáy vang mỗi sáng sớm để báo thức cả xóm.'],
+ hen:['Chicken','hen with chicks','Gà mái đẻ trứng và ấp trứng nở ra gà con, chăm sóc đàn con rất chu đáo.'],
+ chick:['','chick yellow baby chicken','Gà con mới nở có lông tơ vàng mềm, kêu chiếp chiếp và luôn chạy theo gà mẹ.'],
+ duckling:['Duckling','duckling','Vịt con mới nở biết bơi ngay, thường đi thành hàng theo vịt mẹ.'],
+ goose:['Goose','domestic goose','Ngỗng to hơn vịt, cổ dài, kêu rất to khi thấy người lạ nên được nuôi để canh nhà.'],
+ goat:['Goat','goat','Dê leo trèo giỏi, ăn lá cây và cỏ. Dê được nuôi để lấy thịt và sữa.'],
+ dog:['Dog','dog countryside','Chó trung thành, giữ nhà và là bạn thân của trẻ em ở làng quê.'],
+ cat:['Calico_cat','calico cat','Mèo có bộ lông ba màu trắng, đen, vàng nên gọi là mèo tam thể. Mèo bắt chuột giúp bảo vệ thóc lúa.'],
+ rabbit:['Rabbit','domestic rabbit','Thỏ có đôi tai dài, ăn cỏ và rau, chạy nhảy rất nhanh.'],
+ calf:['Calf','calf cattle','Bê là bò con, lúc nhỏ bú sữa mẹ rồi dần tập ăn cỏ.'],
+ fishpond:['Fish_pond','fish pond','Ao đào để nuôi cá trắm, cá chép, cá rô phi… Nước ao còn dùng để tưới rau.'],
+ stonebridge:['Arch_bridge','stone arch bridge','Cầu xây bằng đá, có vòm cong, bền chắc qua hàng trăm năm.'],
+ brickroad:['','brick path village','Đường làng lát gạch đỏ giúp đi lại sạch sẽ, không lầy lội vào ngày mưa.'],
+ stonewall:['Dry_stone','laterite wall Duong Lam','Tường xếp bằng đá, như tường đá ong ở làng cổ Đường Lâm (Hà Nội) hay rào đá ở Hà Giang.'],
+ flowerarch:['Pergola','flower arch bougainvillea','Giàn tre hoặc gỗ cho hoa leo như hoa giấy, tạo thành cổng hoa đẹp trước nhà.'],
+ woodbench:['Bench_(furniture)','wooden bench','Ghế dài bằng gỗ đặt ngoài sân hay dưới gốc cây để mọi người ngồi nghỉ, trò chuyện.'],
+ signpost:['Signpost','wooden signpost','Biển chỉ hướng đường đi tới làng, tới chợ, tới trường.'],
+ lantern:['Paper_lantern','Hoi An lanterns','Đèn lồng bằng giấy hay vải thắp sáng đêm hội, đêm Trung thu. Phố cổ Hội An nổi tiếng với những dãy đèn lồng.'],
+ canal:['Irrigation','irrigation canal rice field','Mương dẫn nước từ sông vào ruộng để tưới lúa và hoa màu.'],
+ rockery:['','hòn non bộ','Cảnh núi non thu nhỏ đặt trong bể nước, có cây cảnh, tượng nhỏ; là nét đẹp ở sân nhà, đình chùa.'],
+ basket:['Basket','bamboo basket Vietnam','Thúng đan bằng tre, dùng đựng thóc, gạo, rau quả, thường được đội trên đầu hoặc gánh.'],
+ hat:['Asian_conical_hat','nón lá Vietnam','Nón làm bằng lá, khung tre, che nắng che mưa. Nón bài thơ ở Huế rất nổi tiếng.'],
+ jar:['','water jar earthenware Vietnam','Chum bằng sành đựng nước mưa để dùng, giữ nước mát và trong.'],
+ ricebag:['','rice sack','Thóc phơi khô được đóng bao, cất vào kho hoặc mang đi xay thành gạo.'],
+ cart:['Ox_cart','ox cart','Xe gỗ có bánh do trâu bò hoặc người kéo, dùng chở lúa, rơm và hàng hóa.'],
+ scarecrow:['Scarecrow','scarecrow rice field','Hình người làm bằng rơm, mặc áo, đội nón, cắm giữa ruộng để đuổi chim sẻ đến ăn lúa.'],
+ mortar:['Mortar_and_pestle','rice mortar pestle wooden','Cối và chày dùng giã thóc thành gạo, giã cốm. Ngày xưa tiếng chày giã gạo vang khắp xóm.'],
+ waterwheel:['Water_wheel','water wheel bamboo Vietnam','Bánh xe quay nhờ dòng nước chảy, múc nước từ suối lên ruộng bậc thang, có nhiều ở miền núi phía Bắc.'],
+ bamboomat:['','woven mat Vietnam','Chiếu đan từ cói hoặc tre, trải ra để ngồi, nằm hoặc phơi thóc.'],
+ tetpot:['Ochna_integerrima','hoa mai vàng Tết','Mai vàng nở hoa ngày Tết ở miền Nam, tượng trưng cho may mắn, phú quý.']
+};
+const IMG={};
+async function realImage(id){
+ if(IMG[id])return IMG[id];
+ try{const c=JSON.parse(localStorage.getItem('vf-img:'+id)||'null');if(c&&c.src)return IMG[id]=c}catch{}
+ const inf=INFO[id];if(!inf)return null;let out=null;
+ try{if(inf[0]){const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(inf[0]));if(r.ok){const j=await r.json();const s=j.thumbnail&&j.thumbnail.source;if(s)out={src:s,link:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page,from:'Wikipedia'}}}}catch{}
+ if(!out){try{const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=480&gsrsearch='+encodeURIComponent(inf[1]+' filetype:bitmap');const r=await fetch(u);if(r.ok){const j=await r.json();const p=j.query&&Object.values(j.query.pages)[0];const ii=p&&p.imageinfo&&p.imageinfo[0];if(ii&&ii.thumburl)out={src:ii.thumburl,link:ii.descriptionurl,from:'Wikimedia Commons'}}}catch{}}
+ if(out){IMG[id]=out;try{localStorage.setItem('vf-img:'+id,JSON.stringify(out))}catch{}}
+ return out;
+}
+/* Khối ảnh thật + lời giải thích, ảnh tải sau */
+function infoBlock(id){const inf=INFO[id],box='rp'+Math.random().toString(36).slice(2,8);
+ setTimeout(async()=>{const el=document.getElementById(box);if(!el)return;const im=await realImage(id);if(!document.getElementById(box))return;
+  if(im){el.innerHTML='<img src="'+im.src+'" alt="Ảnh thật: '+dict[id].name+'" loading="lazy"><a href="'+(im.link||'#')+'" target="_blank" rel="noopener">Ảnh thật · '+im.from+'</a>';const img=el.querySelector('img');img.onerror=()=>{el.innerHTML='<span>Chưa tải được ảnh thật (cần mạng).</span>'}}
+  else el.innerHTML='<span>Chưa tải được ảnh thật (cần mạng).</span>'},30);
+ return '<div class="real-photo" id="'+box+'"><span>Đang tải ảnh thật…</span></div>'+(inf?'<p class="explain"><b>Em có biết?</b> '+inf[2]+'</p>':'')}
+
 const $=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const defs=[
  ['hut','Nhà tranh','🛖'],['banana','Cây chuối','🌿'],['bamboo','Lũy tre','🎋'],['paddy','Ruộng lúa','🌾'],['chicken','Gà','🐔'],['lotus','Ao sen','🪷'],['buffalo','Trâu con','🐃'],['coconut','Cây dừa','🌴'],['cow','Bò','🐄'],['pig','Lợn','🐖'],['duck','Vịt','🦆'],['mango','Cây xoài','🥭'],['jackfruit','Cây mít','🌳'],['well','Giếng làng','🪣'],['fence','Hàng rào tre','🪵'],['veg','Luống rau','🥬'],['tilehouse','Nhà ngói','🏡'],['bridge','Cầu tre','🌉'],['hay','Đống rơm','🌾'],['flowers','Vườn hoa','🌻']
@@ -179,7 +282,7 @@ function normalize(s){const st={...blankState(),...(s&&typeof s==='object'?s:{})
  if(!Array.isArray(st.placed))st.placed=[];st.placed=st.placed.filter(o=>o&&dict[o.id]&&Number.isFinite(o.x)&&Number.isFinite(o.z)).map(o=>({...o,uid:String(o.uid||Date.now()+'-'+Math.random().toString(36).slice(2,7))}));
  if(!Array.isArray(st.claimed))st.claimed=[];if(!Array.isArray(st.discovered))st.discovered=[];
  st.discovered=[...new Set([...st.discovered,...Object.keys(st.inventory),...st.placed.map(o=>o.id)])].filter(id=>dict[id]);
- st.rewards=Math.max(0,st.rewards|0);st.avatar=st.avatar==='girl'?'girl':'boy';st.version=3;delete st.tasks;delete st.date;return st}
+ st.rewards=Math.max(0,st.rewards|0);st.village=typeof st.village==='string'?st.village.slice(0,28):'';st.avatar=st.avatar==='girl'?'girl':'boy';st.version=3;delete st.tasks;delete st.date;return st}
 let state=blankState();
 const levels=[{name:'Mảnh đất quê hương',xp:0,r:35},{name:'Vườn nhà em',xp:300,r:40},{name:'Nông trại xanh',xp:700,r:46},{name:'Làng quê trù phú',xp:1200,r:51},{name:'Miền quê mơ ước',xp:2000,r:57}];
 const farmXP=()=>Math.max(0,state.rewards||0)*100;
@@ -215,45 +318,53 @@ const scene=new T.Scene();scene.background=new T.Color(0xb9e3dc);scene.fog=new T
 const camera=new T.PerspectiveCamera(48,1,.1,220);
 const hemi=new T.HemisphereLight(0xe6fff5,0x71804a,2.1);scene.add(hemi);
 const sun=new T.DirectionalLight(0xffe7b7,3.0);sun.position.set(-23,35,18);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;sun.shadow.camera.far=100;sun.shadow.bias=-.0006;scene.add(sun);
+const matsS=new Map();function matS(c){if(!matsS.has(c))matsS.set(c,new T.MeshStandardMaterial({color:c,roughness:.88}));return matsS.get(c)}
 const mats=new Map();function mat(c){if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:c,roughness:.94,flatShading:true}));return mats.get(c)}
 const geoCache=new Map();function mesh(g,c,parent,x=0,y=0,z=0,shadow=true){const m=new T.Mesh(g,mat(c));m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=true;parent.add(m);return m}
 function geom(k,fn){if(!geoCache.has(k))geoCache.set(k,fn());return geoCache.get(k)}
 function box(p,w,h,d,c,x=0,y=0,z=0){const m=mesh(geom('box',()=>new T.BoxGeometry(1,1,1)),c,p,x,y,z);m.scale.set(w,h,d);return m}
-function ball(p,r,c,x=0,y=0,z=0, sx=1,sy=1,sz=1){const m=mesh(geom('ball',()=>new T.IcosahedronGeometry(1,1)),c,p,x,y,z);m.scale.set(r*sx,r*sy,r*sz);return m}
-function cyl(p,rt,rb,h,c,x=0,y=0,z=0,n=8){return mesh(geom('cyl'+[rt,rb,h,n],()=>new T.CylinderGeometry(rt,rb,h,n)),c,p,x,y,z)}
+function ball(p,r,c,x=0,y=0,z=0, sx=1,sy=1,sz=1){const m=mesh(geom('ball2',()=>new T.IcosahedronGeometry(1,2)),c,p,x,y,z);m.material=matS(c);m.scale.set(r*sx,r*sy,r*sz);return m}
+function cyl(p,rt,rb,h,c,x=0,y=0,z=0,n=8){const k=Math.max(n,12),m=mesh(geom('cyl'+[rt,rb,h,k],()=>new T.CylinderGeometry(rt,rb,h,k)),c,p,x,y,z);m.material=matS(c);return m}
 function beam(p,a,b,r,c){const va=new T.Vector3(...a),vb=new T.Vector3(...b),d=vb.clone().sub(va);const m=cyl(p,r,r,d.length(),c);m.position.copy(va.add(vb).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return m}
 function group(p,x=0,z=0){const g=new T.Group();g.position.set(x,0,z);p.add(g);return g}
 function roof(g,w,d,h,c){const shape=new T.Shape();shape.moveTo(-w/2,0);shape.lineTo(w/2,0);shape.lineTo(0,h);shape.closePath();const m=mesh(new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false}),c,g,0,2.35,-d/2);return m}
-function house(g,tile=false){box(g,4.5,.24,3.5,0xb6a27a,0,.12,0);box(g,3.9,2.2,2.8,tile?0xf0d6a5:0xb99b67,0,1.34,0);roof(g,5,3.6,1.65,tile?0xa6583e:0xb9954a);box(g,.88,1.62,.08,0x60441d,0,1.06,1.43);for(let s of [-1,1]){box(g,.74,.67,.09,0x5e4630,s*1.2,1.55,1.43);box(g,.07,.67,.12,0xd4b581,s*1.2,1.55,1.48);box(g,.74,.07,.12,0xd4b581,s*1.2,1.55,1.48);beam(g,[s*2.13,.24,1.62],[s*2.13,2.5,1.62],.09,0x70522e)}for(let i=0;i<12;i++){let x=-2.2+i*.4;let a=2.35+1.65*(1-Math.abs(x)/2.5);beam(g,[x,a,-1.9],[x,a,1.9],.035,tile?0x71382b:0xd4ac60)}box(g,1.5,.1,.7,0xc7b78e,0,.18,1.8)}
+function house(g,tile=false){box(g,4.5,.24,3.5,0xb6a27a,0,.12,0);box(g,3.9,2.2,2.8,tile?0xf0d6a5:0xb99b67,0,1.34,0);roof(g,5,3.6,1.65,tile?0xa6583e:0xb9954a);if(!tile){const r2=roof(g,5.45,3.95,1.8,0x8f6f33);r2.position.y=2.2}box(g,.88,1.62,.08,0x60441d,0,1.06,1.43);for(let s of [-1,1]){box(g,.74,.67,.09,0x5e4630,s*1.2,1.55,1.43);box(g,.07,.67,.12,0xd4b581,s*1.2,1.55,1.48);box(g,.74,.07,.12,0xd4b581,s*1.2,1.55,1.48);beam(g,[s*2.13,.24,1.62],[s*2.13,2.5,1.62],.09,0x70522e)}for(let i=0;i<12;i++){let x=-2.2+i*.4;let a=2.35+1.65*(1-Math.abs(x)/2.5);beam(g,[x,a,-1.9],[x,a,1.9],.035,tile?0x71382b:0xd4ac60)}box(g,1.5,.1,.7,0xc7b78e,0,.18,1.8)}
 function trunkTree(g,type='mango'){const h=type==='jackfruit'?3.8:3.25;cyl(g,.13,.36,h,0x795332,0,h/2,0);for(let i=0;i<5;i++){let a=i*2.4;let x=Math.cos(a)*.8,z=Math.sin(a)*.8;beam(g,[0,h*.55,0],[x,h*.85,z],.12,0x795332);ball(g,1.3,[0x4b8b40,0x70a84c,0x3f7637][i%3],x,h*.95,z,1,.8,1);if(type==='jackfruit')ball(g,.32,0x8caa40,x*.65,h*.53,z*.65,1,1.4,1);if(type==='mango')ball(g,.13,0xe7b94c,x,h*.75,z,1,1.3,1)}ball(g,1.2,0x6da055,0,h+1,0,1,.8,1)}
 function leaf(g,a,h,len,w,c){const verts=new Float32Array([0,0,0,-w,0,-len*.45,0,-.55,-len,w,0,-len*.45,0,.24,-len*.45]);const geom=new T.BufferGeometry();geom.setAttribute('position',new T.BufferAttribute(verts,3));geom.setIndex([0,1,4,1,2,4,2,3,4,3,0,4]);geom.computeVertexNormals();const m=new T.Mesh(geom,new T.MeshStandardMaterial({color:c,side:T.DoubleSide,roughness:1,flatShading:true}));m.position.y=h;m.rotation.y=a;g.add(m);m.castShadow=true}
 function palm(g,banana=false){let h=banana?2.25:4.6;cyl(g,banana?.14:.12,banana?.26:.25,h,banana?0x8ca356:0x9c7950,0,h/2,0);for(let i=0;i<(banana?7:8);i++)leaf(g,i*Math.PI*2/(banana?7:8),h,banana?1.65:2.4,banana?.40:.38,i%2?0x569b43:0x87b54f);if(banana){for(let i=0;i<4;i++)ball(g,.13,0xe5c04b,.15*i-.25,h-.65,.14,1,1.6,1)}else for(let i=0;i<3;i++)ball(g,.21,0xa58042,Math.sin(i*2)*.35,h-.3,Math.cos(i*2)*.35)}
 function bamboo(g){for(let i=0;i<7;i++){let x=Math.sin(i*2.4)*.6,z=Math.cos(i*2.4)*.6,h=3.2+(i%3)*.55;const stem=cyl(g,.055,.09,h,0x779b51,x,h/2,z,6);stem.rotation.z=(i-3)*.023;for(let j=1;j<5;j++)cyl(g,.081,.081,.045,0xc7c477,x,h*j/5,z,6);for(let j=0;j<2;j++){let l=ball(g,.65,0x447f3e,x+(.3-j*.6),h-.15-j*.65,z,.95,.42,.6);l.rotation.z=.35*(j?1:-1)}}}
 function cropBed(g,rice=true){box(g,5,.18,4.3,rice?0xaaae69:0x93643d,0,.09,0);if(rice)box(g,4.78,.035,4.06,0x8db8a2,0,.2,0);const geo=rice?new T.ConeGeometry(.13,.66,4):new T.IcosahedronGeometry(.28,0);const rows=rice?7:4,cols=rice?8:5;const inst=new T.InstancedMesh(geo,mat(rice?0xb0c754:0x4b963f),rows*cols);let n=0;const dummy=new T.Object3D();for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){dummy.position.set((col-(cols-1)/2)*(4.25/cols),rice?.52:.38,(row-(rows-1)/2)*(3.8/rows));dummy.rotation.set(.12*Math.sin(n),n*.8,.15*Math.cos(n));dummy.updateMatrix();inst.setMatrixAt(n++,dummy.matrix)}inst.receiveShadow=true;inst.castShadow=true;g.add(inst)}
 function pond(g){const m=cyl(g,2.7,2.5,.13,0x70b5b1,0,.09,0,36);m.scale.z=.74;for(let i=0;i<11;i++){let a=i*2.4,r=.35+(i%4)*.49;let x=Math.cos(a)*r,z=Math.sin(a)*r*.7;cyl(g,.23,.23,.035,0x459657,x,.19,z,10);if(i%2===0){for(let j=0;j<5;j++)ball(g,.12,0xe9a3b7,x+Math.sin(j*1.25)*.09,.29,z+Math.cos(j*1.25)*.09,1,1.3,1);ball(g,.08,0xffd471,x,.34,z)}}}
-function animal(g,id){const birds=['chicken','duck'].includes(id);if(birds){const duck=id==='duck';ball(g,.46,duck?0xf1ddb3:0xf1ece0,0,.62,0,.8,.85,1.15);ball(g,.27,duck?0xe8d5b1:0xf0e6d5,0,1.03,.38);box(g,.21,.1,.3,0xe4a73b,0,.99,.61);for(let s of [-1,1]){ball(g,.03,0x332b24,s*.18,1.08,.47);cyl(g,.03,.035,.24,0xe3a340,s*.15,.22,0);box(g,.16,.04,.18,0xe3a340,s*.15,.1,.05)}if(!duck)ball(g,.13,0xc8503d,0,1.3,.35,.7,1.25,.8);ball(g,.28,duck?0xe1cead:0x9c5c38,0,.73,-.43,.7,1,1);return}
-const pig=id==='pig',cow=id==='cow',c=pig?0xe69c9b:cow?0xe2dfc9:0x758080;ball(g,.8,c,0,1,0,1.0,.76,1.6);for(let s of [-1,1])for(let z of [-.75,.75]){cyl(g,.13,.12,.65,c,s*.42,.36,z);box(g,.23,.13,.25,pig?0xb27276:0x4b4941,s*.42,.08,z)}ball(g,.5,c,0,1.33,1.12,.85,1,1);ball(g,.28,pig?0xc77f83:0x8a8676,0,1.18,1.45,1.2,.62,.8);for(let s of [-1,1]){ball(g,.052,0x302c2a,s*.33,1.42,1.35);ball(g,.23,c,s*.43,1.54,1.08,1.1,.55,.62);if(!pig){beam(g,[s*.33,1.64,1.03],[s*.65,1.92,1.04],.1,0xd5c5a2);beam(g,[s*.65,1.92,1.04],[s*.77,2.03,.92],.065,0xe1d0ad)}}if(cow)for(let i=0;i<4;i++)ball(g,.33,0x65574e,i%2?.55:-.55,.97,i<2?.45:-.45,.48,1.6,1);beam(g,[0,1.2,-1.1],[.08,.5,-1.55],.055,c)}
+function animal(g,id){const birds=['chicken','duck'].includes(id);if(birds){const duck=id==='duck';ball(g,.46,duck?0xf4efe2:0xb25f2c,0,.62,0,.8,.85,1.15);ball(g,.27,duck?0xf1ead8:0xc06a34,0,1.03,.38);box(g,.21,.1,.3,0xe4a73b,0,.99,.61);for(let s of [-1,1]){ball(g,.03,0x332b24,s*.18,1.08,.47);cyl(g,.03,.035,.24,0xe3a340,s*.15,.22,0);box(g,.16,.04,.18,0xe3a340,s*.15,.1,.05)}if(!duck)ball(g,.13,0xc8503d,0,1.3,.35,.7,1.25,.8);ball(g,.28,duck?0xe8e0cc:0x2e3b2c,0,.73,-.43,.7,1,1);return}
+const pig=id==='pig',cow=id==='cow',c=pig?0xe7a29c:cow?0xc98a4b:0x43464b;ball(g,.8,c,0,1,0,1.0,.76,1.6);for(let s of [-1,1])for(let z of [-.75,.75]){cyl(g,.13,.12,.65,c,s*.42,.36,z);box(g,.23,.13,.25,pig?0xb27276:0x4b4941,s*.42,.08,z)}ball(g,.5,c,0,1.33,1.12,.85,1,1);ball(g,.28,pig?0xc77f83:0x8a8676,0,1.18,1.45,1.2,.62,.8);for(let s of [-1,1]){ball(g,.052,0x302c2a,s*.33,1.42,1.35);ball(g,.23,c,s*.43,1.54,1.08,1.1,.55,.62);if(!pig){if(cow)beam(g,[s*.3,1.64,1.03],[s*.46,1.88,1.0],.07,0xe8dcc0);else{beam(g,[s*.22,1.72,1.02],[s*.68,1.8,.9],.11,0x2f2b28);beam(g,[s*.68,1.8,.9],[s*.98,1.84,.6],.09,0x3a3430);beam(g,[s*.98,1.84,.6],[s*1.02,1.95,.3],.065,0x4a423c)}}}beam(g,[0,1.2,-1.1],[.08,.5,-1.55],.055,c)}
 const motion=[];
 function make(id,p,x=0,z=0,previewMode=false){const root=group(p,x,z),g=group(root);switch(id){case'hut':house(g);break;case'tilehouse':house(g,true);break;case'banana':palm(g,true);break;case'coconut':palm(g);break;case'bamboo':bamboo(g);break;case'mango':case'jackfruit':trunkTree(g,id);break;case'paddy':cropBed(g);break;case'veg':cropBed(g,false);break;case'lotus':pond(g);break;case'chicken':case'duck':case'cow':case'pig':case'buffalo':animal(g,id);break;case'well':cyl(g,.74,.83,.64,0xa99d83,0,.32,0,12);cyl(g,.63,.63,.03,0x608e8e,0,.66,0);for(let s of [-1,1])beam(g,[s*.8,0,0],[s*.8,2.2,0],.09,0x94703f);beam(g,[-.8,2.1,0],[.8,2.1,0],.1,0x795832);beam(g,[0,2.1,0],[0,.84,0],.035,0x8f6e42);break;case'fence':for(let i=-1;i<=1;i++)cyl(g,.07,.08,1.2,0x9e8d50,i*1.0,.6,0);for(let h of [.4,.9])beam(g,[-1.15,h,0],[1.15,h,0],.07,0xbca66a);break;case'bridge':for(let i=0;i<7;i++)box(g,1.4,.15,.34,0xb29358,0,.34+Math.sin(i/6*Math.PI)*.24,(i-3)*.33);for(let s of [-1,1])for(let i of [-1,1])beam(g,[s*.68,.3,i*1.05],[s*.68,1.12,i*1.05],.06,0x8b773c);for(let s of [-1,1])beam(g,[s*.68,1.12,-1.05],[s*.68,1.12,1.05],.06,0xbc9b55);break;case'hay':ball(g,.95,0xd5b04b,0,.78,0,1.1,.9,.8);for(let i=0;i<5;i++)beam(g,[-.7,.25+i*.22,.64],[.7,.3+i*.22,.64],.025,0xe8c76b);break;case'flowers':for(let i=0;i<8;i++){let x=Math.sin(i*2.1)*.85,z=Math.cos(i*2.1)*.85;beam(g,[x,0,z],[x,.5,z],.027,0x599445);for(let j=0;j<5;j++)ball(g,.12,i%2?0xffd267:0xf0a5b8,x+.1*Math.sin(j*1.26),.54,z+.1*Math.cos(j*1.26));ball(g,.08,0xb67c36,x,.6,z)}break;default:if(dict[id]?.kind)buildExtra(g,dict[id],{box,ball,cyl,beam,group,house,roof,leaf,animal,pond});break}root.userData.id=id;if(!previewMode&&dict[id]?.category==='Vật nuôi')motion.push({root,g,phase:motion.length*1.73,r:Math.min(1.25,(dict[id]?.r||.7)+.4)});return root}
 const terrain=group(scene);box(terrain,122,.3,122,0x8db967,0,-.18,0).userData.skipFallback=true;box(terrain,122,.5,122,0x7da460,0,-.5,0).userData.skipFallback=true;
 const ground=new T.Mesh(new T.PlaneGeometry(122,122),new T.MeshStandardMaterial({color:0x8eb66a,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=.006;ground.receiveShadow=true;ground.userData.skipFallback=true;scene.add(ground);
 function patch(w,d,x,z,c){let p=box(terrain,w,.018,d,c,x,.012,z);p.castShadow=false;p.userData.floor=true}
 patch(6,74,0,0,0xcbb68a);patch(57,4.2,0,6,0xcbb68a);patch(31,3.2,-10,-12,0xc5b38e);
-const fixed=[['hut',-8,1],['bamboo',-13,-1],['banana',-5,-3],['coconut',-13,7],['well',-5,9],['veg',-10,12],['paddy',9,-8],['paddy',15,-8],['paddy',9,-14],['paddy',15,-14],['lotus',12,8],['banana',16,6],['coconut',15,13],['mango',-14,14],['hay',-10,-4],['flowers',-5,3],['chicken',-7,5],['duck',11,11],['tilehouse',-20,-18],['bamboo',-23,-17],['jackfruit',22,-7]];
+const fixed=[];
 const blockers=[];const footprint={...Object.fromEntries(extras.map(d=>[d.id,d.r])),hut:2.8,tilehouse:2.8,paddy:2.6,veg:2.6,lotus:2.7,buffalo:1.4,cow:1.4,pig:1.2,bridge:1.1,well:1.0,fence:1.3,banana:.6,coconut:.7,bamboo:.9,mango:1.3,jackfruit:1.3,flowers:.9,hay:1,chicken:.45,duck:.5};
 for(const [id,x,z] of fixed){const m=make(id,terrain,x,z);if(!['chicken','duck','flowers'].includes(id))blockers.push({x,z,r:footprint[id]});}
-for(let i=0;i<24;i++){let a=i*Math.PI*2/24,r=34+(i%3)*2,x=Math.cos(a)*r,z=Math.sin(a)*r;if(Math.abs(x)<4||Math.abs(z-6)<3)continue;const g=make(i%4===0?'bamboo':i%3===0?'coconut':'mango',terrain,x,z);g.scale.setScalar(.8+(i%3)*.15)}
+
 for(let i=0;i<13;i++){let a=i*Math.PI*2/13,r=50+(i%3)*3;ball(terrain,11,0x7fa784,Math.cos(a)*r,-3,Math.sin(a)*r,1.6,.65,1.3)}
 // Scattered grass clumps in a single draw call.
 const grassGeo=new T.ConeGeometry(.12,.3,3),grass=new T.InstancedMesh(grassGeo,mat(0x70a64f),330);let gd=new T.Object3D(),seed=239;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<330;i++){let x=rand()*76-38,z=rand()*76-38;if(Math.abs(x)<3.3||Math.abs(z-6)<2.4)x=32;gd.position.set(x,.13,z);gd.rotation.y=rand()*6.28;gd.updateMatrix();grass.setMatrixAt(i,gd.matrix)}scene.add(grass);
 // The outer rings extend the original 80×80 map without moving any V1 assets.
-const expansionLandmarks=[['threehouse',43,-16],['villageGate',42,6],['areca',45,10],['banyan',46,-7],['maize',43,-27],['sunflower',49,-27],['market',-47,-21],['school',-49,17],['stonebridge',-42,5],['stilt',-49,-4],['fishpond',-49,7],['goat',43,21],['goose',49,25],['longan',-53,-11],['peach',-54,22],['gazebo',47,36],['pomelo',54,38],['papaya',-46,37],['waterwheel',-44,-29]].filter(([id])=>dict[id]);
+const expansionLandmarks=[].filter(([id])=>dict[id]);
 for(const [id,x,z] of expansionLandmarks){make(id,terrain,x,z);blockers.push({x,z,r:footprint[id]||.7});fixed.push([id,x,z])}
+
+// Cổng làng: học sinh tự đặt tên làng
+const gateRoot=make('villageGate',terrain,0,-2);gateRoot.scale.setScalar(1.7);blockers.push({x:-2.35,z:-2,r:.75},{x:2.35,z:-2,r:.75});fixed.push(['villageGate',0,-2]);
+const signCv=document.createElement('canvas');signCv.width=1024;signCv.height=176;const signTex=new T.CanvasTexture(signCv);signTex.colorSpace=T.SRGBColorSpace;
+for(const side of [1,-1]){const sm=new T.Mesh(new T.PlaneGeometry(3.3,.5),new T.MeshBasicMaterial({map:signTex}));sm.position.set(0,2.45,side*.335);if(side<0)sm.rotation.y=Math.PI;sm.userData.skipFallback=true;gateRoot.children[0].add(sm)}
+function setGateName(n){const x=signCv.getContext('2d');x.fillStyle='#7a2418';x.fillRect(0,0,1024,176);x.strokeStyle='#f2c66b';x.lineWidth=10;x.strokeRect(12,12,1000,152);x.fillStyle='#fde7a7';const t=String(n||'Làng quê em').toLocaleUpperCase('vi');let fs=96;x.font='bold '+fs+'px system-ui,sans-serif';while(x.measureText(t).width>930&&fs>30){fs-=4;x.font='bold '+fs+'px system-ui,sans-serif'}x.textAlign='center';x.textBaseline='middle';x.fillText(t,512,92);signTex.needsUpdate=true}
+setGateName('');
 patch(3.2,112,-42,0,0x75b6b3);patch(114,3.4,0,-39,0xc6ae82);
 patch(3.5,53,44,0,0xc6b38a);patch(39,3.2,39,6,0xc6b38a);
-for(let n=0;n<7;n++){let x=-45+(n%2)*5,z=-30+n*9;const p=make(n%2?'bamboo':'banana',terrain,x,z);p.scale.setScalar(.75);blockers.push({x,z,r:.7})}
+
 // Ground textures near homes and crop beds, contained within already occupied areas.
-for(let n=0;n<14;n++){const x=-8+(n%4)*.53-1,z=1.7+Math.floor(n/4)*.22;let b=ball(terrain,.10,0xd8b978,x,.13,z,1,.26,1);b.castShadow=false}
+
 const border=group(scene);let boundaryLevel=-1;
 function refreshBoundary(){const lv=farmLevel();if(lv===boundaryLevel)return;boundaryLevel=lv;border.clear();const r=boundary();
  for(let q of [-1,1])for(let k=-r;k<=r;k+=r/3){for(let [x,z] of [[q*r,k],[k,q*r]]){const g=group(border,x,z);cyl(g,.07,.10,.72,0x9b8a52,0,.36,0,5);ball(g,.14,0xf2e2a2,0,.79,0)}}
@@ -281,13 +392,13 @@ function place(e){const p=groundPoint(e);if(!p)return;let x=Math.round(p.x*2)/2,
 let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,drag:false};renderer.domElement.setPointerCapture(e.pointerId)});
 renderer.domElement.addEventListener('pointermove',e=>{if(selected){const p=groundPoint(e);if(p){marker.position.set(p.x,.12,p.z);marker.scale.setScalar((footprint[selected]||.8)*1.2);marker.material.color.set(allowed(selected,p.x,p.z)?0xecd66a:0xe46d58);marker.visible=true}}if(!down)return;let dx=e.clientX-down.lastX,dy=e.clientY-down.lastY;down.lastX=e.clientX;down.lastY=e.clientY;if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)down.drag=true;if(down.drag){angle-=dx*.008;elevation=clamp(elevation+dy*.005,.22,1.22)}});
 renderer.domElement.addEventListener('pointerup',e=>{if(down&&!down.drag){if(selected)place(e);else {groundPoint(e);const hits=ray.intersectObjects(placedGroup.children,true);if(hits.length){let root=hits[0].object;while(root.parent!==placedGroup&&root.parent)root=root.parent;const found=[...placedMeshes].find(([k,v])=>v===root);if(found)openItem(found[0])}}}down=null});renderer.domElement.addEventListener('pointercancel',()=>down=null);renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist+e.deltaY*.025,9,68)},{passive:false});
-function openItem(uid){let o=state.placed.find(o=>o.uid===uid);if(!o)return;showModal('<div class="eyebrow">VẬT PHẨM ĐÃ ĐẶT</div><h2>'+dict[o.id].emoji+' '+dict[o.id].name+'</h2><p>Thay đổi hướng hoặc thu hồi về kho để đặt lại vị trí khác.</p><button class="option" id="turnItem">↻ Xoay 90°</button><button class="option" id="returnItem">📦 Thu hồi về kho</button>');$('turnItem').onclick=()=>{o.rot=(o.rot||0)+Math.PI/2;placedMeshes.get(uid).rotation.y=o.rot;save();closeModal();toast('Đã xoay vật phẩm.')};$('returnItem').onclick=()=>{const removed=placedMeshes.get(uid);placedGroup.remove(removed);const mi=motion.findIndex(m=>m.root===removed);if(mi>=0)motion.splice(mi,1);placedMeshes.delete(uid);state.placed=state.placed.filter(v=>v.uid!==uid);state.inventory[o.id]=(state.inventory[o.id]||0)+1;save();closeModal();renderUI();toast('Đã thu hồi vật phẩm.')}}
+function openItem(uid){let o=state.placed.find(o=>o.uid===uid);if(!o)return;showModal('<div class="eyebrow">VẬT PHẨM ĐÃ ĐẶT</div><h2>'+dict[o.id].emoji+' '+dict[o.id].name+'</h2>'+infoBlock(o.id)+'<p>Thay đổi hướng hoặc thu hồi về kho để đặt lại vị trí khác.</p><button class="option" id="turnItem">↻ Xoay 90°</button><button class="option" id="returnItem">📦 Thu hồi về kho</button>');$('turnItem').onclick=()=>{o.rot=(o.rot||0)+Math.PI/2;placedMeshes.get(uid).rotation.y=o.rot;save();closeModal();toast('Đã xoay vật phẩm.')};$('returnItem').onclick=()=>{const removed=placedMeshes.get(uid);placedGroup.remove(removed);const mi=motion.findIndex(m=>m.root===removed);if(mi>=0)motion.splice(mi,1);placedMeshes.delete(uid);state.placed=state.placed.filter(v=>v.uid!==uid);state.inventory[o.id]=(state.inventory[o.id]||0)+1;save();closeModal();renderUI();toast('Đã thu hồi vật phẩm.')}}
 $('rotate').onclick=()=>{rotation+=Math.PI/2;toast('Đã xoay hướng vật phẩm 90°')};$('cancel').onclick=cancelPlace;
 function showModal(html){document.querySelector('.dialog').classList.remove('wide');$('modalContent').innerHTML=html;$('modal').hidden=false;for(let k in keys)keys[k]=false;stopJoy()}
 function closeModal(){$('modal').hidden=true}
 $('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
 function ensureDate(){}
-function renderInventory(){const el=$('inventory'),scroll=el.scrollLeft;el.innerHTML='';for(let d of defs.filter(d=>(state.inventory[d.id]||0)>0||d.id===rewardId())){const n=state.inventory[d.id]||0;let b=document.createElement('button');b.className='item'+(!n?' locked':'')+(selected===d.id?' active':'');b.title=n?'Đặt '+d.name:'Chưa mở khóa '+d.name;b.innerHTML='<span>'+d.emoji+'</span>'+d.name+'<em>'+(n||'🔒')+'</em>';b.onclick=()=>n?select(d.id):toast('Làm đúng 100% một bài ôn tập để nhận '+d.name+'.');el.append(b)}el.scrollLeft=scroll;$('bagSummary').textContent=Object.values(state.inventory).reduce((a,b)=>a+b,0)+' vật phẩm trong kho';}
+function renderInventory(){const el=$('inventory'),scroll=el.scrollLeft;el.innerHTML='';for(let d of defs.filter(d=>(state.inventory[d.id]||0)>0||d.id===rewardId())){const n=state.inventory[d.id]||0;let b=document.createElement('button');b.className='item'+(!n?' locked':'')+(selected===d.id?' active':'');b.title=n?'Đặt '+d.name:'Chưa mở khóa '+d.name;b.innerHTML='<span>'+d.emoji+'</span>'+d.name+'<em>'+(n||'🔒')+'</em>';b.onclick=()=>showModel(d.id);el.append(b)}el.scrollLeft=scroll;$('bagSummary').textContent=Object.values(state.inventory).reduce((a,b)=>a+b,0)+' vật phẩm trong kho';}
 function renderUI(){const P=pending(),rd=dict[rewardId()],disc=state.discovered.length,pct=Math.round(100*disc/defs.length);
  $('percent').textContent=P.length;$('progressText').textContent=(P.length?'quà đang chờ nhận':'chưa có quà chờ')+' · sưu tầm '+disc+'/'+defs.length;$('progressBar').style.width=pct+'%';
  const done=new Set([...state.claimed,...P.map(x=>x.id)]);$('tasks').innerHTML='';
@@ -303,17 +414,17 @@ $('claim').onclick=()=>{const P=pending();if(!P.length){toast('Làm đúng 100% 
  state.discovered=[...new Set([...state.discovered,id])];
  let bonus=null;if(state.streak&&state.streak%7===0&&!state.claimed.includes('chuoi:'+t)){bonus=extras[(Math.floor(state.streak/7)-1)%extras.length].id;state.inventory[bonus]=(state.inventory[bonus]||0)+1;state.discovered=[...new Set([...state.discovered,bonus])];state.claimed.push('chuoi:'+t)}
  save();renderUI();const more=pending().length;
- showModal('<div style="text-align:center;font-size:70px">'+dict[id].emoji+'</div><h2>Chúc mừng! Em làm đúng 100%</h2><p>Bài: <b>'+esc(q.ten||q.trang||'bài ôn tập')+'</b></p><p>Vật phẩm <b>'+dict[id].name+'</b> và <b>100 XP</b> đã vào kho. '+(farmLevel()>oldLevel?'🎉 Đã mở rộng vùng đất cấp '+(farmLevel()+1)+'. ':'')+(bonus?'Quà chuỗi 7 ngày: '+dict[bonus].name+'. ':'')+'</p><button class="primary" id="placeReward">Đặt vật phẩm ngay</button>'+(more?' <button class="option" id="nextGift">🎁 Nhận quà tiếp ('+more+')</button>':''));
+ showModal('<div style="text-align:center;font-size:70px">'+dict[id].emoji+'</div><h2>Chúc mừng! Em làm đúng 100%</h2><p>Bài: <b>'+esc(q.ten||q.trang||'bài ôn tập')+'</b></p>'+infoBlock(id)+'<p>Vật phẩm <b>'+dict[id].name+'</b> và <b>100 XP</b> đã vào kho. '+(farmLevel()>oldLevel?'🎉 Đã mở rộng vùng đất cấp '+(farmLevel()+1)+'. ':'')+(bonus?'Quà chuỗi 7 ngày: '+dict[bonus].name+'. ':'')+'</p><button class="primary" id="placeReward">Đặt vật phẩm ngay</button>'+(more?' <button class="option" id="nextGift">🎁 Nhận quà tiếp ('+more+')</button>':''));
  $('placeReward').onclick=()=>{closeModal();select(id)};if(more)$('nextGift').onclick=()=>{closeModal();$('claim').onclick()}};
 $('collapse').onclick=()=>{let hidden=$('missionBody').hidden;$('missionBody').hidden=!hidden;$('collapse').textContent=hidden?'−':'+'};$('inventoryToggle').onclick=()=>{let hidden=$('inventory').hidden;$('inventory').hidden=!hidden;$('dockArrow').textContent=hidden?'▾':'▴'};
 $('avatar').onclick=()=>{showModal('<div class="eyebrow">NHÂN VẬT</div><h2>Em muốn chọn ai?</h2><div class="avatar-grid"><button class="avatar-card '+(state.avatar==='boy'?'selected':'')+'" id="boy"><span class="previewAvatar">👦🏻</span>Cậu bé</button><button class="avatar-card '+(state.avatar==='girl'?'selected':'')+'" id="girl"><span class="previewAvatar">👧🏻</span>Cô bé</button></div><p>Cả hai đều mặc đồng phục và khăn quàng đỏ.</p>');for(let a of ['boy','girl'])$(a).onclick=()=>{state.avatar=a;buildAvatar();save();closeModal();toast('Đã đổi nhân vật!')}};
 $('view').onclick=()=>{overview=!overview;elevation=overview?1.04:.75;toast(overview?'Góc nhìn toàn cảnh':'Góc nhìn theo nhân vật')};$('home').onclick=()=>{player.position.set(0,0,11);overview=false;angle=.63;elevation=.75;dist=30;toast('Đã về nhà')};
 $('day').onclick=()=>{dayMode=(dayMode+1)%3;const c=[0xb9e3dc,0xf2cba5,0x31445e][dayMode];scene.background.set(c);scene.fog.color.set(c);hemi.intensity=[2.1,1.5,1.1][dayMode];sun.intensity=[3,2.5,.3][dayMode];sun.color.set([0xffe7b7,0xffba73,0x9ec4ff][dayMode]);$('time').textContent=['Buổi sáng','Hoàng hôn','Buổi tối'][dayMode];toast($('time').textContent)};
-$('help').onclick=()=>showModal('<div class="eyebrow">VIET FARM 3D · V2.0</div><h2>Học tốt, dựng quê hương</h2><p>🌾 Mở các bài ôn tập ở bảng bên trái. Mỗi bài em làm đúng 100% được tặng 1 vật phẩm và 100 XP, bấm <b>Nhận</b> để mở quà.</p><p>🎒 Chọn vật phẩm trong kho rồi chạm vùng đất trống để đặt. Chạm vật phẩm đã đặt để xoay hoặc thu hồi.</p><p>🎮 Dùng WASD, phím mũi tên hoặc joystick để di chuyển. Kéo trên vùng 3D để xoay góc nhìn, cuộn chuột để phóng to.</p><p>💾 Trang trại lưu theo họ tên, mã lớp và mã bí mật của em. Có 80 mẫu vật phẩm, 5 cấp độ và quà chuỗi 7 ngày học liên tiếp.</p><button class="primary" id="okay">Bắt đầu khám phá</button>');document.addEventListener('click',e=>{if(e.target.id==='okay')closeModal()});
+$('help').onclick=()=>showModal('<div class="eyebrow">VIET FARM 3D · V2.0</div><h2>Học tốt, dựng quê hương</h2><p>🌾 Mở các bài ôn tập ở bảng bên trái. Mỗi bài em làm đúng 100% được tặng 1 vật phẩm và 100 XP, bấm <b>Nhận</b> để mở quà.</p><p>🏯 Đặt tên làng trong mục Hồ sơ, tên sẽ hiện trên cổng làng.</p><p>🎒 Bấm vật phẩm trong kho để xem ảnh thật, đọc giải thích, rồi bấm Đặt vào trang trại và chạm vùng đất trống. Chạm vật phẩm đã đặt để xoay hoặc thu hồi.</p><p>🎮 Dùng WASD, phím mũi tên hoặc joystick để di chuyển. Kéo trên vùng 3D để xoay góc nhìn, cuộn chuột để phóng to.</p><p>💾 Trang trại lưu theo họ tên, mã lớp và mã bí mật của em. Có 80 mẫu vật phẩm, 5 cấp độ và quà chuỗi 7 ngày học liên tiếp.</p><button class="primary" id="okay">Bắt đầu khám phá</button>');document.addEventListener('click',e=>{if(e.target.id==='okay')closeModal()});
 let currentCategory='Tất cả';
 function showModel(id){
  const d=dict[id],qty=state.inventory[id]||0,owned=state.discovered.includes(id);
- showModal('<div class="eyebrow">'+d.category.toLocaleUpperCase('vi')+'</div><h2>'+d.name+'</h2><div id="modelPreview" class="model-preview"></div><div class="model-actions"><button id="modelLeft">↶ Xoay</button><button id="modelRight">Xoay ↷</button></div><p>'+(qty?'Em có '+qty+' vật phẩm trong kho.':owned?'Đã mở khóa. Vật phẩm có thể đang nằm trong trang trại.':'🔒 Chưa mở khóa. Hoàn thành các nhiệm vụ học tập để nhận vật phẩm.')+'</p><div class="backup-row"><button id="backCatalog">Bộ sưu tập</button>'+(qty?'<button class="primary" id="modelPlace">Đặt vào trang trại</button>':'')+'</div>');
+ showModal('<div class="eyebrow">'+d.category.toLocaleUpperCase('vi')+'</div><h2>'+d.emoji+' '+d.name+'</h2>'+infoBlock(id)+'<div class="eyebrow" style="margin-top:10px">MÔ HÌNH TRONG TRANG TRẠI</div><div id="modelPreview" class="model-preview"></div><div class="model-actions"><button id="modelLeft">↶ Xoay</button><button id="modelRight">Xoay ↷</button></div><p>'+(qty?'Em có '+qty+' vật phẩm trong kho.':owned?'Đã mở khóa. Vật phẩm có thể đang nằm trong trang trại.':'🔒 Chưa mở khóa. Hoàn thành các nhiệm vụ học tập để nhận vật phẩm.')+'</p><div class="backup-row"><button id="backCatalog">Bộ sưu tập</button>'+(qty?'<button class="primary" id="modelPlace">Đặt vào trang trại</button>':'')+'</div>');
  const miniScene=new T.Scene();miniScene.background=new T.Color(0xb9e3dc);const obj=make(id,miniScene,0,0,true);const bounds=new T.Box3().setFromObject(obj),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());const miniCamera=new T.PerspectiveCamera(42,1,.05,80),pv=softwareRenderer(),host=$('modelPreview');const w=Math.min(380,Math.max(220,host.clientWidth)),ht=240;pv.setSize(w,ht);miniCamera.aspect=w/ht;miniCamera.updateProjectionMatrix();host.append(pv.domElement);
  let az=.65;const dist=Math.max(3,Math.max(size.x,size.y,size.z)*1.9);
  function draw(){miniCamera.position.set(center.x+Math.sin(az)*dist*.84,center.y+dist*.64,center.z+Math.cos(az)*dist*.84);miniCamera.lookAt(center);pv.render(miniScene,miniCamera)}
@@ -342,8 +453,8 @@ function importBackup(file){
 }
 function showFarm(){
  const lv=farmLevel(),streak=state.lastClaimDate&&dayNumber(today())-dayNumber(state.lastClaimDate)<=1?state.streak:0;
- showModal('<div class="eyebrow">HỒ SƠ NÔNG TRẠI</div><h2>'+levels[lv].name+'</h2><div class="stats-grid"><div class="statbox"><b>'+farmXP()+'</b><small>Điểm XP</small></div><div class="statbox"><b>'+streak+'</b><small>Ngày liên tiếp</small></div><div class="statbox"><b>'+state.discovered.length+'/80</b><small>Đã mở khóa</small></div></div><h3>Vùng đất & cấp độ</h3><div class="level-list">'+levels.map((rule,i)=>'<div class="level-row '+(i===lv?'current':i>lv?'lock':'')+'"><b>'+(i>lv?'🔒':i===lv?'🌱':'✓')+'</b><span>Cấp '+(i+1)+' · '+rule.name+'</span><small>'+rule.xp+' XP</small></div>').join('')+'</div><p>Mỗi bài ôn tập làm đúng 100% được 1 vật phẩm và 100 XP. Nhận quà 7 ngày liên tiếp được thêm quà. Cấp cao hơn mở rộng vùng đất đặt vật phẩm.</p><h3>Tài khoản</h3><p>'+(ACC&&ACC.ten?esc(ACC.ten)+' · Lớp '+esc(ACC.lop)+(ACC.local||!GS_URL?' · lưu trên máy này':' · lưu Google Sheet'):'Đang chơi thử trên máy này')+'</p><div class="backup-row"><button id="logout">Đăng xuất cho bạn khác chơi</button></div><div class="backup-row"><button id="saveBackup">↓ Sao lưu tiến độ</button><button id="restoreBackup">↑ Khôi phục bản sao</button></div><input hidden id="backupFile" type="file" accept=".json,application/json"><p class="inline-note">Tiến độ được lưu cục bộ. Có thể chuyển sang thiết bị khác bằng bản sao lưu JSON.</p>');
- $('logout').onclick=()=>{try{localStorage.removeItem(SESSION)}catch{}location.reload()};$('saveBackup').onclick=exportBackup;$('restoreBackup').onclick=()=>$('backupFile').click();$('backupFile').onchange=e=>importBackup(e.target.files[0])
+ showModal('<div class="eyebrow">HỒ SƠ NÔNG TRẠI</div><h2>'+levels[lv].name+'</h2><div class="stats-grid"><div class="statbox"><b>'+farmXP()+'</b><small>Điểm XP</small></div><div class="statbox"><b>'+streak+'</b><small>Ngày liên tiếp</small></div><div class="statbox"><b>'+state.discovered.length+'/80</b><small>Đã mở khóa</small></div></div><h3>Vùng đất & cấp độ</h3><div class="level-list">'+levels.map((rule,i)=>'<div class="level-row '+(i===lv?'current':i>lv?'lock':'')+'"><b>'+(i>lv?'🔒':i===lv?'🌱':'✓')+'</b><span>Cấp '+(i+1)+' · '+rule.name+'</span><small>'+rule.xp+' XP</small></div>').join('')+'</div><p>Mỗi bài ôn tập làm đúng 100% được 1 vật phẩm và 100 XP. Nhận quà 7 ngày liên tiếp được thêm quà. Cấp cao hơn mở rộng vùng đất đặt vật phẩm.</p><h3>Tên làng trên cổng</h3><div class="backup-row"><input id="villageIn" maxlength="28" value="'+esc(state.village||'')+'" aria-label="Tên làng" style="flex:1;min-width:160px;border:1px solid #d2ddc7;border-radius:10px;padding:9px 11px;font:inherit"><button id="villageSave" class="primary">Đặt tên</button></div><h3>Tài khoản</h3><p>'+(ACC&&ACC.ten?esc(ACC.ten)+' · Lớp '+esc(ACC.lop)+(ACC.local||!GS_URL?' · lưu trên máy này':' · lưu Google Sheet'):'Đang chơi thử trên máy này')+'</p><div class="backup-row"><button id="logout">Đăng xuất cho bạn khác chơi</button></div><div class="backup-row"><button id="saveBackup">↓ Sao lưu tiến độ</button><button id="restoreBackup">↑ Khôi phục bản sao</button></div><input hidden id="backupFile" type="file" accept=".json,application/json"><p class="inline-note">Tiến độ được lưu cục bộ. Có thể chuyển sang thiết bị khác bằng bản sao lưu JSON.</p>');
+ $('villageSave').onclick=()=>{const v=$('villageIn').value.trim().replace(/\s+/g,' ');if(!v){toast('Em gõ tên làng nhé.');return}state.village=v.slice(0,28);setGateName(state.village);save();toast('Đã đặt tên làng: '+state.village)};$('logout').onclick=()=>{try{localStorage.removeItem(SESSION)}catch{}location.reload()};$('saveBackup').onclick=exportBackup;$('restoreBackup').onclick=()=>$('backupFile').click();$('backupFile').onchange=e=>importBackup(e.target.files[0])
 }
 $('farmBtn').onclick=showFarm;
 
@@ -374,7 +485,7 @@ async function pushNow(){if(pushing){pushT=setTimeout(pushNow,1500);return}pushi
 function setSync(t){const el=$('sync');el.hidden=!t;el.textContent=t||''}
 function reloadFarm(){for(const [,g] of placedMeshes){placedGroup.remove(g);const mi=motion.findIndex(m=>m.root===g);if(mi>=0)motion.splice(mi,1)}placedMeshes.clear();restorePlaced();buildAvatar();boundaryLevel=-1;cancelPlace();renderUI();updateMap()}
 function enter(acc,data){ACC=acc;try{localStorage.setItem(SESSION,JSON.stringify({ten:acc.ten,lop:acc.lop,key:acc.key,local:!!acc.local}))}catch{}
- state=data?normalize(data):(localFarm(acc.key)||blankState());if(acc.avatarNew)state.avatar=acc.avatarNew;
+ state=data?normalize(data):(localFarm(acc.key)||blankState());if(acc.avatarNew)state.avatar=acc.avatarNew;if(acc.villageNew)state.village=acc.villageNew.slice(0,28);if(!state.village)state.village=acc.ten?'Làng của '+acc.ten.split(' ').slice(-1)[0]:'Làng quê em';setGateName(state.village);
  $('who').textContent=acc.ten?acc.ten+(acc.lop?' · '+acc.lop:''):'Chơi thử';$('login').hidden=true;reloadFarm();save();
  if(!state.placed.length&&!Object.keys(state.inventory).length)setTimeout(()=>toast('Chào mừng em! Mở một bài ôn tập ở bảng bên trái, làm đúng 100% để nhận vật phẩm đầu tiên.'),700);
  else if(pending().length)setTimeout(()=>toast('🎁 Em có '+pending().length+' quà đang chờ. Bấm Nhận nhé!'),700)}
@@ -382,13 +493,13 @@ let avatarPick='boy';
 document.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{avatarPick=b.dataset.av;document.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('selected',x===b))});
 $('loginForm').onsubmit=async e=>{e.preventDefault();const ten=$('fTen').value.trim().replace(/\s+/g,' '),lop=$('fLop').value.trim().toUpperCase(),pin=$('fPin').value.trim();
  if(ten.length<2||!lop||!/^\d{4}$/.test(pin)){$('lErr').textContent='Em gõ đủ họ tên, mã lớp và mã bí mật 4 chữ số nhé.';return}
- const acc={ten,lop,pin,key:norm(lop)+'|'+norm(ten),avatarNew:avatarPick};if(!GS_URL){enter(acc);return}
+ const acc={ten,lop,pin,key:norm(lop)+'|'+norm(ten),avatarNew:avatarPick,villageNew:$('fVillage').value.trim().replace(/\s+/g,' ')};if(!GS_URL){enter(acc);return}
  $('lGo').disabled=true;$('lGo').textContent='Đang mở trang trại…';$('lErr').textContent='';
  try{const r=await api({lenh:'tai',ten,lop,pin});if(!r.ok){$('lErr').textContent=r.loi||'Chưa mở được, em thử lại nhé.';return}
   let data=null;if(r.dl){try{const v=JSON.parse(r.dl);data=v&&v.items?fromOld(v):v}catch{}}if(!r.moi)delete acc.avatarNew;enter(acc,data)}
  catch{$('lErr').textContent='Máy chưa kết nối được Google Sheet. Em kiểm tra mạng hoặc bấm "Chơi thử" bên dưới.'}
  finally{$('lGo').disabled=false;$('lGo').textContent='Vào trang trại'}};
-$('lTry').onclick=()=>enter({ten:'',lop:'',pin:'',key:'thu',local:true,avatarNew:avatarPick});
+$('lTry').onclick=()=>enter({ten:'',lop:'',pin:'',key:'thu',local:true,avatarNew:avatarPick,villageNew:$('fVillage').value.trim()});
 addEventListener('storage',e=>{if(e.key===PENDING&&ACC)renderUI()});addEventListener('focus',()=>{if(ACC)renderUI()});
 (()=>{let s=null;try{s=JSON.parse(localStorage.getItem(SESSION))}catch{}if(s&&s.key&&(s.local||!GS_URL))enter({...s,pin:''});else{$('login').hidden=false;if(s){$('fTen').value=s.ten||'';$('fLop').value=s.lop||''}}})();
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(innerWidth<600&&!overview){dist=Math.max(dist,22)}}window.addEventListener('resize',resize);resize();renderUI();
