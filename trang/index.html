@@ -1,7 +1,108 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trang học tập của thầy Vũ Tiến Lực</title>
-<style>:root{color-scheme:light dark}body{max-width:680px;margin:0 auto;padding:40px 16px;font:18px/1.5 system-ui,sans-serif}h1{font-size:30px;line-height:1.2}ul{list-style:none;padding:0}a{display:block;padding:14px 0;border-bottom:1px solid #8886}</style></head>
-<body><h1>Trang học tập của thầy Vũ Tiến Lực</h1>
+<meta name="description" content="Trang học tập của thầy Vũ Tiến Lực, Trường THPT Nguyễn Hữu Cảnh, TP.HCM: ôn tập theo lớp, Toán tiếng Anh và công cụ lớp học.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fb;--bg2:#eaf0fa;--card:#fff;--line:#e3e8f2;--text:#141a2e;--muted:#5b6582;--soft:#f1f4fa;--brand:#3b5bdb;--brand2:#7048e8;--ok:#0ca678;--lock:#c2410c;--shadow:0 1px 2px rgba(20,30,60,.05),0 8px 24px rgba(20,30,60,.06);--r:18px}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1120;--bg2:#121933;--card:#161d33;--line:#262f4d;--text:#eef1fb;--muted:#9aa4c2;--soft:#1c2440;--brand:#7c93ff;--brand2:#a78bfa;--ok:#38d9a9;--lock:#fb923c;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--brand2) 14%,transparent),transparent 70%),radial-gradient(900px 420px at -10% 0,color-mix(in srgb,var(--brand) 12%,transparent),transparent 70%),var(--bg);color:var(--text);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* Đầu trang */
+.hero{padding-top:44px;padding-bottom:22px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+h1{margin:16px 0 8px;font-size:clamp(30px,5.2vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0;color:var(--muted);font-size:clamp(15px,1.8vw,18px)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;color:var(--muted)}
+.stat strong{display:block;font-size:22px;line-height:1.1;color:var(--text);font-weight:800}
+/* Thanh tìm và chọn nhóm, dính trên cùng khi cuộn */
+.bar{position:sticky;top:0;z-index:5;padding:10px 0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.stuck{border-bottom-color:var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;height:46px;padding:0 44px 0 44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px;box-shadow:var(--shadow);outline:none;transition:border-color .15s,box-shadow .15s}
+.search input:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.search svg{position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted)}
+.search kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 12px/1 inherit;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 14px/1 inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip:hover{color:var(--text);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip i{font-style:normal}
+/* Mới cập nhật */
+.sec-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 14px}
+.sec-t h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.sec-t span{color:var(--muted);font-size:14px}
+.new{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ncard{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ncard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c,var(--brand))}
+.ncard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c,var(--brand)) 45%,var(--line));box-shadow:0 14px 34px rgba(20,30,60,.12)}
+.ncard .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ncard .tag{font-size:12px;font-weight:700;color:var(--c,var(--brand));text-transform:uppercase;letter-spacing:.06em}
+.ncard h3{margin:0;font-size:17px;line-height:1.3}
+.ncard .go{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--c,var(--brand))}
+/* Nhóm lớn */
+.group{margin-top:40px}
+.ghead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.gic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.ghead h2{margin:0;font-size:clamp(20px,2.6vw,26px);letter-spacing:-.015em;line-height:1.2}
+.ghead p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.ghead .cnt{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:6px 10px;border-radius:999px}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.sub-card .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+/* Nhóm con */
+.sub-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.sub-card header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;font-weight:700;font-size:15px}
+.sub-card header::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c)}
+.sub-card header small{margin-left:auto;color:var(--muted);font-weight:600;font-size:12.5px}
+/* Từng trang */
+.item{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);transition:background .15s}
+.item:hover,.item:focus-visible{background:var(--soft);outline:none}
+.item .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 10%,var(--soft))}
+.item .tx{min-width:0;flex:1}
+.item .tx b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.item .tx small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.lock{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--lock);background:color-mix(in srgb,var(--lock) 12%,transparent);padding:4px 8px;border-radius:999px}
+.arr{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .15s,color .15s}
+.item:hover .arr{transform:translateX(3px);color:var(--c)}
+mark{background:color-mix(in srgb,#ffd43b 55%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.empty{display:none;text-align:center;padding:48px 16px;color:var(--muted)}
+.empty.on{display:block}
+footer{margin:56px 0 32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+/* Danh sách gốc: hiện khi trình duyệt tắt JavaScript */
+.js #ds{display:none}
+#ds{list-style:none;padding:0;max-width:680px;margin:20px auto}
+#ds a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.hero{padding-top:28px;padding-bottom:16px}.subs{grid-template-columns:1fr}.ghead .cnt{display:none}.search kbd{display:none}.new{grid-template-columns:1fr 1fr}.ncard{padding:14px}.ncard h3{font-size:15px}}
+@media (max-width:380px){.new{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="wrap hero">
+  <span class="badge"><b></b>Trường THPT Nguyễn Hữu Cảnh · TP.HCM</span>
+  <h1>Trang học tập<br><span>của thầy Vũ Tiến Lực</span></h1>
+  <p class="sub">Ôn tập theo lớp, Toán tiếng Anh và công cụ cho lớp học. Chọn nhóm hoặc gõ tên bài để tìm nhanh.</p>
+  <div class="stats" id="stats"></div>
+</div>
+<div class="bar" id="bar"><div class="wrap">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Tìm bài, môn, lớp…" autocomplete="off" aria-label="Tìm trang"><kbd>/</kbd></label>
+  <nav class="chips" id="chips" aria-label="Chọn nhóm"></nav>
+</div></div>
+<main class="wrap">
+  <section id="moi"></section>
+  <div id="menu"></div>
+  <p class="empty" id="empty">Không tìm thấy trang nào. Thầy cô và các em thử gõ từ khác nhé.</p>
+<!-- Danh sách trang: lệnh đăng web thêm dòng mới ngay dưới thẻ ul; trang tự được xếp vào nhóm -->
 <ul>
 <li><a href="/san-khau-chuc-mung">Sân khấu Chúc mừng</a></li>
 <li><a href="/on-thi-vao-10-toan-9">Ôn tuyển sinh vào 10 – Toán 9 <small>(cần mật khẩu)</small></a></li>
@@ -14,4 +115,88 @@
 <li><a href="/bo-cong-cu-lop-hoc">Bộ công cụ lớp học <small>(cần mật khẩu)</small></a></li>
 <li><a href="/on-tap-hoc-ki-1-khtn-8">Ôn tập học kì 1 KHTN 8</a></li>
 <li><a href="/on-tap-kim-loai-lop-9">Ôn tập kim loại lớp 9</a></li>
-</ul></body></html>
+</ul>
+  <footer><span>© Thầy Vũ Tiến Lực · Trường THPT Nguyễn Hữu Cảnh</span><span>🔒 Trang có khóa cần mật khẩu do thầy cung cấp</span></footer>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  /* Nhóm lớn → nhóm con. Trang mới tự vào nhóm theo tên đường dẫn; không khớp thì vào "Trang mới thêm". */
+  const NHOM = [
+    { id: 'tieu-hoc', ten: 'Tiểu học', mo: 'Ôn tập theo môn, bám sách Kết nối tri thức', ic: '🎒', c: '#f08c00' },
+    { id: 'thcs', ten: 'Trung học cơ sở', mo: 'Ôn tập học kì và luyện thi vào lớp 10', ic: '📘', c: '#1c7ed6' },
+    { id: 'thpt', ten: 'Trung học phổ thông', mo: 'Toán 10, 11, 12 và ôn thi tốt nghiệp', ic: '🎓', c: '#7048e8' },
+    { id: 'toan-anh', ten: 'Toán tiếng Anh', mo: 'Luyện thi Toán bằng tiếng Anh các cấp', ic: '🌏', c: '#0ca678' },
+    { id: 'cong-cu', ten: 'Công cụ cho thầy cô', mo: 'Dùng trên lớp: trò chơi, trình chiếu, chúc mừng', ic: '🧰', c: '#d6336c' },
+    { id: 'khac', ten: 'Trang mới thêm', mo: 'Các trang chưa xếp nhóm', ic: '✨', c: '#495057' }
+  ];
+  /* Luật xếp nhóm, xét lần lượt từ trên xuống: [nhóm lớn, nhóm con, mẫu đường dẫn, phần chữ bỏ đi khi hiện trong nhóm] */
+  const LUAT = [
+    ['toan-anh', 'Math English Lab', /^math-english/, /^Math English Lab:\s*/i],
+    ['cong-cu', 'Trên lớp học', /cong-cu|san-khau|trinh-chieu|goi-ten|chon-ten|dong-ho|tro-choi|game/],
+    ['thcs', 'Ôn tuyển sinh vào 10', /vao-10/],
+    ['thpt', 'Ôn thi tốt nghiệp THPT', /tot-nghiep|thpt-qg/],
+    ['tieu-hoc', 'Lớp 4 · Ôn tập học kì 1', /^on-tap-hoc-ki-1-.*-4$/, /^Ôn tập học kì 1\s*|\s+4(?=\s*\(|$)/g],
+    ['tieu-hoc', 'Lớp 4 · Ôn tập học kì 2', /^on-tap-hoc-ki-2-.*-4$/, /^Ôn tập học kì 2\s*|\s+4(?=\s*\(|$)/g],
+    ['thcs', 'Lớp 9', /(^|-)(lop-)?9$/],
+    ['thcs', 'Lớp 8', /(^|-)(lop-)?8$/],
+    ['thcs', 'Lớp 6, 7', /(^|-)(lop-)?[67]$/],
+    ['thpt', 'Lớp 12', /(^|-)(lop-)?12$/], ['thpt', 'Lớp 11', /(^|-)(lop-)?11$/], ['thpt', 'Lớp 10', /(^|-)(lop-)?10$/],
+    ['tieu-hoc', 'Lớp 1, 2, 3', /(^|-)(lop-)?[123]$/], ['tieu-hoc', 'Lớp 4', /(^|-)(lop-)?4$/], ['tieu-hoc', 'Lớp 5', /(^|-)(lop-)?5$/],
+    ['khac', 'Khác', /./]
+  ];
+  const ICON = [[/toán|toan|math/i, '🔢'], [/tiếng việt/i, '📖'], [/khoa học|khtn/i, '🔬'], [/lịch sử|địa lí/i, '🗺️'], [/công nghệ/i, '🛠️'], [/kim loại|hóa|hoá/i, '🧪'],
+    [/chúc mừng|sân khấu/i, '🎉'], [/công cụ/i, '🧰'], [/tiếng anh|english/i, '🌏'], [/vào 10/i, '🎯'], [/.*/, '📄']];
+  const ten = s => s.replace(/\s*\(cần mật khẩu\)\s*/i, '').trim();
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+
+  const ds = $('ul');
+  ds.id = 'ds';
+  const TRANG = [...ds.querySelectorAll('a[href]')].map((a, i) => {
+    const slug = a.getAttribute('href').replace(/^\//, '').replace(/\/$/, ''), full = ten(a.textContent), khoa = /cần mật khẩu/i.test(a.textContent);
+    const L = LUAT.find(l => l[2].test(slug));
+    let hien = L[3] ? full.replace(L[3], '').trim() : full, ghi = '';
+    const m = hien.match(/^(.*?)\s*\(([^)]+)\)$/); if (m) { hien = m[1]; ghi = m[2]; }
+    if (!hien) hien = full;
+    hien = hien.charAt(0).toLocaleUpperCase('vi') + hien.slice(1);
+    return { i, href: a.getAttribute('href'), slug, full, hien, ghi, khoa, nhom: L[0], con: L[1], ic: ICON.find(x => x[0].test(full))[1] };
+  });
+
+  const arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  const lock = t => t.khoa ? '<span class="lock" title="Cần mật khẩu">🔒 Mật khẩu</span>' : '';
+  const hl = (s, q) => { if (!q) return esc(s); const b = bo(s), k = bo(q), at = b.indexOf(k); return at < 0 ? esc(s) : esc(s.slice(0, at)) + '<mark>' + esc(s.slice(at, at + q.length)) + '</mark>' + esc(s.slice(at + q.length)); };
+
+  /* Số liệu đầu trang */
+  const dung = NHOM.filter(g => TRANG.some(t => t.nhom === g.id));
+  $('#stats').innerHTML = `<div class="stat"><strong>${TRANG.length}</strong>trang học tập</div><div class="stat"><strong>${dung.length}</strong>nhóm</div><div class="stat"><strong>${TRANG.filter(t => !t.khoa).length}</strong>trang mở tự do</div>`;
+
+  let chon = 'all';
+  $('#chips').innerHTML = `<button class="chip" data-g="all" aria-pressed="true">Tất cả</button>` + dung.map(g => `<button class="chip" data-g="${g.id}" aria-pressed="false"><i>${g.ic}</i>${g.ten}</button>`).join('');
+
+  function ve() {
+    const q = $('#q').value.trim(), k = bo(q);
+    const hop = TRANG.filter(t => (chon === 'all' || t.nhom === chon) && (!k || bo(t.full + ' ' + t.con + ' ' + NHOM.find(g => g.id === t.nhom).ten).includes(k)));
+    /* Mới cập nhật: 3 trang đứng đầu danh sách (trang mới đăng nằm trên cùng) */
+    const moi = !q && chon === 'all' ? TRANG.slice(0, 3) : [];
+    $('#moi').innerHTML = moi.length ? `<div class="sec-t"><h2>Mới cập nhật</h2><span>Trang vừa đăng gần đây</span></div><div class="new">${moi.map(t => { const g = NHOM.find(x => x.id === t.nhom); return `<a class="ncard" href="${esc(t.href)}" style="--c:${g.c}"><div class="top"><span class="tag">${g.ten}</span>${lock(t)}</div><h3>${t.ic} ${esc(t.full)}</h3><span class="go">Mở trang ${arrow}</span></a>`; }).join('')}</div>` : '';
+    $('#menu').innerHTML = NHOM.map(g => {
+      const ts = hop.filter(t => t.nhom === g.id); if (!ts.length) return '';
+      const cons = [...new Set(LUAT.filter(l => l[0] === g.id).map(l => l[1]))].map(c => [c, ts.filter(t => t.con === c)]).filter(x => x[1].length);
+      return `<section class="group" id="${g.id}" style="--c:${g.c}"><div class="ghead"><div class="gic">${g.ic}</div><div><h2>${g.ten}</h2><p>${g.mo}</p></div><span class="cnt">${ts.length} trang</span></div>
+        <div class="subs">${cons.map(([c, list]) => `<div class="sub-card"><header>${esc(c)}<small>${list.length} trang</small></header><div class="list">${list.map(t => `<a class="item" href="${esc(t.href)}"><span class="ic">${t.ic}</span><span class="tx"><b>${hl(t.hien, q)}</b>${t.ghi ? `<small>${esc(t.ghi)}</small>` : ''}</span>${lock(t)}${arrow}</a>`).join('')}</div></div>`).join('')}</div></section>`;
+    }).join('');
+    $('#empty').classList.toggle('on', !hop.length);
+  }
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    chon = b.dataset.g; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    ve(); window.scrollTo({ top: Math.min(window.scrollY, $('#bar').offsetTop), behavior: 'smooth' });
+  });
+  $('#q').addEventListener('input', ve);
+  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); } if (e.key === 'Escape' && document.activeElement === $('#q')) { $('#q').value = ''; ve(); $('#q').blur(); } });
+  new IntersectionObserver(([en]) => $('#bar').classList.toggle('stuck', !en.isIntersecting), { rootMargin: '-1px 0px 0px 0px' }).observe($('.hero'));
+  ve();
+})();
+</script>
+</body></html>
